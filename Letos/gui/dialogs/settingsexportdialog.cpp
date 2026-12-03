@@ -20,8 +20,13 @@ SettingsExportDialog::~SettingsExportDialog()
 
 void SettingsExportDialog::exportToFile(QuickMode quickMode)
 {
+    exportToFile(quickMode, MAINWINDOW);
+}
+
+void SettingsExportDialog::exportToFile(QuickMode quickMode, QWidget *parent)
+{
     QString dir = getFileDialogInitPath();
-    QString path = QFileDialog::getOpenFileName(MAINWINDOW, tr("Output JSON file"), dir, "JSON file (*.json);;All files (*)");
+    QString path = QFileDialog::getSaveFileName(parent, tr("Output JSON file"), dir, "JSON file (*.json);;All files (*)");
 
     if (path.isEmpty())
         return;

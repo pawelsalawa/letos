@@ -24,6 +24,7 @@ class SettingsExportDialog : public QDialog
         ~SettingsExportDialog();
 
         static void exportToFile(QuickMode quickMode);
+        static void exportToFile(QuickMode quickMode, QWidget *parent);
 
     private:
         Ui::SettingsExportDialog *ui;

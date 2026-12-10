@@ -1067,7 +1067,7 @@
     <name>ConfigDialog</name>
     <message>
         <location filename="../dialogs/configdialog.ui" line="14"/>
-        <location filename="../dialogs/configdialog.ui" line="3257"/>
+        <location filename="../dialogs/configdialog.ui" line="3279"/>
         <source>Configuration</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1815,7 +1815,7 @@
     </message>
     <message>
         <location filename="../dialogs/configdialog.ui" line="2562"/>
-        <location filename="../dialogs/configdialog.ui" line="3247"/>
+        <location filename="../dialogs/configdialog.ui" line="3269"/>
         <source>Language</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1907,18 +1907,18 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/configdialog.ui" line="2971"/>
+        <location filename="../dialogs/configdialog.ui" line="2993"/>
         <source>Hide built-in plugins</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/configdialog.ui" line="3000"/>
+        <location filename="../dialogs/configdialog.ui" line="3022"/>
         <source>Current style:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../dialogs/configdialog.ui" line="2755"/>
-        <location filename="../dialogs/configdialog.ui" line="3017"/>
+        <location filename="../dialogs/configdialog.ui" line="3039"/>
         <source>Preview</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1938,47 +1938,62 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/configdialog.ui" line="3027"/>
+        <location filename="../dialogs/configdialog.ui" line="2869"/>
+        <source>Window list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/configdialog.ui" line="2875"/>
+        <source>&lt;p&gt;When there are more windows open than fit in a single row of the window list, buttons of remaining windows are placed in additional rows (or columns, if the window list is placed vertically), instead of being hidden behind the overflow arrow.&lt;/p&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/configdialog.ui" line="2878"/>
+        <source>Wrap window list into multiple rows</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../dialogs/configdialog.ui" line="3049"/>
         <source>Enabled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/configdialog.ui" line="3203"/>
+        <location filename="../dialogs/configdialog.ui" line="3225"/>
         <source>Disabled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/configdialog.ui" line="3252"/>
+        <location filename="../dialogs/configdialog.ui" line="3274"/>
         <source>Active formatter plugin</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/configdialog.ui" line="3290"/>
+        <location filename="../dialogs/configdialog.ui" line="3312"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Tip:&lt;/span&gt; In addition to the settings available here, font sizes can also be adjusted dynamically in most interface elements by holding &lt;span style=&quot; font-weight:700;&quot;&gt;Ctrl&lt;/span&gt; and scrolling the &lt;span style=&quot; font-weight:700;&quot;&gt;mouse wheel&lt;/span&gt; over the element whose font size you want to change.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/configdialog.ui" line="3309"/>
+        <location filename="../dialogs/configdialog.ui" line="3331"/>
         <source>SQL editor font</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/configdialog.ui" line="3325"/>
+        <location filename="../dialogs/configdialog.ui" line="3347"/>
         <source>Database list font</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/configdialog.ui" line="3341"/>
+        <location filename="../dialogs/configdialog.ui" line="3363"/>
         <source>Database list additional label font</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/configdialog.ui" line="3357"/>
+        <location filename="../dialogs/configdialog.ui" line="3379"/>
         <source>Data view font</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../dialogs/configdialog.ui" line="3373"/>
+        <location filename="../dialogs/configdialog.ui" line="3395"/>
         <source>Status field font</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8417,6 +8432,14 @@ Do you want to commit the structure, or do you want to go back to the structure 
     <message>
         <location filename="../windows/tablewindow.cpp" line="1824"/>
         <source>Table window &quot;%1&quot; has uncommitted structure modifications.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>TaskBar</name>
+    <message>
+        <location filename="../taskbar.cpp" line="519"/>
+        <source>Wrap window list into multiple rows</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

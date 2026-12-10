@@ -157,42 +157,42 @@
 <context>
     <name>ConfigImpl</name>
     <message>
-        <location filename="../services/impl/configimpl.cpp" line="592"/>
+        <location filename="../services/impl/configimpl.cpp" line="593"/>
         <source>Cannot export config to file %1: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/impl/configimpl.cpp" line="597"/>
+        <location filename="../services/impl/configimpl.cpp" line="598"/>
         <source>Config exported successfully to %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/impl/configimpl.cpp" line="629"/>
+        <location filename="../services/impl/configimpl.cpp" line="630"/>
         <source>Cannot import config from file %1: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/impl/configimpl.cpp" line="648"/>
+        <location filename="../services/impl/configimpl.cpp" line="649"/>
         <source>Config imported successfully from %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/impl/configimpl.cpp" line="659"/>
+        <location filename="../services/impl/configimpl.cpp" line="660"/>
         <source>Cannot read file %1: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/impl/configimpl.cpp" line="1001"/>
+        <location filename="../services/impl/configimpl.cpp" line="1002"/>
         <source>Could not start database transaction for deleting SQL history, therefore it&apos;s not deleted.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/impl/configimpl.cpp" line="1008"/>
+        <location filename="../services/impl/configimpl.cpp" line="1009"/>
         <source>Could not commit database transaction for deleting SQL history, therefore it&apos;s not deleted.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/impl/configimpl.cpp" line="1366"/>
+        <location filename="../services/impl/configimpl.cpp" line="1367"/>
         <source>Configured hotkeys have been reset to their default settings following the update to version 4.0.0, where many shortcuts were revised to align with modern IDE standards.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -997,7 +997,7 @@ Tables, indexes, triggers and views copied to database %3 will remain.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../services/impl/configimpl.cpp" line="876"/>
+        <location filename="../services/impl/configimpl.cpp" line="877"/>
         <source>Could not initialize configuration file. Any configuration changes and queries history will be lost after application restart. Unable to create a file at following locations: %1.</source>
         <translation type="unfinished"></translation>
     </message>

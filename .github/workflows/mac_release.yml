@@ -57,7 +57,7 @@ jobs:
                 MATRIX_MAC='{
                     "OS": "macos-15",
                     "MATRIX_DEPLOYMENT_TARGET": "13.0",
-                    "MATRIX_QT_VERSION": "6.11.1",
+                    "MATRIX_QT_VERSION": "6.11.3",
                     "MATRIX_PACKAGE_OS": "macos"
                 }'
                 MATRIX_MAC11='{

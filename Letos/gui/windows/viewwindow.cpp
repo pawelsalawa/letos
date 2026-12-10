@@ -368,7 +368,7 @@ void ViewWindow::createQueryTabActions()
     createAction(EXECUTE_QUERY, QString(), this, SLOT(executeQuery()), this);
     createAction(EXPORT, ICONS.VIEW_EXPORT, tr("Export view", "view window"), this, SLOT(exportView()), ui->queryToolbar);
 
-    QAction* before = ui->dataView->getAction(DataView::FILTER_VALUE);
+    QAction* before = ui->dataView->getAction(DataView::GRID_TOTAL_ROWS);
     ui->dataView->getToolBar(DataView::TOOLBAR_GRID)->insertAction(before, actionMap[EXPORT]);
     ui->dataView->getToolBar(DataView::TOOLBAR_GRID)->insertSeparator(before);
 }

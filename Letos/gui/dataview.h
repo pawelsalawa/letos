@@ -120,6 +120,7 @@ class GUI_API_EXPORT DataView : public QTabWidget, public ExtActionContainer
         void setupDefShortcuts();
         void resizeColumnsInitiallyToContents();
         void resizeRowsInitiallyByDelegates();
+        bool eventFilter(QObject* object, QEvent* event) override;
 
     private:
         enum class TabsPosition
@@ -167,6 +168,11 @@ class GUI_API_EXPORT DataView : public QTabWidget, public ExtActionContainer
         void setFormViewEnabled(bool enabled);
         void initFormViewForNewRow();
         void formViewFocusFirstEditor();
+        ExtLineEdit* columnFilterInput(int column) const;
+        bool focusColumnFilter(int column, Qt::FocusReason reason);
+        int edgeColumn(bool last) const;
+        void connectColumnFilterInput(ExtLineEdit* edit);
+        bool isColumnFilter(QWidget* widget) const;
         void recreateFilterInputs();
         void createFilteringActions();
         void setActionIcon(QAction *action, const QIcon &icon, QToolBar *toolbar);
@@ -205,6 +211,7 @@ class GUI_API_EXPORT DataView : public QTabWidget, public ExtActionContainer
         WidgetCover* widgetCover = nullptr;
         QList<ExtLineEdit*> filterInputs;
         QHash<int, ExtLineEdit*> pinnedFilterInputs;
+        bool columnFiltersEdited = false;
         QStringList lastColumnFilterValues;
         QString lastSingleFilterValue;
         QWidget* filterLeftSpacer = nullptr;

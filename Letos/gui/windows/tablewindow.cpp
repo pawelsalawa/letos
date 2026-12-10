@@ -261,7 +261,7 @@ void TableWindow::createStructureActions()
 
 void TableWindow::createDataGridActions()
 {
-    QAction* before = ui->dataView->getAction(DataView::FILTER_VALUE);
+    QAction* before = ui->dataView->getAction(DataView::GRID_TOTAL_ROWS);
     ui->dataView->getToolBar(DataView::TOOLBAR_GRID)->insertAction(before, actionMap[IMPORT]);
     ui->dataView->getToolBar(DataView::TOOLBAR_GRID)->insertAction(before, actionMap[EXPORT]);
     ui->dataView->getToolBar(DataView::TOOLBAR_GRID)->insertAction(before, actionMap[POPULATE]);

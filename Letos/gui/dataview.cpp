@@ -13,6 +13,7 @@
 #include "common/widgetcover.h"
 #include <QDebug>
 #include <QHeaderView>
+#include <QKeyEvent>
 #include <QVBoxLayout>
 #include <QToolBar>
 #include <QLabel>
@@ -236,9 +237,11 @@ void DataView::initWidgetCover()
 void DataView::createActions()
 {
     // Grid actions
-    createAction(FIND_IN_DATA, ICONS.SEARCH, tr("Find in data", "data view"), this, SLOT(findInData()), gridView);
+    createAction(FIND_IN_DATA, ICONS.SEARCH, tr("Find in data", "data view"), this, SLOT(findInData()), gridWidget);
     createAction(REFRESH_DATA, ICONS.RELOAD, tr("Refresh table data", "data view"), this, SLOT(refreshData()), gridToolBar, gridView);
     gridToolBar->addSeparator();
+    if (model->features().testFlag(SqlQueryModel::FILTERING))
+        createFilteringActions();
 
     gridToolBar->addAction(gridView->getAction(SqlQueryView::INSERT_ROW));
     gridInsertActions << gridView->getAction(SqlQueryView::INSERT_ROW);
@@ -259,9 +262,6 @@ void DataView::createActions()
     createAction(NEXT_PAGE, ICONS.PAGE_NEXT, tr("Next page", "data view"), this, SLOT(nextPage()), gridToolBar);
     createAction(LAST_PAGE, ICONS.PAGE_LAST, tr("Last page", "data view"), this, SLOT(lastPage()), gridToolBar);
     gridToolBar->addSeparator();
-    if (model->features().testFlag(SqlQueryModel::FILTERING))
-        createFilteringActions();
-
     actionMap[GRID_TOTAL_ROWS] = gridToolBar->addWidget(rowCountLabel);
 
     actionMap[GRID_SELECTED_SUM_SEP] = gridToolBar->addSeparator();
@@ -739,14 +739,97 @@ void DataView::findInData()
 
     if (actionMap[FILTER_PER_COLUMN]->isChecked())
     {
-        int colIdx = gridView->currentIndex().column();
-        if (colIdx >= 0 && colIdx < filterInputs.size())
-            filterInputs[colIdx]->setFocus();
+        if (!focusColumnFilter(gridView->currentIndex().column(), Qt::ShortcutFocusReason))
+            focusColumnFilter(edgeColumn(false), Qt::ShortcutFocusReason);
     }
     else
     {
-        filterEdit->setFocus();
+        filterEdit->setFocus(Qt::ShortcutFocusReason);
     }
+}
+
+ExtLineEdit* DataView::columnFilterInput(int column) const
+{
+    return pinnedFilterInputs.value(column, filterInputs.value(column));
+}
+
+bool DataView::focusColumnFilter(int column, Qt::FocusReason reason)
+{
+    auto* edit = columnFilterInput(column);
+    if (!edit || !edit->isVisible() || gridView->isColumnHidden(column))
+        return false;
+
+    if (edit->parentWidget() == perColumnWidget)
+    {
+        auto* header = gridView->horizontalHeader();
+        const int pinnedWidth = perColumnPinnedWidget->width();
+        const int viewportWidth = gridView->viewport()->width();
+        if (viewportWidth <= pinnedWidth)
+            return false;
+
+        // Keep the focused filter visible beside the pinned filters and aligned with its column.
+        const int start = header->sectionPosition(column);
+        const int width = qMin(header->sectionSize(column), viewportWidth - pinnedWidth);
+        const int minOffset = start + width - viewportWidth;
+        const int maxOffset = start - pinnedWidth;
+        auto* scrollBar = gridView->horizontalScrollBar();
+        scrollBar->setValue(qBound(minOffset, scrollBar->value(), maxOffset));
+    }
+
+    edit->setFocus(reason);
+    return true;
+}
+
+int DataView::edgeColumn(bool last) const
+{
+    auto* header = gridView->horizontalHeader();
+    const int count = header->count();
+    for (int i = 0; i < count; ++i)
+    {
+        const int column = header->logicalIndex(last ? count - 1 - i : i);
+        if (!header->isSectionHidden(column))
+            return column;
+    }
+    return -1;
+}
+
+bool DataView::eventFilter(QObject* object, QEvent* event)
+{
+    if (gridView && event->type() == QEvent::KeyPress)
+    {
+        auto* key = static_cast<QKeyEvent*>(event);
+        const auto modifiers = key->modifiers();
+        if (key->key() == Qt::Key_Tab && modifiers == Qt::NoModifier
+                && (object == filterEdit || object == columnFilterInput(edgeColumn(true))))
+        {
+            gridView->scrollTo(gridView->currentIndex());
+            syncFilterScrollPosition();
+            gridView->setFocus(Qt::TabFocusReason);
+            return true;
+        }
+
+        if (object == gridView && gridView->hasFocus())
+        {
+            const bool backtab = (key->key() == Qt::Key_Backtab && (modifiers & ~Qt::ShiftModifier) == Qt::NoModifier)
+                    || (key->key() == Qt::Key_Tab && modifiers == Qt::ShiftModifier);
+            const QModelIndex current = gridView->currentIndex();
+            if (backtab && current.row() == 0 && current.column() == edgeColumn(false))
+            {
+                if (actionMap[FILTER_PER_COLUMN]->isChecked())
+                {
+                    if (focusColumnFilter(edgeColumn(true), Qt::BacktabFocusReason))
+                        return true;
+                }
+                else if (filterEdit->isVisible())
+                {
+                    filterEdit->setFocus(Qt::BacktabFocusReason);
+                    return true;
+                }
+            }
+        }
+    }
+
+    return QTabWidget::eventFilter(object, event);
 }
 
 void DataView::updateTabHotKeys()
@@ -873,8 +956,7 @@ void DataView::recreatePinnedPerColumnFilters()
         if (!currValue.isEmpty())
             edit->setText(currValue);
 
-        connect(edit, SIGNAL(editingFinished()), this, SLOT(applyFilter()));
-        connect(edit, SIGNAL(valueErased()), this, SLOT(applyFilter()));
+        connectColumnFilterInput(edit);
         connect(edit, &QLineEdit::textChanged, filterInputs[section], &QLineEdit::setText);
         pinnedFilterInputs[section] = edit;
 
@@ -1187,6 +1269,7 @@ void DataView::applyFilter()
 
     if (actionMap[FILTER_PER_COLUMN]->isChecked())
     {
+        columnFiltersEdited = false;
         QStringList newValues;
         for (QLineEdit* edit : filterInputs)
             newValues << edit->text();
@@ -1316,12 +1399,31 @@ void DataView::formViewFocusFirstEditor()
         formView->focusFirstEditor();
 }
 
+void DataView::connectColumnFilterInput(ExtLineEdit* edit)
+{
+    edit->installEventFilter(this);
+    connect(edit, &QLineEdit::textEdited, this, [this]() { columnFiltersEdited = true; });
+    connect(edit, &QLineEdit::returnPressed, this, &DataView::applyFilter);
+    connect(edit, &ExtLineEdit::valueErased, this, &DataView::applyFilter);
+}
+
+bool DataView::isColumnFilter(QWidget* widget) const
+{
+    return widget && (perColumnWidget->isAncestorOf(widget) || perColumnPinnedWidget->isAncestorOf(widget));
+}
+
 void DataView::recreateFilterInputs()
 {
     if (!model->features().testFlag(SqlQueryModel::FILTERING))
         return;
 
     qApp->processEvents(QEventLoop::ExcludeUserInputEvents);
+
+    auto* focusedEdit = qobject_cast<ExtLineEdit*>(QApplication::focusWidget());
+    const auto focusedColumn = filterInputs.indexOf(focusedEdit);
+    const int focusedPinnedColumn = pinnedFilterInputs.key(focusedEdit, -1);
+    const int cursorPosition = (focusedColumn >= 0 || focusedPinnedColumn >= 0) ? focusedEdit->cursorPosition() : 0;
+    columnFiltersEdited = false;
 
     for (ExtLineEdit*& edit : filterInputs)
         delete edit;
@@ -1341,8 +1443,7 @@ void DataView::recreateFilterInputs()
         if (lastColumnFilterValues.size() > i)
             edit->setText(lastColumnFilterValues[i]);
 
-        connect(edit, SIGNAL(editingFinished()), this, SLOT(applyFilter()));
-        connect(edit, SIGNAL(valueErased()), this, SLOT(applyFilter()));
+        connectColumnFilterInput(edit);
         perColumnWidget->layout()->addWidget(edit);
         filterInputs << edit;
     }
@@ -1360,6 +1461,14 @@ void DataView::recreateFilterInputs()
     }
 
     recreatePinnedPerColumnFilters();
+
+    auto* restoredEdit = pinnedFilterInputs.value(focusedPinnedColumn, filterInputs.value(focusedColumn));
+    if (restoredEdit)
+    {
+        restoredEdit->setFocus();
+        restoredEdit->setCursorPosition(qMin(cursorPosition, restoredEdit->text().size()));
+    }
+
     qApp->processEvents(QEventLoop::ExcludeUserInputEvents);
 
     syncFilterScrollPosition();
@@ -1367,6 +1476,15 @@ void DataView::recreateFilterInputs()
 
 void DataView::createFilteringActions()
 {
+    gridView->installEventFilter(this);
+    filterEdit->installEventFilter(this);
+
+    connect(qApp, &QApplication::focusChanged, this, [this](QWidget* previous, QWidget* current)
+    {
+        if (columnFiltersEdited && current && isColumnFilter(previous) && !isColumnFilter(current))
+            applyFilter();
+    });
+
     createAction(FILTER_STRING, ICONS.APPLY_FILTER_TXT, tr("Filter by text (if contains)", "data view"), this, SLOT(filterModeSelected()), this);
     createAction(FILTER_EXACT, ICONS.APPLY_FILTER_TXT_STRICT, tr("Filter strictly by text (if equals)", "data view"), this, SLOT(filterModeSelected()), this);
     createAction(FILTER_REGEXP, ICONS.APPLY_FILTER_RE, tr("Filter by the Regular Expression", "data view"), this, SLOT(filterModeSelected()), this);

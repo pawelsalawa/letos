@@ -2,6 +2,7 @@
 
 ### 4.0.5
 - BUGFIX: #5836 Fixed creating nested groups in database list.
+- BUGFIX: #5841 Compilation fix for FreeBSD.
 
 ### 4.0.4
 - CHANGE: #5819 Added an option on the Database list configuration page to expand or collapse connected databases on double-click instead of opening their settings.

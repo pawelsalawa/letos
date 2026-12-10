@@ -2,6 +2,8 @@
 #include <QList>
 #include <QStringList>
 #include <QtTest>
+#include <QBuffer>
+#include <QStringEncoder>
 #include "tsvserializer.h"
 #include "csvserializer.h"
 #if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
@@ -38,6 +40,11 @@ private:
         void testCsv3Unix();
         void testCsv3Win();
         void testCsv3Mac();
+        void testCsvReaderUnicode_data();
+        void testCsvReaderUnicode();
+        void testCsvReaderLookahead_data();
+        void testCsvReaderLookahead();
+        void testCsvReaderLongSeparator();
         void testCsvPerformance();
 };
 
@@ -205,6 +212,92 @@ void DsvFormatsTestTest::testCsv3Mac()
     QCOMPARE(result[1].size(), 2);
     QCOMPARE(result[1][0], "v3");
     QCOMPARE(result[1][1], "v4");
+}
+
+void DsvFormatsTestTest::testCsvReaderUnicode_data()
+{
+    QTest::addColumn<int>("encoding");
+    QTest::addColumn<QString>("lineEnding");
+
+    for (auto encoding : {QStringConverter::Utf8, QStringConverter::Utf16LE, QStringConverter::Utf16BE})
+    {
+        for (const QString& lineEnding : {QString("\n"), QString("\r\n"), QString("\r")})
+        {
+            QByteArray name = QByteArray(QStringConverter::nameForEncoding(encoding)) + '-' + lineEnding.toLatin1().toHex();
+            QTest::newRow(name.constData()) << int(encoding) << lineEnding;
+        }
+    }
+}
+
+void DsvFormatsTestTest::testCsvReaderUnicode()
+{
+    QFETCH(int, encoding);
+    QFETCH(QString, lineEnding);
+
+    const QStringList input = {"name,value", QStringLiteral("\u0141\u00f3d\u017a,one"),
+                               QStringLiteral("\U0001f680,\"two, \"\"quoted\"\"\nlines\"")};
+    QByteArray bytes = QStringEncoder(QStringConverter::Encoding(encoding))(input.join(lineEnding));
+    QBuffer buffer(&bytes);
+    QVERIFY(buffer.open(QIODevice::ReadOnly));
+    QTextStream stream(&buffer);
+    stream.setEncoding(QStringConverter::Encoding(encoding));
+    CsvReader reader(stream, CsvFormat::DEFAULT);
+
+    QCOMPARE(reader.next(), (QStringList{"name", "value"}));
+    QCOMPARE(reader.next(), (QStringList{QStringLiteral("\u0141\u00f3d\u017a"), "one"}));
+    QCOMPARE(reader.next(), (QStringList{QStringLiteral("\U0001f680"), "two, \"quoted\"\nlines"}));
+    QVERIFY(reader.atEnd());
+    QVERIFY(reader.next().isEmpty());
+}
+
+void DsvFormatsTestTest::testCsvReaderLookahead_data()
+{
+    QTest::addColumn<QByteArray>("bytes");
+    QTest::addColumn<QStringList>("expected");
+    QTest::newRow("invalid-utf8-after-cr") << QByteArray::fromHex("610dff620d63")
+                                           << QStringList{"a", QStringLiteral("\ufffdb"), "c"};
+    QTest::newRow("embedded-bom-after-cr") << QByteArray::fromHex("610defbbbf620d63")
+                                            << QStringList{"a", QStringLiteral("\ufeffb"), "c"};
+    QTest::newRow("last-character-buffered") << QByteArray("a\rb") << QStringList{"a", "b"};
+    QTest::newRow("last-supplementary-character") << QByteArray::fromHex("610df09f9a80")
+                                                  << QStringList{"a", QStringLiteral("\U0001f680")};
+    QTest::newRow("last-row-empty") << QByteArray("a\r\r") << QStringList{"a", ""};
+}
+
+void DsvFormatsTestTest::testCsvReaderLookahead()
+{
+    QFETCH(QByteArray, bytes);
+    QFETCH(QStringList, expected);
+
+    QTemporaryFile file;
+    QVERIFY(file.open());
+    QCOMPARE(file.write(bytes), bytes.size());
+    QVERIFY(file.seek(0));
+    QTextStream stream(&file);
+    stream.setEncoding(QStringConverter::Utf8);
+    CsvReader reader(stream, CsvFormat::DEFAULT);
+
+    for (const QString& field : expected)
+    {
+        QVERIFY(!reader.atEnd());
+        QCOMPARE(reader.next(), QStringList{field});
+    }
+    QVERIFY(reader.atEnd());
+    QVERIFY(reader.next().isEmpty());
+}
+
+void DsvFormatsTestTest::testCsvReaderLongSeparator()
+{
+    QString input = QStringLiteral("name|||value\nfull|||one|\n\U0001f680|||three");
+    QTextStream stream(&input);
+    CsvFormat format(QStringList{"|||"}, QStringList{"\r\n", "\n", "\r"});
+    format.strictColumnSeparator = true;
+    CsvReader reader(stream, format);
+
+    QCOMPARE(reader.next(), (QStringList{"name", "value"}));
+    QCOMPARE(reader.next(), (QStringList{"full", "one|"}));
+    QCOMPARE(reader.next(), (QStringList{QStringLiteral("\U0001f680"), "three"}));
+    QVERIFY(reader.atEnd());
 }
 
 void DsvFormatsTestTest::testCsvPerformance()

@@ -7,6 +7,7 @@
 #include <QVariant>
 #include <QFile>
 #include <QTextStream>
+#include <utility>
 
 CsvImport::CsvImport()
 {
@@ -24,8 +25,6 @@ ImportManager::StandardConfigFlags CsvImport::standardOptionsToEnable() const
 
 bool CsvImport::beforeImport(const ImportManager::StandardImportConfig& config)
 {
-    defineCsvFormat();
-
     file = new QFile(config.inputFileName);
     if (!file->open(QFile::ReadOnly) || !file->isReadable())
     {
@@ -36,11 +35,11 @@ bool CsvImport::beforeImport(const ImportManager::StandardImportConfig& config)
 
     stream = new QTextStream(file);
     stream->setEncoding(textEncodingForName(config.codec));
+    reader.emplace(*stream, defineCsvFormat());
 
     if (!extractColumns())
     {
-        safe_delete(stream);
-        safe_delete(file);
+        afterImport();
         return false;
     }
 
@@ -49,15 +48,17 @@ bool CsvImport::beforeImport(const ImportManager::StandardImportConfig& config)
 
 void CsvImport::afterImport()
 {
+    reader.reset();
+    firstDataRow.clear();
     safe_delete(stream);
     safe_delete(file);
 }
 
 bool CsvImport::extractColumns()
 {
-    QStringList deserializedEntry = CsvSerializer::deserializeOneEntry(*stream, csvFormat);
-    while (deserializedEntry.isEmpty() && !stream->atEnd())
-        deserializedEntry = CsvSerializer::deserializeOneEntry(*stream, csvFormat);
+    QStringList deserializedEntry = reader->next();
+    while (deserializedEntry.isEmpty() && !reader->atEnd())
+        deserializedEntry = reader->next();
 
     if (deserializedEntry.isEmpty())
     {
@@ -67,7 +68,7 @@ bool CsvImport::extractColumns()
 
     if (cfg.CsvImport.FirstRowAsColumns.get())
     {
-        columnNames = deserializedEntry;
+        columnNames = std::move(deserializedEntry);
     }
     else
     {
@@ -76,15 +77,15 @@ bool CsvImport::extractColumns()
         for (int i = 1, total = deserializedEntry.size(); i <= total; ++i)
             columnNames << colTmp.arg(i);
 
-        stream->seek(0);
+        firstDataRow = std::move(deserializedEntry);
     }
 
     return true;
 }
 
-void CsvImport::defineCsvFormat()
+CsvFormat CsvImport::defineCsvFormat()
 {
-    csvFormat = CsvFormat();
+    CsvFormat csvFormat;
     csvFormat.rowSeparators = QStringList({"\r\n", "\n", "\r"});
     csvFormat.multipleRowSeparators = true;
     csvFormat.strictRowSeparator = true;
@@ -110,6 +111,7 @@ void CsvImport::defineCsvFormat()
     }
 
     csvFormat.calculateSeparatorMaxLengths();
+    return csvFormat;
 }
 
 QList<ImportPlugin::ColumnDefinition> CsvImport::getColumns() const
@@ -123,7 +125,7 @@ QList<ImportPlugin::ColumnDefinition> CsvImport::getColumns() const
 
 QList<QVariant> CsvImport::next()
 {
-    QStringList deserializedEntry = CsvSerializer::deserializeOneEntry(*stream, csvFormat);
+    QStringList deserializedEntry = firstDataRow.isEmpty() ? reader->next() : std::exchange(firstDataRow, {});
 
     QList<QVariant> values;
     if (deserializedEntry.isEmpty())

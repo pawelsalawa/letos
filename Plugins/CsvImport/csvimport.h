@@ -6,6 +6,7 @@
 #include "plugins/genericplugin.h"
 #include "config_builder.h"
 #include "csvserializer.h"
+#include <optional>
 
 CFG_CATEGORIES_EX(CsvImportConfig, CSVIMPORTSHARED_EXPORT,
      CFG_CATEGORY_EX(CsvImport, CSVIMPORTSHARED_EXPORT,
@@ -44,12 +45,13 @@ class CSVIMPORTSHARED_EXPORT CsvImport : public GenericPlugin, public ImportPlug
 
     private:
         bool extractColumns();
-        void defineCsvFormat();
+        CsvFormat defineCsvFormat();
 
         QFile* file = nullptr;
         QTextStream* stream = nullptr;
+        std::optional<CsvReader> reader;
+        QStringList firstDataRow;
         QStringList columnNames;
-        CsvFormat csvFormat;
         CFG_LOCAL_PERSISTABLE(CsvImportConfig, cfg)
 };
 

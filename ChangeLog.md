@@ -7,6 +7,7 @@
 - BUGFIX: #5850 Fixed crash on recent MacOS versions.
 - BUGFIX: #5842 Fixed saving SQL history entires.
 - BUGFIX: #5849 Fixed file dialogs for exporting certain settings of the applications (i.e. functions collection, etc), so the use the Save File dialog, instead of Open File variant. Thanks to @yyamasak-rias!
+- BUGFIX: Fixed Csv importing for various line-ending types.
 
 ### 4.0.4
 - CHANGE: #5819 Added an option on the Database list configuration page to expand or collapse connected databases on double-click instead of opening their settings.

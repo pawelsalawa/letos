@@ -386,6 +386,7 @@ void DbTreeModel::dbUpdated(const QString& oldName, Db* db)
 
     item->setText(db->getName());
     item->setDb(db->getName());
+    populateChildItemsWithDb(item, db);
     item->updateDbIcon();
 }
 

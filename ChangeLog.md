@@ -4,6 +4,7 @@
 - BUGFIX: #5836 Fixed creating nested groups in database list.
 - BUGFIX: #5841 Compilation fix for FreeBSD.
 - BUGFIX: #5850 Fixed crash on recent MacOS versions.
+- BUGFIX: #5842 Fixed saving SQL history entires.
 
 ### 4.0.4
 - CHANGE: #5819 Added an option on the Database list configuration page to expand or collapse connected databases on double-click instead of opening their settings.

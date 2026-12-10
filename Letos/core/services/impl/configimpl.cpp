@@ -310,8 +310,9 @@ qint64 ConfigImpl::addSqlHistory(const QString& sql, const QString& dbName, int 
     }
 
     sqlHistoryMutex.lock();
-    runInThread([=, this]{ asyncAddSqlHistory(sqlHistoryId, sql, dbName, timeSpentMillis, rowsAffected); });
-    return sqlHistoryId++;
+    const qint64 id = sqlHistoryId++;
+    runInThread([=, this]{ asyncAddSqlHistory(id, sql, dbName, timeSpentMillis, rowsAffected); });
+    return id;
 }
 
 void ConfigImpl::updateSqlHistory(qint64 id, const QString& sql, const QString& dbName, int timeSpentMillis, int rowsAffected)

@@ -399,6 +399,7 @@ class GUI_API_EXPORT SqlQueryModel : public QStandardItemModel
         QHash<SqlQueryItem*, QVariant> readCellValues(SelectCellsQueryBuilder& queryBuilder, const QHash<RowId, QSet<SqlQueryItem*> >& itemsPerRowId);
         void storeStep1NumbersFromExecution();
         void storeStep2NumbersFromExecution();
+        void updateResultCounts(quint64 rowsAffected, quint64 rowsReturned);
         void restoreNumbersToQueryExecutor();
         QList<SqlQueryItem*> filterOutCommittedItems(const QList<SqlQueryItem*>& items);
         void commitInternal(const QList<SqlQueryItem*>& items);
@@ -539,7 +540,6 @@ class GUI_API_EXPORT SqlQueryModel : public QStandardItemModel
     private slots:
         void handleExecFinished(SqlQueryPtr results);
         void handleExecFailed(int code, QString errorMessage);
-        void resultsCountingFinished(quint64 rowsAffected, quint64 rowsReturned, int totalPages);
 
     public slots:
         void itemValueEdited(SqlQueryItem* item);

@@ -33,7 +33,11 @@ SqlQueryModel::SqlQueryModel(QObject *parent) :
     queryExecutor->setDataLengthLimit(cellDataLengthLimit);
     connect(queryExecutor, SIGNAL(executionFinished(SqlQueryPtr)), this, SLOT(handleExecFinished(SqlQueryPtr)));
     connect(queryExecutor, SIGNAL(executionFailed(int,QString)), this, SLOT(handleExecFailed(int,QString)));
-    connect(queryExecutor, SIGNAL(resultsCountingFinished(quint64,quint64,int)), this, SLOT(resultsCountingFinished(quint64,quint64,int)));
+    connect(queryExecutor, &QueryExecutor::resultsCountingFinished, this, [this](quint64 rowsAffected, quint64 rowsReturned)
+    {
+        updateResultCounts(rowsAffected, rowsReturned);
+        emit storeExecutionInHistory();
+    });
 
     NotifyManager* notifyManager = NotifyManager::getInstance();
     connect(notifyManager, SIGNAL(objectModified(Db*,QString,QString)), this, SLOT(handlePossibleTableModification(Db*,QString,QString)));
@@ -1531,24 +1535,22 @@ void SqlQueryModel::handleExecFailed(int code, QString errorMessage)
         emit executionFailed(tr("Error while executing SQL query on database '%1': %2").arg(db->getName(), errorMessage));
 
     restoreNumbersToQueryExecutor();
-    resultsCountingFinished(0, 0, 0);
+    updateResultCounts(0, 0);
 
     reloading = false;
 }
 
-void SqlQueryModel::resultsCountingFinished(quint64 rowsAffected, quint64 rowsReturned, int totalPages)
+void SqlQueryModel::updateResultCounts(quint64 rowsAffected, quint64 rowsReturned)
 {
     // TotalPages provided by QueryExecutor is wrong if there are tons of columns in results, as row limit is applied
     // to prevent memory exhaustion. QueryExecutor is not aware of the limit at the moment of execution, so it calculates
     // total number of pages incorrectly.
-    Q_UNUSED(totalPages);
 
     this->rowsAffected = rowsAffected;
     this->totalRowsReturned = rowsReturned;
     this->totalPages = (int)qCeil(((double)totalRowsReturned) / ((double)getRowsPerPage()));
     detachDatabases();
     emit totalRowsAndPagesAvailable();
-    emit storeExecutionInHistory();
 }
 
 void SqlQueryModel::itemValueEdited(SqlQueryItem* item)

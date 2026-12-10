@@ -2,6 +2,7 @@
 
 ### 4.0.5
 - ADDED: Task bar now can display all tasks in multiple rows, instead of wrapping them under dropdown menu. Thanks to @kolardav!
+- ADDED: #5846 Database list sorting options from context menu.
 - BUGFIX: #5836 Fixed creating nested groups in database list.
 - BUGFIX: #5841 Compilation fix for FreeBSD.
 - BUGFIX: #5850 Fixed crash on recent MacOS versions.

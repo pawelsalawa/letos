@@ -6,6 +6,7 @@
 #include "common/extactioncontainer.h"
 #include "gui_global.h"
 #include <QModelIndexList>
+#include <QPointer>
 #include <QWidget>
 
 
@@ -176,6 +177,7 @@ class GUI_API_EXPORT EditorWindow : public MdiChild
         qint64 lastQueryHistoryId = 0;
         qint64 pendingQueryChanges = 0;
         QString lastSuccessfulQuery;
+        QPointer<Db> explicitlyQueriedDatabase;
         QMenu* sqlHistoryMenu = nullptr;
         bool settingSqlContents = false;
         ResultsDisplayMode resultsPrevDisplayMode = ResultsDisplayMode::BELOW_QUERY;

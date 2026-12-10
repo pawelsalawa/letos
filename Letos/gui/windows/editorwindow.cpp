@@ -9,6 +9,7 @@
 #include "iconmanager.h"
 #include "services/notifymanager.h"
 #include "dbtree/dbtree.h"
+#include "dbtree/dbtreemodel.h"
 #include "datagrid/sqlqueryitem.h"
 #include "datagrid/sqlqueryview.h"
 #include "mainwindow.h"
@@ -143,6 +144,11 @@ void EditorWindow::init()
 
     connect(resultsModel, SIGNAL(executionSuccessful()), this, SLOT(executionSuccessful()));
     connect(resultsModel, SIGNAL(executionFailed(QString)), this, SLOT(executionFailed(QString)));
+    connect(resultsModel, &SqlQueryModel::loadingEnded, this, [this](bool successful)
+    {
+        if (!successful)
+            explicitlyQueriedDatabase.clear();
+    });
     connect(resultsModel, SIGNAL(storeExecutionInHistory()), this, SLOT(storeExecutionInHistory()));
 
     connect(ui->bottomResultsSplitter, &QSplitter::splitterMoved, MAINWINDOW, &MainWindow::scheduleSessionSave);
@@ -652,6 +658,8 @@ void EditorWindow::execQuery(int explain, QueryExecMode querySelectionMode)
     resultsModel->setQuery(sql);
     resultsModel->setParams(bindParams);
     resultsModel->setQueryCountLimitForSmartMode(queryLimitForSmartExecution);
+    if (!resultsModel->isExecutionInProgress())
+        explicitlyQueriedDatabase = getCurrentDb();
     ui->dataView->refreshData(false);
     updateState();
     updateManualCommitStatus();
@@ -955,6 +963,9 @@ void EditorWindow::dbChanged()
 
 void EditorWindow::executionSuccessful()
 {
+    QPointer<Db> usedDb = explicitlyQueriedDatabase;
+    explicitlyQueriedDatabase.clear();
+
     double secs = ((double)resultsModel->getExecutionTime()) / 1000000000;
     QString time = QString::number(secs, 'f', CFG_UI.General.SqlEditorExecTimePrecision.get());
     while (time.endsWith("0") && time.contains("."))
@@ -988,10 +999,14 @@ void EditorWindow::executionSuccessful()
     STATUSFIELD->releaseFadeOutFor(this);
     updateState();
     clearReadOnlyManualTx(true);
+
+    if (usedDb)
+        DBTREE->getModel()->recordDatabaseUse(usedDb);
 }
 
 void EditorWindow::executionFailed(const QString &errorText)
 {
+    explicitlyQueriedDatabase.clear();
     notifyError(errorText);
     STATUSFIELD->releaseFadeOutFor(this);
     updateState();

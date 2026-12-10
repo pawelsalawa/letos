@@ -2695,6 +2695,26 @@ Przeglądanie pozostałych stron będzie możliwe kiedy liczenie wierszy zostani
   <context>
     <name>DbTree</name>
     <message>
+      <location filename="../dbtree/dbtree.cpp" line="822"/>
+      <source>Sort databases</source>
+      <translation>Sortuj bazy danych</translation>
+    </message>
+    <message>
+      <location filename="../dbtree/dbtree.cpp" line="832"/>
+      <source>Manual order</source>
+      <translation>Ręcznie</translation>
+    </message>
+    <message>
+      <location filename="../dbtree/dbtree.cpp" line="833"/>
+      <source>Alphabetical</source>
+      <translation>Alfabetycznie</translation>
+    </message>
+    <message>
+      <location filename="../dbtree/dbtree.cpp" line="834"/>
+      <source>Recently used</source>
+      <translation>Ostatnio używane</translation>
+    </message>
+    <message>
       <location filename="../dbtree/dbtree.ui" line="20"/>
       <source>Databases</source>
       <translation>Bazy danych</translation>

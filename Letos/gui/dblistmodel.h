@@ -66,6 +66,7 @@ class GUI_API_EXPORT DbListModel : public QAbstractListModel
         QComboBox* comboBox = nullptr;
 
     private slots:
+        void treeDatabaseOrderChanged();
         void dbConnected(Db* db);
         void dbDisconnected(Db* db);
 

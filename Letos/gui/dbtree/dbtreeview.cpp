@@ -351,6 +351,7 @@ void DbTreeView::startDrag(Qt::DropActions supportedActions)
     drag->setHotSpot(QPoint(-10, -10));
 
     QList<DbTreeItem*> items = model()->getItemsForIndexes(indexes);
+    const bool movesItemsDirectly = model()->movesDatabaseItemsDirectly(items);
     bool targetIsThisTree = false;
     connect(drag, &QDrag::targetChanged, this, [this, drag, items, &targetIsThisTree](QObject *target)
     {
@@ -374,7 +375,7 @@ void DbTreeView::startDrag(Qt::DropActions supportedActions)
     });
 
     Qt::DropAction res = drag->exec(Qt::MoveAction | Qt::CopyAction | Qt::LinkAction, Qt::MoveAction);
-    if (res == Qt::MoveAction && targetIsThisTree)
+    if (res == Qt::MoveAction && targetIsThisTree && !movesItemsDirectly)
         model()->deleteIndexesAfterMove(items);
 }
 

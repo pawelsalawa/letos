@@ -13,6 +13,8 @@
 #include "db/invaliddb.h"
 #include "services/notifymanager.h"
 #include <QMimeData>
+#include <QCollator>
+#include <QDateTime>
 #include <QDebug>
 #include <QFile>
 #include <QFileInfo>
@@ -22,6 +24,7 @@
 #include <QWidgetAction>
 #include <QClipboard>
 #include <QElapsedTimer>
+#include <algorithm>
 
 const QString DbTreeModel::toolTipTableTmp = R"(<table>%1</table>)";
 const QString DbTreeModel::toolTipHdrRowTmp = R"(<tr><th><img src="%1" width="16" height="16"/></th><th colspan=2>%2</th></tr>)";
@@ -29,15 +32,22 @@ const QString DbTreeModel::toolTipRowTmp = R"(<tr><td></td><td>%1</td><td align=
 const QString DbTreeModel::toolTipIconRowTmp = R"(<tr><td><img src="%1" width="16" height="16"/></td><td>%2</td><td align="right">%3</td></tr>)";
 const QString DbTreeModel::toolTipFooterRowTmp = R"(<tr><td></td><td colspan=2><p align="center"><i>%1</i></p></td></tr>)";
 
-DbTreeModel::DbTreeModel()
+DbTreeModel::DbTreeModel() :
+    lastDatabaseUse(CFG_UI.DbList.LastDatabaseUse.get())
 {
     setItemPrototype(DbTreeItemFactory::createPrototype());
+    setSortRole(DisplayRowRole);
     connectDbManagerSignals();
 
     connect(CFG, SIGNAL(massSaveBegins()), this, SLOT(massSaveBegins()));
     connect(CFG, SIGNAL(massSaveCommitted()), this, SLOT(massSaveCommitted()));
     connect(CFG_UI.DbList.ShowSystemObjects, SIGNAL(changed(QVariant)), this, SLOT(markSchemaReloadingRequired()));
     connect(CFG_UI.DbList.ShowRegularTableLabels, SIGNAL(changed(QVariant)), this, SLOT(markSchemaReloadingRequired()));
+    connect(CFG_UI.DbList.SortDatabases, &CfgEntry::changed, this, &DbTreeModel::updateDatabaseOrder);
+
+    databaseUseSaveTimer.setSingleShot(true);
+    databaseUseSaveTimer.setInterval(500);
+    connect(&databaseUseSaveTimer, &QTimer::timeout, this, &DbTreeModel::storeDatabaseUse);
 
     dbOrganizer = new DbObjectOrganizer(confirmReferencedTables, resolveNameConflict, confirmConversion, confirmConversionErrors);
     dbOrganizer->setAutoDelete(false);
@@ -62,15 +72,9 @@ void DbTreeModel::connectDbManagerSignals()
 
 void DbTreeModel::move(QStandardItem *itemToMove, QStandardItem *newParentItem, int newRow)
 {
-    QStandardItem* currParent = dynamic_cast<DbTreeItem*>(itemToMove)->parentItem();
+    QStandardItem* currParent = static_cast<DbTreeItem*>(itemToMove)->parentItem();
     if (!newParentItem)
         newParentItem = root();
-
-    if (newParentItem == currParent)
-    {
-        move(itemToMove, newRow);
-        return;
-    }
 
     for (QStandardItem* ancestor = newParentItem; ancestor; ancestor = ancestor->parent())
     {
@@ -78,26 +82,37 @@ void DbTreeModel::move(QStandardItem *itemToMove, QStandardItem *newParentItem, 
             return;
     }
 
-    int oldRow = itemToMove->index().row();
+    const int oldRow = itemToMove->row();
+    if (hasAutomaticDatabaseOrder())
+    {
+        QStandardItem* before = newRow < 0 ? nullptr : newParentItem->child(newRow);
+        if (before == itemToMove)
+            return;
+
+        auto children = childrenInManualOrder(newParentItem);
+        children.removeOne(itemToMove);
+        children.insert(before ? children.indexOf(before) : children.size(), itemToMove);
+        for (int row = 0; row < children.size(); ++row)
+            children[row]->setData(row, ManualRowRole);
+    }
+
     currParent->takeRow(oldRow);
+
+    if (newParentItem == currParent && oldRow < newRow)
+        --newRow;
 
     if (newRow > newParentItem->rowCount() || newRow < 0)
         newParentItem->appendRow(itemToMove);
     else
         newParentItem->insertRow(newRow, itemToMove);
+
+    if (hasAutomaticDatabaseOrder())
+        updateDatabaseOrder();
 }
 
 void DbTreeModel::move(QStandardItem *itemToMove, int newRow)
 {
-    QStandardItem* currParent = dynamic_cast<DbTreeItem*>(itemToMove)->parentItem();
-    int oldRow = itemToMove->index().row();
-    currParent->takeRow(oldRow);
-    if (newRow > currParent->rowCount() || newRow  < 0)
-        currParent->appendRow(itemToMove);
-    else if (oldRow < newRow)
-        currParent->insertRow(newRow - 1, itemToMove);
-    else
-        currParent->insertRow(newRow, itemToMove);
+    move(itemToMove, static_cast<DbTreeItem*>(itemToMove)->parentItem(), newRow);
 }
 
 void DbTreeModel::deleteGroup(QStandardItem *groupItem)
@@ -107,8 +122,8 @@ void DbTreeModel::deleteGroup(QStandardItem *groupItem)
         parentItem = root();
 
     int newRow = groupItem->index().row();
-    for (QStandardItem* child : dynamic_cast<DbTreeItem*>(groupItem)->childs())
-        move(child, parentItem, newRow);
+    for (QStandardItem* child : childrenInManualOrder(groupItem))
+        move(child, parentItem, hasAutomaticDatabaseOrder() ? groupItem->row() : newRow);
 
     parentItem->removeRow(groupItem->row());
 }
@@ -128,8 +143,173 @@ DbTreeItem* DbTreeModel::createGroup(const QString& name, QStandardItem* parent)
         parent = root();
 
     DbTreeItem* item = DbTreeItemFactory::createDir(name, this);
-    parent->appendRow(item);
+    appendDatabaseTreeItem(parent, item);
     return item;
+}
+
+DbTreeModel::DatabaseSortOrder DbTreeModel::getDatabaseSortOrder() const
+{
+    return databaseSortOrder;
+}
+
+void DbTreeModel::setDatabaseSortOrder(DatabaseSortOrder order)
+{
+    switch (order)
+    {
+        case DatabaseSortOrder::Manual:
+            CFG_UI.DbList.SortDatabases.set("Manual");
+            break;
+        case DatabaseSortOrder::Alphabetical:
+            CFG_UI.DbList.SortDatabases.set("Alphabetical");
+            break;
+        case DatabaseSortOrder::RecentlyUsed:
+            CFG_UI.DbList.SortDatabases.set("RecentlyUsed");
+            break;
+    }
+}
+
+void DbTreeModel::recordDatabaseUse(Db* db)
+{
+    if (!db || DBLIST->getByName(db->getName()) != db)
+        return;
+
+    lastDatabaseUse.insert(db->getName(), QDateTime::currentMSecsSinceEpoch());
+    databaseUseSaveTimer.start();
+    if (databaseSortOrder == DatabaseSortOrder::RecentlyUsed)
+        updateDatabaseOrder();
+}
+
+bool DbTreeModel::hasAutomaticDatabaseOrder() const
+{
+    return databaseSortOrder != DatabaseSortOrder::Manual;
+}
+
+bool DbTreeModel::movesDatabaseItemsDirectly(const QList<DbTreeItem*>& items) const
+{
+    return hasAutomaticDatabaseOrder() && !items.isEmpty()
+        && std::all_of(items.begin(), items.end(), [](const DbTreeItem* item)
+        {
+            return item->getType() == DbTreeItem::Type::DB || item->getType() == DbTreeItem::Type::DIR;
+        });
+}
+
+QList<QStandardItem*> DbTreeModel::childrenInManualOrder(QStandardItem* parent) const
+{
+    QList<QStandardItem*> children;
+    children.reserve(parent->rowCount());
+    for (int row = 0; row < parent->rowCount(); ++row)
+        children.append(parent->child(row));
+
+    if (hasAutomaticDatabaseOrder())
+    {
+        std::sort(children.begin(), children.end(), [](const QStandardItem* left, const QStandardItem* right)
+        {
+            return left->data(ManualRowRole).toInt() < right->data(ManualRowRole).toInt();
+        });
+    }
+    return children;
+}
+
+void DbTreeModel::appendDatabaseTreeItem(QStandardItem* parent, DbTreeItem* item)
+{
+    if (hasAutomaticDatabaseOrder())
+    {
+        int nextRow = 0;
+        for (int row = 0; row < parent->rowCount(); ++row)
+            nextRow = std::max(nextRow, parent->child(row)->data(ManualRowRole).toInt() + 1);
+        item->setData(nextRow, ManualRowRole);
+    }
+    parent->appendRow(item);
+}
+
+void DbTreeModel::captureManualOrder(QStandardItem* parent)
+{
+    for (int row = 0; row < parent->rowCount(); ++row)
+    {
+        auto* item = static_cast<DbTreeItem*>(parent->child(row));
+        item->setData(row, ManualRowRole);
+        if (item->getType() == DbTreeItem::Type::DIR)
+            captureManualOrder(item);
+    }
+}
+
+bool DbTreeModel::prepareDisplayOrder(QStandardItem* parent, DatabaseSortOrder order, const QCollator& collator)
+{
+    const auto children = childrenInManualOrder(parent);
+    const bool sortDatabases = order != DatabaseSortOrder::Manual;
+    QList<QStandardItem*> databases;
+    bool changed = false;
+    for (auto* child : children)
+    {
+        auto type = static_cast<DbTreeItem*>(child)->getType();
+        if (type == DbTreeItem::Type::DIR)
+            changed |= prepareDisplayOrder(child, order, collator);
+        else if (sortDatabases && type == DbTreeItem::Type::DB)
+            databases.append(child);
+    }
+
+    if (order == DatabaseSortOrder::Alphabetical)
+    {
+        std::stable_sort(databases.begin(), databases.end(), [&collator](const QStandardItem* left, const QStandardItem* right)
+        {
+            return collator.compare(left->text(), right->text()) < 0;
+        });
+    }
+    else if (order == DatabaseSortOrder::RecentlyUsed)
+    {
+        std::stable_sort(databases.begin(), databases.end(), [this](const QStandardItem* left, const QStandardItem* right)
+        {
+            return lastDatabaseUse.value(left->text()).toLongLong() > lastDatabaseUse.value(right->text()).toLongLong();
+        });
+    }
+
+    // Keep group rows in their manual slots and replace only the database rows.
+    int dbIndex = 0;
+    for (int row = 0; row < children.size(); ++row)
+    {
+        auto* item = children[row];
+        if (sortDatabases && static_cast<DbTreeItem*>(item)->getType() == DbTreeItem::Type::DB)
+            item = databases[dbIndex++];
+
+        changed |= item->row() != row;
+        item->setData(row, DisplayRowRole);
+    }
+    return changed;
+}
+
+void DbTreeModel::updateDatabaseOrder()
+{
+    if (filteringInProgress)
+    {
+        databaseOrderUpdatePending = true;
+        return;
+    }
+
+    databaseOrderUpdatePending = false;
+    const QString setting = CFG_UI.DbList.SortDatabases.get();
+    auto order = DatabaseSortOrder::Manual;
+    if (setting == "Alphabetical" || setting == "true") // The original setting was a boolean.
+        order = DatabaseSortOrder::Alphabetical;
+    else if (setting == "RecentlyUsed")
+        order = DatabaseSortOrder::RecentlyUsed;
+
+    if (order == DatabaseSortOrder::Manual && !hasAutomaticDatabaseOrder())
+        return;
+
+    if (!hasAutomaticDatabaseOrder())
+    {
+        captureManualOrder(root());
+        databaseSortOrder = order;
+    }
+
+    QCollator collator;
+    collator.setCaseSensitivity(Qt::CaseInsensitive);
+    // Qt updates persistent indexes with the layout, preserving selection and expanded nodes.
+    if (prepareDisplayOrder(root(), order, collator))
+        root()->sortChildren(0);
+
+    databaseSortOrder = order;
+    emit databaseOrderChanged();
 }
 
 QStringList DbTreeModel::getGroupFor(QStandardItem *item)
@@ -184,6 +364,9 @@ void DbTreeModel::applyFilter(QStandardItem *parentItem, const QString &filter)
         queuedFilterValue.clear();
         applyFilter(root(), newFilterValue);
     }
+
+    if (databaseOrderUpdatePending)
+        updateDatabaseOrder();
 }
 
 bool DbTreeModel::applyFilterRecursively(QStandardItem *parentItem, const QString &filter)
@@ -227,6 +410,21 @@ void DbTreeModel::storeGroups()
 {
     QList<Config::DbGroupPtr> groups = childsToConfig(invisibleRootItem());
     CFG->storeGroups(groups);
+    if (databaseUseSaveTimer.isActive())
+        storeDatabaseUse();
+}
+
+void DbTreeModel::storeDatabaseUse()
+{
+    databaseUseSaveTimer.stop();
+    QVariantHash persistentUse;
+    for (const auto& db : CFG->dbList())
+    {
+        const auto timestamp = lastDatabaseUse.constFind(db->name);
+        if (timestamp != lastDatabaseUse.cend())
+            persistentUse.insert(db->name, timestamp.value());
+    }
+    CFG_UI.DbList.LastDatabaseUse.set(persistentUse);
 }
 
 void DbTreeModel::readGroups(QList<Db*> dbList)
@@ -249,10 +447,10 @@ QList<Config::DbGroupPtr> DbTreeModel::childsToConfig(QStandardItem *item)
 {
     QList<Config::DbGroupPtr> groups;
     Config::DbGroupPtr group;
-    DbTreeItem* dbTreeItem = nullptr;
-    for (int i = 0; i < item->rowCount(); i++)
+    const auto children = childrenInManualOrder(item);
+    for (int i = 0; i < children.size(); ++i)
     {
-        dbTreeItem = dynamic_cast<DbTreeItem*>(item->child(i));
+        auto* dbTreeItem = static_cast<DbTreeItem*>(children[i]);
         switch (dbTreeItem->getType())
         {
             case DbTreeItem::Type::DIR:
@@ -371,7 +569,9 @@ void DbTreeModel::dbAdded(Db* db)
 {
     DbTreeItem* item = DbTreeItemFactory::createDb(db->getName(), this);
     item->setDb(db);
-    root()->appendRow(item);
+    appendDatabaseTreeItem(root(), item);
+    if (hasAutomaticDatabaseOrder())
+        updateDatabaseOrder();
     emit dbItemAdded(item);
 }
 
@@ -386,8 +586,19 @@ void DbTreeModel::dbUpdated(const QString& oldName, Db* db)
 
     item->setText(db->getName());
     item->setDb(db->getName());
+    if (oldName != db->getName())
+    {
+        const QVariant timestamp = lastDatabaseUse.take(oldName);
+        if (timestamp.isValid())
+        {
+            lastDatabaseUse.insert(db->getName(), timestamp);
+            databaseUseSaveTimer.start();
+        }
+    }
     populateChildItemsWithDb(item, db);
     item->updateDbIcon();
+    if (hasAutomaticDatabaseOrder())
+        updateDatabaseOrder();
 }
 
 void DbTreeModel::dbRemoved(Db* db)
@@ -397,6 +608,9 @@ void DbTreeModel::dbRemoved(Db* db)
 
 void DbTreeModel::dbRemoved(const QString& name)
 {
+    if (lastDatabaseUse.remove(name))
+        databaseUseSaveTimer.start();
+
     QStandardItem* item = findItem(DbTreeItem::Type::DB, name);
     if (!item)
     {
@@ -415,6 +629,9 @@ void DbTreeModel::dbRemoved(QStandardItem* item)
     parent->removeRow(item->index().row());
     if (!parent->hasChildren())
         treeView->collapse(parent->index());
+
+    if (hasAutomaticDatabaseOrder())
+        updateDatabaseOrder();
 }
 
 void DbTreeModel::interrupt()
@@ -1075,7 +1292,9 @@ QStandardItem* DbTreeModel::root() const
 void DbTreeModel::loadDbList()
 {
     clear();
+    databaseSortOrder = DatabaseSortOrder::Manual;
     readGroups(DBLIST->getDbList());
+    updateDatabaseOrder();
 }
 
 void DbTreeModel::itemChangedVisibility(DbTreeItem* item)
@@ -1170,7 +1389,14 @@ bool DbTreeModel::canDropMimeData(const QMimeData* data, Qt::DropAction action, 
 
 bool DbTreeModel::dropMimeData(const QMimeData* data, Qt::DropAction action, int row, int column, const QModelIndex& parent)
 {
-    Q_UNUSED(action);
+    if (hasAutomaticDatabaseOrder() && data->hasFormat(MIMETYPE))
+    {
+        const auto items = getDragItems(data);
+        if (movesDatabaseItemsDirectly(items))
+            return action == Qt::MoveAction
+                && dropSortedDatabaseItems(items, parent.isValid() ? itemFromIndex(parent) : root(), row);
+    }
+
     // The result means: do we want the old item to be removed from the tree?
     bool invokeStdAction = false;
     bool res = pasteData(data, row, column, parent, Qt::IgnoreAction, &invokeStdAction);
@@ -1178,6 +1404,42 @@ bool DbTreeModel::dropMimeData(const QMimeData* data, Qt::DropAction action, int
         return res;
 
     return QStandardItemModel::dropMimeData(data, action, row, column, parent);
+}
+
+bool DbTreeModel::dropSortedDatabaseItems(const QList<DbTreeItem*>& items, QStandardItem* parent, int row)
+{
+    auto* group = dynamic_cast<DbTreeItem*>(parent);
+    if (parent != root() && (!group || group->getType() != DbTreeItem::Type::DIR))
+        return false;
+
+    for (auto* ancestor = group; ancestor; ancestor = ancestor->parentDbTreeItem())
+    {
+        if (items.contains(ancestor))
+            return false;
+    }
+
+    // Keep an item as the insertion anchor as the visible rows change during the move.
+    auto* before = static_cast<DbTreeItem*>(parent->child(row));
+    while (before && items.contains(before))
+        before = static_cast<DbTreeItem*>(parent->child(before->row() + 1));
+
+    bool moved = false;
+    for (auto* item : items)
+    {
+        if (item->getType() == DbTreeItem::Type::DB && item->parentItem() == parent)
+            continue;
+
+        bool ancestorIsDragged = false;
+        for (auto* ancestor = item->parentDbTreeItem(); ancestor; ancestor = ancestor->parentDbTreeItem())
+            ancestorIsDragged |= items.contains(ancestor);
+
+        if (!ancestorIsDragged)
+        {
+            move(item, parent, before ? before->row() : -1);
+            moved = true;
+        }
+    }
+    return moved;
 }
 
 bool DbTreeModel::pasteData(const QMimeData* data, int row, int column, const QModelIndex& parent, Qt::DropAction defaultAction, bool* invokeStdAction)

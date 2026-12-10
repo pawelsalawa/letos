@@ -4,6 +4,7 @@
 #include "dialogs/triggerdialog.h"
 #include "common/utils_sql.h"
 #include "dbtree/dbtree.h"
+#include "dbtree/dbtreemodel.h"
 #include "schemaresolver.h"
 #include "services/notifymanager.h"
 #include "mdiarea.h"
@@ -108,6 +109,7 @@ ViewWindow* DbObjectDialogs::editView(const QString& database, const QString& vi
         if (win->getDb() == db && win->getView() == view)
         {
             mdiArea->setActiveSubWindow(mdiWin);
+            mainWindow->getDbTree()->getModel()->recordDatabaseUse(db);
             return win;
         }
     }
@@ -120,6 +122,7 @@ ViewWindow* DbObjectDialogs::editView(const QString& database, const QString& vi
     }
 
     mdiArea->addSubWindow(win);
+    mainWindow->getDbTree()->getModel()->recordDatabaseUse(db);
     return win;
 }
 
@@ -414,6 +417,7 @@ TableWindow* DbObjectDialogs::editTable(const QString& database, const QString& 
         if (win->getDb() == db && win->getTable() == table)
         {
             mdiArea->setActiveSubWindow(mdiWin);
+            mainWindow->getDbTree()->getModel()->recordDatabaseUse(db);
             return win;
         }
     }
@@ -426,6 +430,7 @@ TableWindow* DbObjectDialogs::editTable(const QString& database, const QString& 
     }
 
     mdiArea->addSubWindow(win);
+    mainWindow->getDbTree()->getModel()->recordDatabaseUse(db);
     return win;
 }
 

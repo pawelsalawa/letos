@@ -7,6 +7,7 @@
 #include "gui_global.h"
 #include "common/strhash.h"
 #include <QStandardItemModel>
+#include <QTimer>
 #include <QObject>
 
 class DbManager;
@@ -15,12 +16,20 @@ class DbPlugin;
 class DbObjectOrganizer;
 class QMenu;
 class QCheckBox;
+class QCollator;
 
 class GUI_API_EXPORT DbTreeModel : public QStandardItemModel
 {
     Q_OBJECT
 
     public:
+        enum class DatabaseSortOrder
+        {
+            Manual,
+            Alphabetical,
+            RecentlyUsed
+        };
+
         DbTreeModel();
         ~DbTreeModel();
 
@@ -38,6 +47,10 @@ class GUI_API_EXPORT DbTreeModel : public QStandardItemModel
         QStandardItem *root() const;
         QStringList getGroupFor(QStandardItem* item);
         void storeGroups();
+        DatabaseSortOrder getDatabaseSortOrder() const;
+        void setDatabaseSortOrder(DatabaseSortOrder order);
+        void recordDatabaseUse(Db* db);
+        bool movesDatabaseItemsDirectly(const QList<DbTreeItem*>& items) const;
         void refreshSchema(Db* db);
         QList<DbTreeItem*> getAllItemsAsFlatList() const;
         void setTreeView(DbTreeView *value);
@@ -71,6 +84,12 @@ class GUI_API_EXPORT DbTreeModel : public QStandardItemModel
         static const constexpr char* MIMETYPE = "application/x-letos-dbtreeitem";
 
     private:
+        enum
+        {
+            ManualRowRole = Qt::UserRole + 1,
+            DisplayRowRole
+        };
+
         class ItemFiltering : public Interruptable
         {
             public:
@@ -80,8 +99,15 @@ class GUI_API_EXPORT DbTreeModel : public QStandardItemModel
         };
 
         void readGroups(QList<Db*> dbList);
+        void storeDatabaseUse();
         QList<Config::DbGroupPtr> childsToConfig(QStandardItem* item);
         void restoreGroup(const Config::DbGroupPtr& group, QList<Db*>* dbList = nullptr, QStandardItem *parent = nullptr);
+        QList<QStandardItem*> childrenInManualOrder(QStandardItem* parent) const;
+        bool hasAutomaticDatabaseOrder() const;
+        void appendDatabaseTreeItem(QStandardItem* parent, DbTreeItem* item);
+        void captureManualOrder(QStandardItem* parent);
+        bool prepareDisplayOrder(QStandardItem* parent, DatabaseSortOrder order, const QCollator& collator);
+        bool dropSortedDatabaseItems(const QList<DbTreeItem*>& items, QStandardItem* parent, int row);
         void applyFilter(QStandardItem* parentItem, const QString& filter);
         bool applyFilterRecursively(QStandardItem* parentItem, const QString& filter);
         void refreshSchema(Db* db, QStandardItem* item);
@@ -128,8 +154,13 @@ class GUI_API_EXPORT DbTreeModel : public QStandardItemModel
         QString currentFilter;
         QString queuedFilterValue;
         ItemFiltering* filteringInProgress = nullptr;
+        DatabaseSortOrder databaseSortOrder = DatabaseSortOrder::Manual;
+        bool databaseOrderUpdatePending = false;
+        QVariantHash lastDatabaseUse;
+        QTimer databaseUseSaveTimer;
 
     private slots:
+        void updateDatabaseOrder();
         void expanded(const QModelIndex &index);
         void collapsed(const QModelIndex &index);
         void dbAdded(Db* db);
@@ -154,6 +185,7 @@ class GUI_API_EXPORT DbTreeModel : public QStandardItemModel
         void interrupt();
 
     signals:
+        void databaseOrderChanged();
         void updateItemHidden(DbTreeItem* item);
         void dbItemAdded(DbTreeItem* item);
         void filteringInterrupted();

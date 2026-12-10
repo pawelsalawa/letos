@@ -11,6 +11,7 @@ DbComboBox::DbComboBox(QWidget* parent) : QComboBox(parent)
     setModel(dbComboModel);
     setEditable(false);
     connect(dbComboModel, SIGNAL(listCleared()), this, SLOT(handleListCleared()));
+    connect(dbComboModel, &QAbstractItemModel::layoutChanged, this, [this] { prevIdx = currentIndex(); });
     connect(this, &QComboBox::currentTextChanged, this, &DbComboBox::validateTextChanged);
     prevIdx = currentIndex();
 }

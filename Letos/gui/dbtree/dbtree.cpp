@@ -36,6 +36,7 @@
 #include <QApplication>
 #include <QClipboard>
 #include <QAction>
+#include <QActionGroup>
 #include <QMenu>
 #include <QInputDialog>
 #include <QMessageBox>
@@ -814,6 +815,24 @@ void DbTree::setupActionsForMenu(DbTreeItem* currItem, const QList<DbTreeItem*>&
             }
         }
     }
+
+    if (!currItem || currItem->getType() == DbTreeItem::Type::DB || currItem->getType() == DbTreeItem::Type::DIR)
+    {
+        contextMenu->addSeparator();
+        auto* sortMenu = contextMenu->addMenu(tr("Sort databases"));
+        auto* sortActions = new QActionGroup(sortMenu);
+        using Order = DbTreeModel::DatabaseSortOrder;
+        const auto addSortAction = [this, sortMenu, sortActions](const QString& text, Order order)
+        {
+            auto* action = sortMenu->addAction(text, this, [this, order] { treeModel->setDatabaseSortOrder(order); });
+            sortActions->addAction(action);
+            action->setCheckable(true);
+            action->setChecked(treeModel->getDatabaseSortOrder() == order);
+        };
+        addSortAction(tr("Manual order"), Order::Manual);
+        addSortAction(tr("Alphabetical"), Order::Alphabetical);
+        addSortAction(tr("Recently used"), Order::RecentlyUsed);
+    }
 }
 
 void DbTree::initDndTypes()
@@ -1541,7 +1560,8 @@ void DbTree::connectToDb()
         if (db->isOpen())
             continue;
 
-        db->open();
+        if (db->open())
+            treeModel->recordDatabaseUse(db);
     }
 }
 

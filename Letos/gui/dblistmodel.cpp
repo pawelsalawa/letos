@@ -4,6 +4,7 @@
 #include "dbtree/dbtreemodel.h"
 #include "uiconfig.h"
 #include <QComboBox>
+#include <algorithm>
 
 DbListModel::DbListModel(QObject *parent) :
     QAbstractListModel(parent)
@@ -63,6 +64,9 @@ int DbListModel::getIndexForDb(Db* db)
 void DbListModel::setSortMode(DbListModel::SortMode sortMode)
 {
     this->sortMode = sortMode;
+    if (sortMode == SortMode::LikeDbTree)
+        connect(DBTREE->getModel(), &DbTreeModel::databaseOrderChanged, this, &DbListModel::treeDatabaseOrderChanged, Qt::UniqueConnection);
+
     sort();
 }
 
@@ -74,15 +78,13 @@ DbListModel::SortMode DbListModel::getSortMode() const
 void DbListModel::setSortMode(const QString& sortMode)
 {
     if (sortMode == "LikeDbTree")
-        this->sortMode = SortMode::LikeDbTree;
+        setSortMode(SortMode::LikeDbTree);
     else if (sortMode == "Alphabetical")
-        this->sortMode = SortMode::Alphabetical;
+        setSortMode(SortMode::Alphabetical);
     else if (sortMode == "AlphabeticalCaseInsensitive")
-        this->sortMode = SortMode::AlphabeticalCaseInsensitive;
+        setSortMode(SortMode::AlphabeticalCaseInsensitive);
     else
-        this->sortMode = SortMode::ConnectionOrder;
-
-    sort();
+        setSortMode(SortMode::ConnectionOrder);
 }
 
 QString DbListModel::getSortModeString() const
@@ -114,7 +116,7 @@ void DbListModel::sort()
         case DbListModel::SortMode::LikeDbTree:
         {
             DbTreeComparer comparer;
-            std::sort(dbList.begin(), dbList.end(), comparer);
+            std::stable_sort(dbList.begin(), dbList.end(), comparer);
             break;
         }
         case DbListModel::SortMode::Alphabetical:
@@ -132,6 +134,28 @@ void DbListModel::sort()
         case DbListModel::SortMode::ConnectionOrder:
             break;
     }
+}
+
+void DbListModel::treeDatabaseOrderChanged()
+{
+    if (sortMode != SortMode::LikeDbTree || dbList.size() < 2)
+        return;
+
+    QList<Db*> ordered = dbList;
+    std::stable_sort(ordered.begin(), ordered.end(), DbTreeComparer());
+    if (dbList == ordered)
+        return;
+
+    emit layoutAboutToBeChanged({}, VerticalSortHint);
+    const auto previousIndexes = persistentIndexList();
+    QModelIndexList newIndexes;
+    newIndexes.reserve(previousIndexes.size());
+    for (const auto& index : previousIndexes)
+        newIndexes.append(createIndex(ordered.indexOf(dbList[index.row()]), 0));
+
+    dbList = ordered;
+    changePersistentIndexList(previousIndexes, newIndexes);
+    emit layoutChanged({}, VerticalSortHint);
 }
 
 void DbListModel::dbConnected(Db* db)
@@ -202,7 +226,6 @@ void DbListModel::dbDisconnected(Db* db)
 
 DbListModel::DbTreeComparer::DbTreeComparer()
 {
-    // TODO when sorting or D&D databases in the tree, this should be updated
     QList<DbTreeItem*> allItems = DBTREE->getModel()->getAllItemsAsFlatList();
     dbTreeOrder.clear();
     for (DbTreeItem* item : allItems)

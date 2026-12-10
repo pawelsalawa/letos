@@ -7,6 +7,7 @@
 - BUGFIX: #5850 Fixed crash on recent MacOS versions.
 - BUGFIX: #5842 Fixed saving SQL history entires.
 - BUGFIX: #5849 Fixed file dialogs for exporting certain settings of the applications (i.e. functions collection, etc), so the use the Save File dialog, instead of Open File variant. Thanks to @yyamasak-rias!
+- BUGFIX: #5864 Fixed double db entries in restored SQL editors. Thanks to @sanketpatel32!
 - BUGFIX: Fixed Csv importing for various line-ending types.
 
 ### 4.0.4

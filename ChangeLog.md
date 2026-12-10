@@ -8,6 +8,7 @@
 - BUGFIX: #5842 Fixed saving SQL history entires.
 - BUGFIX: #5849 Fixed file dialogs for exporting certain settings of the applications (i.e. functions collection, etc), so the use the Save File dialog, instead of Open File variant. Thanks to @yyamasak-rias!
 - BUGFIX: #5864 Fixed double db entries in restored SQL editors. Thanks to @sanketpatel32!
+- BUGFIX: #5861 Fixed crash when opening tables after database rename. Thanks to @sanketpatel32!
 - BUGFIX: Fixed Csv importing for various line-ending types.
 
 ### 4.0.4

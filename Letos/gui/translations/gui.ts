@@ -6698,7 +6698,7 @@ find next</source>
     <message>
         <location filename="../dialogs/settingsexportdialog.ui" line="20"/>
         <location filename="../dialogs/settingsexportdialog.ui" line="32"/>
-        <location filename="../dialogs/settingsexportdialog.cpp" line="24"/>
+        <location filename="../dialogs/settingsexportdialog.cpp" line="29"/>
         <source>Output JSON file</source>
         <translation type="unfinished"></translation>
     </message>

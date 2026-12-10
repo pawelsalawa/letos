@@ -1067,7 +1067,7 @@
     <name>ConfigDialog</name>
     <message>
       <location filename="../dialogs/configdialog.ui" line="14"/>
-      <location filename="../dialogs/configdialog.ui" line="3257"/>
+      <location filename="../dialogs/configdialog.ui" line="3279"/>
       <source>Configuration</source>
       <translation>Configurare</translation>
     </message>
@@ -1815,7 +1815,7 @@
     </message>
     <message>
       <location filename="../dialogs/configdialog.ui" line="2562"/>
-      <location filename="../dialogs/configdialog.ui" line="3247"/>
+      <location filename="../dialogs/configdialog.ui" line="3269"/>
       <source>Language</source>
       <translation>Limbă</translation>
     </message>
@@ -1907,18 +1907,18 @@
       <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Exprimat ca procent din dimensiunea implicită.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="2971"/>
+      <location filename="../dialogs/configdialog.ui" line="2993"/>
       <source>Hide built-in plugins</source>
       <translation>Ascunde pluginurile încorporate</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3000"/>
+      <location filename="../dialogs/configdialog.ui" line="3022"/>
       <source>Current style:</source>
       <translation>Stil curent:</translation>
     </message>
     <message>
       <location filename="../dialogs/configdialog.ui" line="2755"/>
-      <location filename="../dialogs/configdialog.ui" line="3017"/>
+      <location filename="../dialogs/configdialog.ui" line="3039"/>
       <source>Preview</source>
       <translation>Previzualizare</translation>
     </message>
@@ -1938,47 +1938,62 @@
       <translation>&quot;Lista ferestrelor&quot; sub &quot;Vizualizare&quot;</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3027"/>
+      <location filename="../dialogs/configdialog.ui" line="2869"/>
+      <source>Window list</source>
+      <translation type="unfinished">Window list</translation>
+    </message>
+    <message>
+      <location filename="../dialogs/configdialog.ui" line="2875"/>
+      <source>&lt;p&gt;When there are more windows open than fit in a single row of the window list, buttons of remaining windows are placed in additional rows (or columns, if the window list is placed vertically), instead of being hidden behind the overflow arrow.&lt;/p&gt;</source>
+      <translation type="unfinished">&lt;p&gt;When there are more windows open than fit in a single row of the window list, buttons of remaining windows are placed in additional rows (or columns, if the window list is placed vertically), instead of being hidden behind the overflow arrow.&lt;/p&gt;</translation>
+    </message>
+    <message>
+      <location filename="../dialogs/configdialog.ui" line="2878"/>
+      <source>Wrap window list into multiple rows</source>
+      <translation type="unfinished">Wrap window list into multiple rows</translation>
+    </message>
+    <message>
+      <location filename="../dialogs/configdialog.ui" line="3049"/>
       <source>Enabled</source>
       <translation>Activat</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3203"/>
+      <location filename="../dialogs/configdialog.ui" line="3225"/>
       <source>Disabled</source>
       <translation>Dezactivat</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3252"/>
+      <location filename="../dialogs/configdialog.ui" line="3274"/>
       <source>Active formatter plugin</source>
       <translation>Plugin de formatare activ</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3290"/>
+      <location filename="../dialogs/configdialog.ui" line="3312"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Tip:&lt;/span&gt; In addition to the settings available here, font sizes can also be adjusted dynamically in most interface elements by holding &lt;span style=&quot; font-weight:700;&quot;&gt;Ctrl&lt;/span&gt; and scrolling the &lt;span style=&quot; font-weight:700;&quot;&gt;mouse wheel&lt;/span&gt; over the element whose font size you want to change.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
       <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Sfat:&lt;/span&gt; Pe lângă setările disponibile aici, dimensiunile fonturilor pot fi ajustate dinamic în majoritatea elementelor interfeței ținând apăsată tasta &lt;span style=&quot; font-weight:700;&quot;&gt;Ctrl&lt;/span&gt; și derulând &lt;span style=&quot; font-weight:700;&quot;&gt;rotița mouse-ului&lt;/span&gt; deasupra elementului a cărui dimensiune de font doriți să o modificați.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3309"/>
+      <location filename="../dialogs/configdialog.ui" line="3331"/>
       <source>SQL editor font</source>
       <translation>Font editor SQL</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3325"/>
+      <location filename="../dialogs/configdialog.ui" line="3347"/>
       <source>Database list font</source>
       <translation>Font listă baze de date</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3341"/>
+      <location filename="../dialogs/configdialog.ui" line="3363"/>
       <source>Database list additional label font</source>
       <translation>Font etichetă suplimentară listă baze de date</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3357"/>
+      <location filename="../dialogs/configdialog.ui" line="3379"/>
       <source>Data view font</source>
       <translation>Font vizualizare date</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3373"/>
+      <location filename="../dialogs/configdialog.ui" line="3395"/>
       <source>Status field font</source>
       <translation>Font câmp de stare</translation>
     </message>
@@ -2685,7 +2700,7 @@ Navigarea pe alte pagini va fi posibilă după finalizarea numărării rânduril
       <translation>Baze de date</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2566"/>
+      <location filename="../dbtree/dbtree.cpp" line="2571"/>
       <source>Filter by name</source>
       <translation>Filtrează după nume</translation>
     </message>
@@ -2936,7 +2951,7 @@ Navigarea pe alte pagini va fi posibilă după finalizarea numărării rânduril
     </message>
     <message>
       <location filename="../dbtree/dbtree.cpp" line="191"/>
-      <location filename="../dbtree/dbtree.cpp" line="1948"/>
+      <location filename="../dbtree/dbtree.cpp" line="1953"/>
       <source>Erase table data</source>
       <translation>Șterge datele tabelului</translation>
     </message>
@@ -3008,134 +3023,134 @@ Navigarea pe alte pagini va fi posibilă după finalizarea numărării rânduril
       <translation>Intrarea cu numele %1 există deja în grupul %2.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1375"/>
+      <location filename="../dbtree/dbtree.cpp" line="1380"/>
       <source>Delete group</source>
       <translation>Șterge grupul</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1376"/>
+      <location filename="../dbtree/dbtree.cpp" line="1381"/>
       <source>Are you sure you want to delete groups: %1?
 All objects from these groups will be moved to respective parent groups.</source>
       <translation>Sigur doriți să ștergeți grupurile: %1?
 Toate obiectele din aceste grupuri vor fi mutate în grupurile părinte corespunzătoare.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1508"/>
+      <location filename="../dbtree/dbtree.cpp" line="1513"/>
       <source>Are you sure you want to remove database &apos;%1&apos; from the list?</source>
       <translation>Sigur doriți să eliminați baza de date &apos;%1&apos; din listă?</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1516"/>
+      <location filename="../dbtree/dbtree.cpp" line="1521"/>
       <source>Are you sure you want to remove following databases from the list:
 %1</source>
       <translation>Sigur doriți să eliminați următoarele baze de date din listă:
 %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1518"/>
+      <location filename="../dbtree/dbtree.cpp" line="1523"/>
       <source>Remove database</source>
       <translation>Elimină baza de date</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1573"/>
-      <location filename="../dbtree/dbtree.cpp" line="1778"/>
+      <location filename="../dbtree/dbtree.cpp" line="1578"/>
+      <location filename="../dbtree/dbtree.cpp" line="1783"/>
       <source>Cannot import, because no import plugin is loaded.</source>
       <translation>Nu se poate importa, deoarece nu este încărcat niciun plugin de import.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1593"/>
-      <location filename="../dbtree/dbtree.cpp" line="1753"/>
-      <location filename="../dbtree/dbtree.cpp" line="1823"/>
+      <location filename="../dbtree/dbtree.cpp" line="1598"/>
+      <location filename="../dbtree/dbtree.cpp" line="1758"/>
+      <location filename="../dbtree/dbtree.cpp" line="1828"/>
       <source>Cannot export, because no export plugin is loaded.</source>
       <translation>Nu se poate exporta, deoarece nu este încărcat niciun plugin de export.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1869"/>
+      <location filename="../dbtree/dbtree.cpp" line="1874"/>
       <source>Vacuum (%1)</source>
       <translation>Compactare (%1)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1883"/>
+      <location filename="../dbtree/dbtree.cpp" line="1888"/>
       <source>Integrity check (%1)</source>
       <translation>Verificare integritate (%1)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1919"/>
+      <location filename="../dbtree/dbtree.cpp" line="1924"/>
       <source>Reset autoincrement</source>
       <translation>Resetează autoincrement</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1919"/>
+      <location filename="../dbtree/dbtree.cpp" line="1924"/>
       <source>Are you sure you want to reset autoincrement value for table &apos;%1&apos;?</source>
       <translation>Sigur doriți să resetați valoarea autoincrement pentru tabelul &apos;%1&apos;?</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1926"/>
+      <location filename="../dbtree/dbtree.cpp" line="1931"/>
       <source>An error occurred while trying to reset autoincrement value for table &apos;%1&apos;: %2</source>
       <translation>A apărut o eroare la încercarea de resetare a valorii autoincrement pentru tabelul &apos;%1&apos;: %2</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1928"/>
+      <location filename="../dbtree/dbtree.cpp" line="1933"/>
       <source>Autoincrement value for table &apos;%1&apos; has been reset successfully.</source>
       <translation>Valoarea autoincrement pentru tabelul &apos;%1&apos; a fost resetată cu succes.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1948"/>
+      <location filename="../dbtree/dbtree.cpp" line="1953"/>
       <source>Are you sure you want to delete all data from table(s): %1?</source>
       <translation>Sigur doriți să ștergeți toate datele din tabel(e): %1?</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1960"/>
+      <location filename="../dbtree/dbtree.cpp" line="1965"/>
       <source>An error occurred while trying to delete data from table &apos;%1&apos;: %2</source>
       <translation>A apărut o eroare la încercarea de ștergere a datelor din tabelul &apos;%1&apos;: %2</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1964"/>
+      <location filename="../dbtree/dbtree.cpp" line="1969"/>
       <source>All data has been deleted for table &apos;%1&apos;.</source>
       <translation>Toate datele au fost șterse pentru tabelul &apos;%1&apos;.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2103"/>
+      <location filename="../dbtree/dbtree.cpp" line="2108"/>
       <source>Following objects will be deleted: %1.</source>
       <translation>Următoarele obiecte vor fi șterse: %1.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2106"/>
+      <location filename="../dbtree/dbtree.cpp" line="2111"/>
       <source>Following databases will be removed from list: %1.</source>
       <translation>Următoarele baze de date vor fi eliminate din listă: %1.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2109"/>
+      <location filename="../dbtree/dbtree.cpp" line="2114"/>
       <source>Remainig objects from deleted group will be moved in place where the group used to be.</source>
       <translation>Obiectele rămase din grupul șters vor fi mutate în locul în care se afla grupul.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2111"/>
+      <location filename="../dbtree/dbtree.cpp" line="2116"/>
       <source>%1&lt;br&gt;&lt;br&gt;Are you sure you want to continue?</source>
       <translation>%1&lt;br&gt;&lt;br&gt;Sigur doriți să continuați?</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2113"/>
+      <location filename="../dbtree/dbtree.cpp" line="2118"/>
       <source>Delete objects</source>
       <translation>Șterge obiecte</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2294"/>
+      <location filename="../dbtree/dbtree.cpp" line="2299"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;List sync enabled.&lt;/p&gt;&lt;p&gt;Click to disable.&lt;/p&gt;&lt;p&gt;The list follows the active window and automatically selects and reveals the corresponding database object.&lt;/p&gt;&lt;/body&gt;&lt;/html</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;Sincronizarea listei este activată.&lt;/p&gt;&lt;p&gt;Faceți clic pentru a o dezactiva.&lt;/p&gt;&lt;p&gt;Lista urmează fereastra activă și selectează și afișează automat obiectul de bază de date corespunzător.&lt;/p&gt;&lt;/body&gt;&lt;/html</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2309"/>
+      <location filename="../dbtree/dbtree.cpp" line="2314"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;List sync disabled.&lt;/p&gt;&lt;p&gt;Click to enable.&lt;/p&gt;&lt;p&gt;When enabled, the object tree will follow the active editor and automatically select the corresponding database object.&lt;/p&gt;&lt;/body&gt;&lt;/html</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;Sincronizarea listei este dezactivată.&lt;/p&gt;&lt;p&gt;Faceți clic pentru a o activa.&lt;/p&gt;&lt;p&gt;Când este activat, arborele de obiecte va urma editorul activ și va selecta automat obiectul de bază de date corespunzător.&lt;/p&gt;&lt;/body&gt;&lt;/html</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2592"/>
+      <location filename="../dbtree/dbtree.cpp" line="2597"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;Connected.&lt;/p&gt;&lt;p&gt;Click here to disconnect, or middle-click on the database.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;Conectat.&lt;/p&gt;&lt;p&gt;Faceți clic aici pentru deconectare sau clic cu butonul din mijloc pe baza de date.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2600"/>
+      <location filename="../dbtree/dbtree.cpp" line="2605"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;Disconnected.&lt;/p&gt;&lt;p&gt;Click here to connect, or double-click on the database.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;Deconectat.&lt;/p&gt;&lt;p&gt;Faceți clic aici pentru conectare sau dublu clic pe baza de date.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -3170,148 +3185,148 @@ Toate obiectele din aceste grupuri vor fi mutate în grupurile părinte corespun
   <context>
     <name>DbTreeModel</name>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="494"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="500"/>
       <source>Database: %1</source>
       <comment>dbtree tooltip</comment>
       <translation>Bază de date: %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="495"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="501"/>
       <source>URI:</source>
       <comment>dbtree tooltip</comment>
       <translation>URI:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="499"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="505"/>
       <source>Format:</source>
       <comment>dbtree tooltip</comment>
       <translation>Format:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="502"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="508"/>
       <source>File size:</source>
       <comment>dbtree tooltip</comment>
       <translation>Dimensiune fișier:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="505"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="511"/>
       <source>Encoding:</source>
       <comment>dbtree tooltip</comment>
       <translation>Codificare:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="510"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="516"/>
       <source>Error:</source>
       <comment>dbtree tooltip</comment>
       <translation>Eroare:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="514"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="520"/>
       <source>Double-click to edit this database</source>
       <comment>dbtree tooltip</comment>
       <translation>Dublu clic pentru a edita această bază de date</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="516"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="522"/>
       <source>Double-click to connect to this database</source>
       <comment>dbtree tooltip</comment>
       <translation>Dublu clic pentru a vă conecta la această bază de date</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="526"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="532"/>
       <source>Table : %1</source>
       <comment>dbtree tooltip</comment>
       <translation>Tabel: %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="549"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="555"/>
       <source>Columns (%1):</source>
       <comment>dbtree tooltip</comment>
       <translation>Coloane (%1):</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="552"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="558"/>
       <source>Indexes (%1):</source>
       <comment>dbtree tooltip</comment>
       <translation>Indici (%1):</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="555"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="561"/>
       <source>Triggers (%1):</source>
       <comment>dbtree tooltip</comment>
       <translation>Declanșatoare (%1):</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1343"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1349"/>
       <source>Copy</source>
       <translation>Copiază</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1344"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1350"/>
       <source>Move</source>
       <translation>Mută</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1346"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1352"/>
       <source>Include data</source>
       <translation>Include datele</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1347"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1353"/>
       <source>Include indexes</source>
       <translation>Include indicii</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1348"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1354"/>
       <source>Include triggers</source>
       <translation>Include declanșatoarele</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1350"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1356"/>
       <source>Abort</source>
       <translation>Abandonează</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1409"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1415"/>
       <source>Could not add dropped database file &apos;%1&apos; automatically. Manual setup is necessary.</source>
       <translation>Nu s-a putut adăuga automat fișierul de bază de date plasat &apos;%1&apos;. Este necesară configurarea manuală.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1488"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1494"/>
       <source>Referenced tables</source>
       <translation>Tabele referențiate</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1489"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1495"/>
       <source>Do you want to include following referenced tables as well:
 %1</source>
       <translation>Doriți să includeți și următoarele tabele referențiate:
 %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1498"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1504"/>
       <source>Name conflict</source>
       <translation>Conflict de nume</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1499"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1505"/>
       <source>Following object already exists in the target database.
 Please enter new, unique name, or press &apos;%1&apos; to abort the operation:</source>
       <translation>Următorul obiect există deja în baza de date țintă.
 Introduceți un nume nou, unic, sau apăsați &apos;%1&apos; pentru a abandona operația:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1512"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1518"/>
       <source>SQL statements conversion</source>
       <translation>Conversie instrucțiuni SQL</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1520"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1526"/>
       <source>Following error occurred while converting SQL statements to the target SQLite version:</source>
       <translation>Următoarea eroare a apărut la conversia instrucțiunilor SQL la versiunea SQLite țintă:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1521"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1527"/>
       <source>Would you like to ignore those errors and proceed?</source>
       <translation>Doriți să ignorați aceste erori și să continuați?</translation>
     </message>
@@ -6708,7 +6723,7 @@ caută următorul</translation>
     <message>
       <location filename="../dialogs/settingsexportdialog.ui" line="20"/>
       <location filename="../dialogs/settingsexportdialog.ui" line="32"/>
-      <location filename="../dialogs/settingsexportdialog.cpp" line="24"/>
+      <location filename="../dialogs/settingsexportdialog.cpp" line="29"/>
       <source>Output JSON file</source>
       <translation>Fișier JSON de ieșire</translation>
     </message>
@@ -7184,117 +7199,117 @@ caută următorul</translation>
   <context>
     <name>SqlQueryModel</name>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="93"/>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="724"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="97"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="728"/>
       <source>Only one query can be executed simultaneously.</source>
       <translation>Poate fi executată simultan o singură interogare.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="111"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="115"/>
       <source>Cannot execute query on undefined or invalid database.</source>
       <translation>Nu se poate executa interogarea pe o bază de date nedefinită sau nevalidă.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="118"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="122"/>
       <source>Cannot execute empty query.</source>
       <translation>Nu se poate executa o interogare goală.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="126"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="130"/>
       <source>Uncommitted data</source>
       <translation>Date neconfirmate</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="127"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="131"/>
       <source>There are uncommitted data changes. Do you want to proceed anyway? All uncommitted changes will be lost.</source>
       <translation>Există modificări de date neconfirmate. Doriți să continuați oricum? Toate modificările neconfirmate se vor pierde.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="599"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="603"/>
       <source>Cannot commit the data for a cell that refers to the already closed database.</source>
       <translation>Nu se pot confirma datele pentru o celulă care se referă la baza de date deja închisă.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="619"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="623"/>
       <source>Could not begin transaction on the database. Details: %1</source>
       <translation>Nu s-a putut începe tranzacția în baza de date. Detalii: %1</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="652"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="656"/>
       <source>An error occurred while committing the transaction: %1</source>
       <translation>A apărut o eroare la confirmarea tranzacției: %1</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="685"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="689"/>
       <source>An error occurred while rolling back the transaction: %1</source>
       <translation>A apărut o eroare la revenirea tranzacției: %1</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="897"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="901"/>
       <source>Tried to commit a cell which is not editable (yet modified and waiting for commit)! This is a bug. Please report it.</source>
       <translation>S-a încercat confirmarea unei celule care nu este editabilă (totuși modificată și în așteptarea confirmării)! Aceasta este o eroare. Vă rugăm să o raportați.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="923"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="927"/>
       <source>An error occurred while committing the data: %1</source>
       <translation>A apărut o eroare la confirmarea datelor: %1</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="1057"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="1061"/>
       <source>Number of rows per page was decreased to %1 due to number of columns (%2) in the data view.</source>
       <translation>Numărul de rânduri pe pagină a fost redus la %1 din cauza numărului de coloane (%2) din vizualizarea datelor.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="1466"/>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="1482"/>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="1531"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="1470"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="1486"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="1535"/>
       <source>Error while executing SQL query on database &apos;%1&apos;: %2</source>
       <translation>Eroare la executarea interogării SQL pe baza de date &apos;%1&apos;: %2</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="1528"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="1532"/>
       <source>Error while loading query results: %1</source>
       <translation>Eroare la încărcarea rezultatelor interogării: %1</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2022"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2024"/>
       <source>Insert multiple rows</source>
       <translation>Inserează mai multe rânduri</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2022"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2024"/>
       <source>Number of rows to insert:</source>
       <translation>Numărul de rânduri de inserat:</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2079"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2081"/>
       <source>Delete rows</source>
       <translation>Șterge rânduri</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2080"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2082"/>
       <source>You&apos;re about to delete newly inserted rows that are not committed yet. Row numbers: %1
 Such deletion will be permanent. Are you sure you want to delete them?</source>
       <translation>Sunteți pe cale să ștergeți rânduri nou inserate care nu au fost încă confirmate. Numerele rândurilor: %1
 O astfel de ștergere va fi permanentă. Sigur doriți să le ștergeți?</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2207"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2209"/>
       <source>Single-click sorts by the column.&lt;br&gt;Alt+click selects data in the column.</source>
       <translation>Un singur clic sortează după coloană.&lt;br&gt;Alt+clic selectează datele din coloană.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2209"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2211"/>
       <source>Single-click selects data in the column.&lt;br&gt;Double-click sorts by the column.</source>
       <translation>Un singur clic selectează datele din coloană.&lt;br&gt;Dublu clic sortează după coloană.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2214"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2216"/>
       <source>Middle-click resets sorting.</source>
       <translation>Clic cu butonul din mijloc resetează sortarea.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2215"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2217"/>
       <source>More options are available in the context menu.</source>
       <translation>Mai multe opțiuni sunt disponibile în meniul contextual.</translation>
     </message>
@@ -8435,6 +8450,14 @@ Doriți să confirmați structura sau doriți să reveniți la fila de structur�
       <location filename="../windows/tablewindow.cpp" line="1824"/>
       <source>Table window &quot;%1&quot; has uncommitted structure modifications.</source>
       <translation>Fereastra tabelului &quot;%1&quot; are modificări neconfirmate ale structurii.</translation>
+    </message>
+  </context>
+  <context>
+    <name>TaskBar</name>
+    <message>
+      <location filename="../taskbar.cpp" line="519"/>
+      <source>Wrap window list into multiple rows</source>
+      <translation type="unfinished">Wrap window list into multiple rows</translation>
     </message>
   </context>
   <context>

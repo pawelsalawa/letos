@@ -136,6 +136,10 @@ void DbListModel::sort()
 
 void DbListModel::dbConnected(Db* db)
 {
+    // Db::open() emits connected() also when the database is already open.
+    if (unsortedList.contains(db))
+        return;
+
     QString current;
     if (comboBox)
     {

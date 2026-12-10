@@ -2294,59 +2294,59 @@
   <context>
     <name>DataView</name>
     <message>
-      <location filename="../dataview.cpp" line="125"/>
+      <location filename="../dataview.cpp" line="126"/>
       <source>Filter data</source>
       <comment>data view</comment>
       <translation>Filtrér data</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="126"/>
+      <location filename="../dataview.cpp" line="127"/>
       <source>Filter by value in any column</source>
       <comment>data view</comment>
       <translation>Filtrér efter værdi i enhver kolonne</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="135"/>
+      <location filename="../dataview.cpp" line="136"/>
       <source>Grid view</source>
       <translation>Gittervisning</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="136"/>
+      <location filename="../dataview.cpp" line="137"/>
       <source>Form view</source>
       <translation>Formularvisning</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="239"/>
+      <location filename="../dataview.cpp" line="240"/>
       <source>Find in data</source>
       <comment>data view</comment>
       <translation>Find i data</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="240"/>
+      <location filename="../dataview.cpp" line="241"/>
       <source>Refresh table data</source>
       <comment>data view</comment>
       <translation>Opdater tabeldata</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="256"/>
+      <location filename="../dataview.cpp" line="259"/>
       <source>First page</source>
       <comment>data view</comment>
       <translation>Første side</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="257"/>
+      <location filename="../dataview.cpp" line="260"/>
       <source>Previous page</source>
       <comment>data view</comment>
       <translation>Forrige side</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="259"/>
+      <location filename="../dataview.cpp" line="262"/>
       <source>Next page</source>
       <comment>data view</comment>
       <translation>Næste side</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="260"/>
+      <location filename="../dataview.cpp" line="263"/>
       <source>Last page</source>
       <comment>data view</comment>
       <translation>Sidste side</translation>
@@ -2370,28 +2370,28 @@
       <translation>Rækker tilgængelige på aktuel side: %1 - %2</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="811"/>
+      <location filename="../dataview.cpp" line="894"/>
       <source>Sum: %1</source>
       <translation>Sum: %1</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="964"/>
+      <location filename="../dataview.cpp" line="1046"/>
       <source>Total pages available: %1</source>
       <translation>Samlet antal tilgængelige sider: %1</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="974"/>
+      <location filename="../dataview.cpp" line="1056"/>
       <source>Total rows loaded: %1</source>
       <translation>Samlet antal indlæste rækker: %1</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1370"/>
+      <location filename="../dataview.cpp" line="1488"/>
       <source>Filter by text (if contains)</source>
       <comment>data view</comment>
       <translation>Filtrér efter tekst (hvis indeholder)</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1371"/>
+      <location filename="../dataview.cpp" line="1489"/>
       <source>Filter strictly by text (if equals)</source>
       <comment>data view</comment>
       <translation>Filtrér strengt efter tekst (hvis lig med)</translation>
@@ -2403,13 +2403,13 @@
       <translation>Faner øverst</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="54"/>
+      <location filename="../dataview.cpp" line="55"/>
       <source>Sum of values in selected cells</source>
       <comment>data view</comment>
       <translation>Sum af værdier i valgte celler</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="105"/>
+      <location filename="../dataview.cpp" line="106"/>
       <source>Row:</source>
       <translation>Række:</translation>
     </message>
@@ -2438,42 +2438,42 @@
       <translation>Placer nye rækker i slutningen af datavisningen</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="987"/>
+      <location filename="../dataview.cpp" line="1069"/>
       <source>Total number of rows is being counted.
 Browsing other pages will be possible after the row counting is done.</source>
       <translation>Det samlede antal rækker tælles.
 Gennemse andre sider vil være muligt, når rækketællingen er færdig.</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1337"/>
+      <location filename="../dataview.cpp" line="1439"/>
       <source>Filter</source>
       <translation>Filtrér</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1340"/>
+      <location filename="../dataview.cpp" line="1442"/>
       <source>Hit Enter key or press &quot;Apply filter&quot; button on toolbar to apply new value.</source>
       <translation>Tryk på Enter-tasten eller knappen &quot;Anvend filter&quot; på værktøjslinjen for at anvende den nye værdi.</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1372"/>
+      <location filename="../dataview.cpp" line="1490"/>
       <source>Filter by the Regular Expression</source>
       <comment>data view</comment>
       <translation>Filtrér med regulært udtryk</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1373"/>
+      <location filename="../dataview.cpp" line="1491"/>
       <source>Filter by SQL expression</source>
       <comment>data view</comment>
       <translation>Filtrér med SQL-udtryk</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1392"/>
+      <location filename="../dataview.cpp" line="1510"/>
       <source>Show filter inputs per column</source>
       <comment>data view</comment>
       <translation>Vis filterfelter pr. kolonne</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1396"/>
+      <location filename="../dataview.cpp" line="1514"/>
       <source>Apply filter</source>
       <comment>data view</comment>
       <translation>Anvend filter</translation>
@@ -2624,70 +2624,70 @@ Gennemse andre sider vil være muligt, når rækketællingen er færdig.</transl
   <context>
     <name>DbObjectDialogs</name>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="176"/>
+      <location filename="../dbobjectdialogs.cpp" line="179"/>
       <source>Delete table</source>
       <translation>Slet tabel</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="177"/>
+      <location filename="../dbobjectdialogs.cpp" line="180"/>
       <source>Are you sure you want to delete table %1?</source>
       <translation>Er du sikker på, at du vil slette tabellen %1?</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="181"/>
+      <location filename="../dbobjectdialogs.cpp" line="184"/>
       <source>Delete index</source>
       <translation>Slet indeks</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="182"/>
+      <location filename="../dbobjectdialogs.cpp" line="185"/>
       <source>Are you sure you want to delete index %1?</source>
       <translation>Er du sikker på, at du vil slette indekset %1?</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="186"/>
+      <location filename="../dbobjectdialogs.cpp" line="189"/>
       <source>Delete trigger</source>
       <translation>Slet trigger</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="187"/>
+      <location filename="../dbobjectdialogs.cpp" line="190"/>
       <source>Are you sure you want to delete trigger %1?</source>
       <translation>Er du sikker på, at du vil slette triggeren %1?</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="191"/>
+      <location filename="../dbobjectdialogs.cpp" line="194"/>
       <source>Delete view</source>
       <translation>Slet visning</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="192"/>
+      <location filename="../dbobjectdialogs.cpp" line="195"/>
       <source>Are you sure you want to delete view %1?</source>
       <translation>Er du sikker på, at du vil slette visningen %1?</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="214"/>
-      <location filename="../dbobjectdialogs.cpp" line="346"/>
+      <location filename="../dbobjectdialogs.cpp" line="217"/>
+      <location filename="../dbobjectdialogs.cpp" line="349"/>
       <source>Error while dropping %1: %2</source>
       <translation>Fejl under sletning af %1: %2</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="322"/>
+      <location filename="../dbobjectdialogs.cpp" line="325"/>
       <source>Delete objects</source>
       <translation>Slet objekter</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="323"/>
+      <location filename="../dbobjectdialogs.cpp" line="326"/>
       <source>Are you sure you want to delete following objects:
 %1</source>
       <translation>Er du sikker på, at du vil slette følgende objekter:
 %1</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="330"/>
+      <location filename="../dbobjectdialogs.cpp" line="333"/>
       <source>Cannot start transaction. Details: %1</source>
       <translation>Kan ikke starte transaktion. Detaljer: %1</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="357"/>
+      <location filename="../dbobjectdialogs.cpp" line="360"/>
       <source>Cannot commit transaction. Details: %1</source>
       <translation>Kan ikke committe transaktion. Detaljer: %1</translation>
     </message>
@@ -2700,457 +2700,477 @@ Gennemse andre sider vil være muligt, når rækketællingen er færdig.</transl
       <translation>Databaser</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2571"/>
+      <location filename="../dbtree/dbtree.cpp" line="2591"/>
       <source>Filter by name</source>
       <translation>Filtrér efter navn</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="143"/>
+      <location filename="../dbtree/dbtree.cpp" line="144"/>
       <source>Copy</source>
       <translation>Kopiér</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="144"/>
+      <location filename="../dbtree/dbtree.cpp" line="145"/>
       <source>Paste</source>
       <translation>Indsæt</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="145"/>
+      <location filename="../dbtree/dbtree.cpp" line="146"/>
       <source>Select all</source>
       <translation>Vælg alle</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="146"/>
+      <location filename="../dbtree/dbtree.cpp" line="147"/>
       <source>Create a group</source>
       <translation>Opret en gruppe</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="147"/>
+      <location filename="../dbtree/dbtree.cpp" line="148"/>
       <source>Delete the group</source>
       <translation>Slet gruppen</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="148"/>
+      <location filename="../dbtree/dbtree.cpp" line="149"/>
       <source>Rename the group</source>
       <translation>Omdøb gruppen</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="153"/>
+      <location filename="../dbtree/dbtree.cpp" line="154"/>
       <source>&amp;Edit the database</source>
       <translation>&amp;Rediger databasen</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="155"/>
+      <location filename="../dbtree/dbtree.cpp" line="156"/>
       <source>&amp;Remove the database</source>
       <translation>&amp;Fjern databasen</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="156"/>
+      <location filename="../dbtree/dbtree.cpp" line="157"/>
       <source>&amp;Connect to the database</source>
       <translation>&amp;Forbind til databasen</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="157"/>
+      <location filename="../dbtree/dbtree.cpp" line="158"/>
       <source>&amp;Disconnect from the database</source>
       <translation>&amp;Afbryd forbindelsen til databasen</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="160"/>
+      <location filename="../dbtree/dbtree.cpp" line="161"/>
       <source>Vac&amp;uum</source>
       <translation>St&amp;øvsug</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="161"/>
+      <location filename="../dbtree/dbtree.cpp" line="162"/>
       <source>&amp;Integrity check</source>
       <translation>&amp;Integritetstjek</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="162"/>
+      <location filename="../dbtree/dbtree.cpp" line="163"/>
       <source>Create a &amp;table</source>
       <translation>Opret en &amp;tabel</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="163"/>
+      <location filename="../dbtree/dbtree.cpp" line="164"/>
       <source>Edit the t&amp;able</source>
       <translation>Rediger t&amp;abellen</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="165"/>
+      <location filename="../dbtree/dbtree.cpp" line="166"/>
       <source>Delete the ta&amp;ble</source>
       <translation>Slet ta&amp;bellen</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="166"/>
+      <location filename="../dbtree/dbtree.cpp" line="167"/>
       <source>Export the table</source>
       <translation>Eksportér tabellen</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="167"/>
+      <location filename="../dbtree/dbtree.cpp" line="168"/>
       <source>Import into the table</source>
       <translation>Importér til tabellen</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="169"/>
+      <location filename="../dbtree/dbtree.cpp" line="170"/>
       <source>Populate table</source>
       <translation>Udfyld tabel</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="170"/>
+      <location filename="../dbtree/dbtree.cpp" line="171"/>
       <source>Create similar table</source>
       <translation>Opret lignende tabel</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="171"/>
+      <location filename="../dbtree/dbtree.cpp" line="172"/>
       <source>Reset autoincrement sequence</source>
       <translation>Nulstil autoincrement-sekvens</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="172"/>
+      <location filename="../dbtree/dbtree.cpp" line="173"/>
       <source>Create an &amp;index</source>
       <translation>Opret et &amp;indeks</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="173"/>
+      <location filename="../dbtree/dbtree.cpp" line="174"/>
       <source>Edit the i&amp;ndex</source>
       <translation>Rediger i&amp;ndekset</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="175"/>
+      <location filename="../dbtree/dbtree.cpp" line="176"/>
       <source>Delete the in&amp;dex</source>
       <translation>Slet in&amp;dekset</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="176"/>
+      <location filename="../dbtree/dbtree.cpp" line="177"/>
       <source>Create a trig&amp;ger</source>
       <translation>Opret en tri&amp;gger</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="177"/>
+      <location filename="../dbtree/dbtree.cpp" line="178"/>
       <source>Edit the trigg&amp;er</source>
       <translation>Rediger trigge&amp;ren</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="179"/>
+      <location filename="../dbtree/dbtree.cpp" line="180"/>
       <source>Delete the trigge&amp;r</source>
       <translation>Slet trigge&amp;ren</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="180"/>
+      <location filename="../dbtree/dbtree.cpp" line="181"/>
       <source>Create a &amp;view</source>
       <translation>Opret en &amp;visning</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="181"/>
+      <location filename="../dbtree/dbtree.cpp" line="182"/>
       <source>Edit the v&amp;iew</source>
       <translation>Rediger v&amp;isningen</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="183"/>
+      <location filename="../dbtree/dbtree.cpp" line="184"/>
       <source>Delete the vi&amp;ew</source>
       <translation>Slet vis&amp;ningen</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="184"/>
+      <location filename="../dbtree/dbtree.cpp" line="185"/>
       <source>Add a column</source>
       <translation>Tilføj en kolonne</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="185"/>
+      <location filename="../dbtree/dbtree.cpp" line="186"/>
       <source>Edit the column</source>
       <translation>Rediger kolonnen</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="187"/>
+      <location filename="../dbtree/dbtree.cpp" line="188"/>
       <source>Delete the column</source>
       <translation>Slet kolonnen</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="188"/>
+      <location filename="../dbtree/dbtree.cpp" line="189"/>
       <source>Delete selected items</source>
       <translation>Slet valgte elementer</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="208"/>
+      <location filename="../dbtree/dbtree.cpp" line="209"/>
       <source>Clear filter</source>
       <translation>Ryd filter</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="189"/>
+      <location filename="../dbtree/dbtree.cpp" line="190"/>
       <source>&amp;Refresh all database schemas</source>
       <translation>&amp;Opdater alle databaseskemaer</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="149"/>
+      <location filename="../dbtree/dbtree.cpp" line="150"/>
       <source>&amp;Create new database</source>
       <translation>&amp;Opret ny database</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="150"/>
+      <location filename="../dbtree/dbtree.cpp" line="151"/>
       <source>&amp;Open existing database</source>
       <translation>&amp;Åbn eksisterende database</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="151"/>
+      <location filename="../dbtree/dbtree.cpp" line="152"/>
       <source>&amp;Open existing database or SQL file</source>
       <translation>&amp;Åbn eksisterende database eller SQL-fil</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="152"/>
+      <location filename="../dbtree/dbtree.cpp" line="153"/>
       <source>Add a database</source>
       <translation>Tilføj en database</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="154"/>
+      <location filename="../dbtree/dbtree.cpp" line="155"/>
       <source>Rename the database</source>
       <translation>Omdøb databasen</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="158"/>
+      <location filename="../dbtree/dbtree.cpp" line="159"/>
       <source>&amp;Import</source>
       <translation>&amp;Importér</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="159"/>
+      <location filename="../dbtree/dbtree.cpp" line="160"/>
       <source>&amp;Export</source>
       <translation>&amp;Eksportér</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="164"/>
+      <location filename="../dbtree/dbtree.cpp" line="165"/>
       <source>Rename the table</source>
       <translation>Omdøb tabellen</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="168"/>
+      <location filename="../dbtree/dbtree.cpp" line="169"/>
       <source>Export the view</source>
       <translation>Eksportér visningen</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="174"/>
+      <location filename="../dbtree/dbtree.cpp" line="175"/>
       <source>Rename the index</source>
       <translation>Omdøb indekset</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="178"/>
+      <location filename="../dbtree/dbtree.cpp" line="179"/>
       <source>Rename the trigger</source>
       <translation>Omdøb triggeren</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="182"/>
+      <location filename="../dbtree/dbtree.cpp" line="183"/>
       <source>Rename the view</source>
       <translation>Omdøb visningen</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="186"/>
+      <location filename="../dbtree/dbtree.cpp" line="187"/>
       <source>Rename the column</source>
       <translation>Omdøb kolonnen</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="190"/>
+      <location filename="../dbtree/dbtree.cpp" line="191"/>
       <source>Re&amp;fresh selected database schema</source>
       <translation>Op&amp;dater valgt databaseskema</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="191"/>
-      <location filename="../dbtree/dbtree.cpp" line="1953"/>
+      <location filename="../dbtree/dbtree.cpp" line="192"/>
+      <location filename="../dbtree/dbtree.cpp" line="1973"/>
       <source>Erase table data</source>
       <translation>Slet tabeldata</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="193"/>
-      <location filename="../dbtree/dbtree.cpp" line="196"/>
-      <location filename="../dbtree/dbtree.cpp" line="199"/>
+      <location filename="../dbtree/dbtree.cpp" line="194"/>
+      <location filename="../dbtree/dbtree.cpp" line="197"/>
+      <location filename="../dbtree/dbtree.cpp" line="200"/>
       <source>Drag</source>
       <comment>dbtree table action shortcut</comment>
       <translation>Træk</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="202"/>
+      <location filename="../dbtree/dbtree.cpp" line="203"/>
       <source>Open file&apos;s directory</source>
       <translation>Åbn &apos;filens&apos; mappe</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="203"/>
+      <location filename="../dbtree/dbtree.cpp" line="204"/>
       <source>Execute SQL from file</source>
       <translation>Udfør SQL fra fil</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="204"/>
+      <location filename="../dbtree/dbtree.cpp" line="205"/>
       <source>Increase font size</source>
       <comment>database list</comment>
       <translation>Forøg skriftstørrelse</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="205"/>
+      <location filename="../dbtree/dbtree.cpp" line="206"/>
       <source>Decrease font size</source>
       <comment>database list</comment>
       <translation>Formindsk skriftstørrelse</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="418"/>
-      <location filename="../dbtree/dbtree.cpp" line="425"/>
+      <location filename="../dbtree/dbtree.cpp" line="419"/>
+      <location filename="../dbtree/dbtree.cpp" line="426"/>
       <source>Database</source>
       <translation>Database</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="437"/>
+      <location filename="../dbtree/dbtree.cpp" line="438"/>
       <source>Grouping</source>
       <translation>Gruppering</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="442"/>
+      <location filename="../dbtree/dbtree.cpp" line="443"/>
       <source>Generate query for table</source>
       <translation>Generér forespørgsel for tabel</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="448"/>
+      <location filename="../dbtree/dbtree.cpp" line="449"/>
       <source>Generate query for view</source>
       <translation>Generér forespørgsel for visning</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1335"/>
-      <location filename="../dbtree/dbtree.cpp" line="1338"/>
+      <location filename="../dbtree/dbtree.cpp" line="822"/>
+      <source>Sort databases</source>
+      <translation type="unfinished">Sort databases</translation>
+    </message>
+    <message>
+      <location filename="../dbtree/dbtree.cpp" line="832"/>
+      <source>Manual order</source>
+      <translation type="unfinished">Manual order</translation>
+    </message>
+    <message>
+      <location filename="../dbtree/dbtree.cpp" line="833"/>
+      <source>Alphabetical</source>
+      <translation type="unfinished">Alphabetical</translation>
+    </message>
+    <message>
+      <location filename="../dbtree/dbtree.cpp" line="834"/>
+      <source>Recently used</source>
+      <translation type="unfinished">Recently used</translation>
+    </message>
+    <message>
+      <location filename="../dbtree/dbtree.cpp" line="1354"/>
+      <location filename="../dbtree/dbtree.cpp" line="1357"/>
       <source>Create group</source>
       <translation>Opret gruppe</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1335"/>
+      <location filename="../dbtree/dbtree.cpp" line="1354"/>
       <source>Group name</source>
       <translation>Gruppenavn</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1338"/>
+      <location filename="../dbtree/dbtree.cpp" line="1357"/>
       <source>Entry with name %1 already exists in group %2.</source>
       <translation>Post med navnet %1 findes allerede i gruppen %2.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1380"/>
+      <location filename="../dbtree/dbtree.cpp" line="1399"/>
       <source>Delete group</source>
       <translation>Slet gruppe</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1381"/>
+      <location filename="../dbtree/dbtree.cpp" line="1400"/>
       <source>Are you sure you want to delete groups: %1?
 All objects from these groups will be moved to respective parent groups.</source>
       <translation>Er du sikker på, at du vil slette grupperne: %1?
 Alle objekter fra disse grupper flyttes til deres respektive overordnede grupper.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1513"/>
+      <location filename="../dbtree/dbtree.cpp" line="1532"/>
       <source>Are you sure you want to remove database &apos;%1&apos; from the list?</source>
       <translation>Er du sikker på, at du vil fjerne databasen &apos;%1&apos; fra listen?</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1521"/>
+      <location filename="../dbtree/dbtree.cpp" line="1540"/>
       <source>Are you sure you want to remove following databases from the list:
 %1</source>
       <translation>Er du sikker på, at du vil fjerne følgende databaser fra listen:
 %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1523"/>
+      <location filename="../dbtree/dbtree.cpp" line="1542"/>
       <source>Remove database</source>
       <translation>Fjern database</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1578"/>
-      <location filename="../dbtree/dbtree.cpp" line="1783"/>
+      <location filename="../dbtree/dbtree.cpp" line="1598"/>
+      <location filename="../dbtree/dbtree.cpp" line="1803"/>
       <source>Cannot import, because no import plugin is loaded.</source>
       <translation>Kan ikke importere, fordi intet importplugin er indlæst.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1598"/>
-      <location filename="../dbtree/dbtree.cpp" line="1758"/>
-      <location filename="../dbtree/dbtree.cpp" line="1828"/>
+      <location filename="../dbtree/dbtree.cpp" line="1618"/>
+      <location filename="../dbtree/dbtree.cpp" line="1778"/>
+      <location filename="../dbtree/dbtree.cpp" line="1848"/>
       <source>Cannot export, because no export plugin is loaded.</source>
       <translation>Kan ikke eksportere, fordi intet eksportplugin er indlæst.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1874"/>
+      <location filename="../dbtree/dbtree.cpp" line="1894"/>
       <source>Vacuum (%1)</source>
       <translation>Støvsug (%1)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1888"/>
+      <location filename="../dbtree/dbtree.cpp" line="1908"/>
       <source>Integrity check (%1)</source>
       <translation>Integritetstjek (%1)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1924"/>
+      <location filename="../dbtree/dbtree.cpp" line="1944"/>
       <source>Reset autoincrement</source>
       <translation>Nulstil autoincrement</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1924"/>
+      <location filename="../dbtree/dbtree.cpp" line="1944"/>
       <source>Are you sure you want to reset autoincrement value for table &apos;%1&apos;?</source>
       <translation>Er du sikker på, at du vil nulstille autoincrement-værdien for tabellen &apos;%1&apos;?</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1931"/>
+      <location filename="../dbtree/dbtree.cpp" line="1951"/>
       <source>An error occurred while trying to reset autoincrement value for table &apos;%1&apos;: %2</source>
       <translation>Der opstod en fejl under forsøg på at nulstille autoincrement-værdien for tabellen &apos;%1&apos;: %2</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1933"/>
+      <location filename="../dbtree/dbtree.cpp" line="1953"/>
       <source>Autoincrement value for table &apos;%1&apos; has been reset successfully.</source>
       <translation>Autoincrement-værdien for tabellen &apos;%1&apos; er blevet nulstillet.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1953"/>
+      <location filename="../dbtree/dbtree.cpp" line="1973"/>
       <source>Are you sure you want to delete all data from table(s): %1?</source>
       <translation>Er du sikker på, at du vil slette alle data fra tabel(ler): %1?</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1965"/>
+      <location filename="../dbtree/dbtree.cpp" line="1985"/>
       <source>An error occurred while trying to delete data from table &apos;%1&apos;: %2</source>
       <translation>Der opstod en fejl under forsøg på at slette data fra tabellen &apos;%1&apos;: %2</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1969"/>
+      <location filename="../dbtree/dbtree.cpp" line="1989"/>
       <source>All data has been deleted for table &apos;%1&apos;.</source>
       <translation>Alle data er blevet slettet for tabellen &apos;%1&apos;.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2108"/>
+      <location filename="../dbtree/dbtree.cpp" line="2128"/>
       <source>Following objects will be deleted: %1.</source>
       <translation>Følgende objekter vil blive slettet: %1.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2111"/>
+      <location filename="../dbtree/dbtree.cpp" line="2131"/>
       <source>Following databases will be removed from list: %1.</source>
       <translation>Følgende databaser vil blive fjernet fra listen: %1.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2114"/>
+      <location filename="../dbtree/dbtree.cpp" line="2134"/>
       <source>Remainig objects from deleted group will be moved in place where the group used to be.</source>
       <translation>Resterende objekter fra den slettede gruppe flyttes til det sted, hvor gruppen plejede at være.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2116"/>
+      <location filename="../dbtree/dbtree.cpp" line="2136"/>
       <source>%1&lt;br&gt;&lt;br&gt;Are you sure you want to continue?</source>
       <translation>%1&lt;br&gt;&lt;br&gt;Er du sikker på, at du vil fortsætte?</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2118"/>
+      <location filename="../dbtree/dbtree.cpp" line="2138"/>
       <source>Delete objects</source>
       <translation>Slet objekter</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2299"/>
+      <location filename="../dbtree/dbtree.cpp" line="2319"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;List sync enabled.&lt;/p&gt;&lt;p&gt;Click to disable.&lt;/p&gt;&lt;p&gt;The list follows the active window and automatically selects and reveals the corresponding database object.&lt;/p&gt;&lt;/body&gt;&lt;/html</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;Listesynkronisering er aktiveret.&lt;/p&gt;&lt;p&gt;Klik for at deaktivere.&lt;/p&gt;&lt;p&gt;Listen følger det aktive vindue og vælger og viser automatisk det tilsvarende databaseobjekt.&lt;/p&gt;&lt;/body&gt;&lt;/html</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2314"/>
+      <location filename="../dbtree/dbtree.cpp" line="2334"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;List sync disabled.&lt;/p&gt;&lt;p&gt;Click to enable.&lt;/p&gt;&lt;p&gt;When enabled, the object tree will follow the active editor and automatically select the corresponding database object.&lt;/p&gt;&lt;/body&gt;&lt;/html</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;Listesynkronisering er deaktiveret.&lt;/p&gt;&lt;p&gt;Klik for at aktivere.&lt;/p&gt;&lt;p&gt;Når den er aktiveret, følger objekttræet den aktive editor og vælger automatisk det tilsvarende databaseobjekt.&lt;/p&gt;&lt;/body&gt;&lt;/html</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2597"/>
+      <location filename="../dbtree/dbtree.cpp" line="2617"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;Connected.&lt;/p&gt;&lt;p&gt;Click here to disconnect, or middle-click on the database.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;Forbundet.&lt;/p&gt;&lt;p&gt;Klik her for at afbryde forbindelsen, eller midterklik på databasen.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2605"/>
+      <location filename="../dbtree/dbtree.cpp" line="2625"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;Disconnected.&lt;/p&gt;&lt;p&gt;Click here to connect, or double-click on the database.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;Afbrudt.&lt;/p&gt;&lt;p&gt;Klik her for at forbinde, eller dobbeltklik på databasen.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -3185,148 +3205,148 @@ Alle objekter fra disse grupper flyttes til deres respektive overordnede grupper
   <context>
     <name>DbTreeModel</name>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="500"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="718"/>
       <source>Database: %1</source>
       <comment>dbtree tooltip</comment>
       <translation>Database: %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="501"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="719"/>
       <source>URI:</source>
       <comment>dbtree tooltip</comment>
       <translation>URI:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="505"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="723"/>
       <source>Format:</source>
       <comment>dbtree tooltip</comment>
       <translation>Format:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="508"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="726"/>
       <source>File size:</source>
       <comment>dbtree tooltip</comment>
       <translation>Filstørrelse:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="511"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="729"/>
       <source>Encoding:</source>
       <comment>dbtree tooltip</comment>
       <translation>Kodning:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="516"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="734"/>
       <source>Error:</source>
       <comment>dbtree tooltip</comment>
       <translation>Fejl:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="520"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="738"/>
       <source>Double-click to edit this database</source>
       <comment>dbtree tooltip</comment>
       <translation>Dobbeltklik for at redigere denne database</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="522"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="740"/>
       <source>Double-click to connect to this database</source>
       <comment>dbtree tooltip</comment>
       <translation>Dobbeltklik for at forbinde til denne database</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="532"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="750"/>
       <source>Table : %1</source>
       <comment>dbtree tooltip</comment>
       <translation>Tabel : %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="555"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="773"/>
       <source>Columns (%1):</source>
       <comment>dbtree tooltip</comment>
       <translation>Kolonner (%1):</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="558"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="776"/>
       <source>Indexes (%1):</source>
       <comment>dbtree tooltip</comment>
       <translation>Indekser (%1):</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="561"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="779"/>
       <source>Triggers (%1):</source>
       <comment>dbtree tooltip</comment>
       <translation>Triggere (%1):</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1349"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1612"/>
       <source>Copy</source>
       <translation>Kopiér</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1350"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1613"/>
       <source>Move</source>
       <translation>Flyt</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1352"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1615"/>
       <source>Include data</source>
       <translation>Inkluder data</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1353"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1616"/>
       <source>Include indexes</source>
       <translation>Inkluder indekser</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1354"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1617"/>
       <source>Include triggers</source>
       <translation>Inkluder triggere</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1356"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1619"/>
       <source>Abort</source>
       <translation>Afbryd</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1415"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1678"/>
       <source>Could not add dropped database file &apos;%1&apos; automatically. Manual setup is necessary.</source>
       <translation>Kunne ikke tilføje den slupne databasefil &apos;%1&apos; automatisk. Manuel opsætning er nødvendig.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1494"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1757"/>
       <source>Referenced tables</source>
       <translation>Refererede tabeller</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1495"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1758"/>
       <source>Do you want to include following referenced tables as well:
 %1</source>
       <translation>Vil du også inkludere følgende refererede tabeller:
 %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1504"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1767"/>
       <source>Name conflict</source>
       <translation>Navnekonflikt</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1505"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1768"/>
       <source>Following object already exists in the target database.
 Please enter new, unique name, or press &apos;%1&apos; to abort the operation:</source>
       <translation>Følgende objekt findes allerede i måldatabasen.
 Indtast et nyt, unikt navn, eller tryk på &apos;%1&apos; for at afbryde handlingen:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1518"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1781"/>
       <source>SQL statements conversion</source>
       <translation>Konvertering af SQL-sætninger</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1526"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1789"/>
       <source>Following error occurred while converting SQL statements to the target SQLite version:</source>
       <translation>Følgende fejl opstod under konvertering af SQL-sætninger til målversionen af SQLite:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1527"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1790"/>
       <source>Would you like to ignore those errors and proceed?</source>
       <translation>Vil du ignorere disse fejl og fortsætte?</translation>
     </message>
@@ -3417,270 +3437,270 @@ Indtast et nyt, unikt navn, eller tryk på &apos;%1&apos; for at afbryde handlin
       <translation>Historik</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="203"/>
-      <location filename="../windows/editorwindow.cpp" line="205"/>
+      <location filename="../windows/editorwindow.cpp" line="209"/>
+      <location filename="../windows/editorwindow.cpp" line="211"/>
       <source>SQL editor %1</source>
       <translation>SQL-editor %1</translation>
     </message>
     <message>
       <location filename="../windows/editorwindow.ui" line="99"/>
-      <location filename="../windows/editorwindow.cpp" line="420"/>
+      <location filename="../windows/editorwindow.cpp" line="426"/>
       <source>Results</source>
       <translation>Resultater</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="471"/>
+      <location filename="../windows/editorwindow.cpp" line="477"/>
       <source>Execute query</source>
       <translation>Udfør forespørgsel</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="472"/>
+      <location filename="../windows/editorwindow.cpp" line="478"/>
       <source>Explain query</source>
       <translation>Forklar forespørgsel</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="493"/>
+      <location filename="../windows/editorwindow.cpp" line="499"/>
       <source>Clear execution history</source>
       <comment>sql editor</comment>
       <translation>Ryd udførelseshistorik</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="499"/>
+      <location filename="../windows/editorwindow.cpp" line="505"/>
       <source>Focus results on the same tab</source>
       <comment>sql editor</comment>
       <translation>Fokusér resultater på samme fane</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="500"/>
+      <location filename="../windows/editorwindow.cpp" line="506"/>
       <source>Focus SQL editor on the same tab</source>
       <comment>sql editor</comment>
       <translation>Fokusér SQL-editoren på samme fane</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="505"/>
+      <location filename="../windows/editorwindow.cpp" line="511"/>
       <source>Export results</source>
       <comment>sql editor</comment>
       <translation>Eksportér resultater</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="487"/>
+      <location filename="../windows/editorwindow.cpp" line="493"/>
       <source>Create view from query</source>
       <comment>sql editor</comment>
       <translation>Opret visning fra forespørgsel</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="474"/>
+      <location filename="../windows/editorwindow.cpp" line="480"/>
       <source>Commit</source>
       <translation>Bekræft</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="475"/>
+      <location filename="../windows/editorwindow.cpp" line="481"/>
       <source>Rollback</source>
       <translation>Rul tilbage</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="489"/>
+      <location filename="../windows/editorwindow.cpp" line="495"/>
       <source>Previous database</source>
       <translation>Forrige database</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="490"/>
+      <location filename="../windows/editorwindow.cpp" line="496"/>
       <source>Next database</source>
       <translation>Næste database</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="494"/>
+      <location filename="../windows/editorwindow.cpp" line="500"/>
       <source>Export execution history</source>
       <comment>sql editor</comment>
       <translation>Eksportér udførelseshistorik</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="497"/>
+      <location filename="../windows/editorwindow.cpp" line="503"/>
       <source>Show next tab</source>
       <comment>sql editor</comment>
       <translation>Vis næste fane</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="498"/>
+      <location filename="../windows/editorwindow.cpp" line="504"/>
       <source>Show previous tab</source>
       <comment>sql editor</comment>
       <translation>Vis forrige fane</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="501"/>
+      <location filename="../windows/editorwindow.cpp" line="507"/>
       <source>Export selected SQL history entries</source>
       <comment>sql editor</comment>
       <translation>Eksportér valgte poster i SQL-historik</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="502"/>
+      <location filename="../windows/editorwindow.cpp" line="508"/>
       <source>Delete selected SQL history entries</source>
       <comment>sql editor</comment>
       <translation>Slet valgte poster i SQL-historik</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="503"/>
+      <location filename="../windows/editorwindow.cpp" line="509"/>
       <source>Execute single query under cursor</source>
       <translation>Udfør enkelt forespørgsel under markøren</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="504"/>
+      <location filename="../windows/editorwindow.cpp" line="510"/>
       <source>Execute all queries in editor</source>
       <translation>Udfør alle forespørgsler i editoren</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="525"/>
+      <location filename="../windows/editorwindow.cpp" line="531"/>
       <source>Results layout: Separate tab</source>
       <comment>sql editor</comment>
       <translation>Resultatlayout: Separat fane</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="526"/>
+      <location filename="../windows/editorwindow.cpp" line="532"/>
       <source>Results layout: Below editor</source>
       <comment>sql editor</comment>
       <translation>Resultatlayout: Under editoren</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="527"/>
+      <location filename="../windows/editorwindow.cpp" line="533"/>
       <source>Results layout: Right of editor</source>
       <comment>sql editor</comment>
       <translation>Resultatlayout: Til højre for editoren</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="542"/>
-      <location filename="../windows/editorwindow.cpp" line="543"/>
+      <location filename="../windows/editorwindow.cpp" line="548"/>
+      <location filename="../windows/editorwindow.cpp" line="549"/>
       <source>Explain mode: %1</source>
       <comment>sql editor</comment>
       <translation>Explain-tilstand: %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="563"/>
+      <location filename="../windows/editorwindow.cpp" line="569"/>
       <source>Auto-commit queries</source>
       <comment>sql editor</comment>
       <translation>Bekræft forespørgsler automatisk</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="580"/>
+      <location filename="../windows/editorwindow.cpp" line="586"/>
       <source>Editor window settings</source>
       <comment>sql editor</comment>
       <translation>Indstillinger for editorvindue</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="628"/>
+      <location filename="../windows/editorwindow.cpp" line="634"/>
       <source>Active database (%1/%2)</source>
       <translation>Aktiv database (%1/%2)</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="777"/>
+      <location filename="../windows/editorwindow.cpp" line="785"/>
       <source>Save to file</source>
       <translation>Gem til fil</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="788"/>
+      <location filename="../windows/editorwindow.cpp" line="796"/>
       <source>Could not open file &apos;%1&apos; for writing: %2</source>
       <translation>Kunne ikke åbne filen &apos;%1&apos; til skrivning: %2</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="808"/>
+      <location filename="../windows/editorwindow.cpp" line="816"/>
       <source>Saved SQL contents to file: %1</source>
       <translation>Gemte SQL-indhold til fil: %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="831"/>
+      <location filename="../windows/editorwindow.cpp" line="839"/>
       <source>Failed to switch journal_mode to WAL. Manual commit mode is unavailable. Error: %1</source>
       <translation>Kunne ikke skifte journal_mode til WAL. Manuel bekræftelsestilstand er ikke tilgængelig. Fejl: %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="842"/>
+      <location filename="../windows/editorwindow.cpp" line="850"/>
       <source>Failed to open new database connection. Manual commit mode will not be enabled. Error: %1</source>
       <translation>Kunne ikke åbne ny databaseforbindelse. Manuel bekræftelsestilstand vil ikke blive aktiveret. Fejl: %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="845"/>
+      <location filename="../windows/editorwindow.cpp" line="853"/>
       <source>The joirnal_mode will be switched back to %1.</source>
       <translation>Tilstanden journal_mode skiftes tilbage til %1.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="969"/>
+      <location filename="../windows/editorwindow.cpp" line="980"/>
       <source>Query finished in %1 second(s). Rows affected: %2</source>
       <translation>Forespørgsel afsluttet på %1 sekund(er). Berørte rækker: %2</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="973"/>
+      <location filename="../windows/editorwindow.cpp" line="984"/>
       <source>Query finished in %1 second(s).</source>
       <translation>Forespørgsel afsluttet på %1 sekund(er).</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1104"/>
+      <location filename="../windows/editorwindow.cpp" line="1119"/>
       <source>Clear execution history</source>
       <translation>Ryd udførelseshistorik</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1104"/>
+      <location filename="../windows/editorwindow.cpp" line="1119"/>
       <source>Are you sure you want to erase the entire SQL execution history? This cannot be undone.</source>
       <translation>Er du sikker på, at du vil slette hele SQL-udførelseshistorikken? Dette kan ikke fortrydes.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1142"/>
+      <location filename="../windows/editorwindow.cpp" line="1157"/>
       <source>Cannot export, because no export plugin is loaded.</source>
       <translation>Kan ikke eksportere, fordi intet eksportplugin er indlæst.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1170"/>
+      <location filename="../windows/editorwindow.cpp" line="1185"/>
       <source>Query auto-commit is now enabled in: %1</source>
       <comment>sql editor</comment>
       <translation>Automatisk commit af forespørgsler er nu aktiveret i: %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1172"/>
+      <location filename="../windows/editorwindow.cpp" line="1187"/>
       <source>Query auto-commit is now disabled in: %1</source>
       <comment>sql editor</comment>
       <translation>Automatisk commit af forespørgsler er nu deaktiveret i: %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1230"/>
-      <location filename="../windows/editorwindow.cpp" line="1234"/>
+      <location filename="../windows/editorwindow.cpp" line="1245"/>
+      <location filename="../windows/editorwindow.cpp" line="1249"/>
       <source>Apply changes to the transaction</source>
       <translation>Anvend ændringer på transaktionen</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1231"/>
-      <location filename="../windows/editorwindow.cpp" line="1235"/>
+      <location filename="../windows/editorwindow.cpp" line="1246"/>
+      <location filename="../windows/editorwindow.cpp" line="1250"/>
       <source>Discard changes in data view</source>
       <translation>Kassér ændringer i datavisning</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1232"/>
+      <location filename="../windows/editorwindow.cpp" line="1247"/>
       <source>Apply selected changes to the transaction</source>
       <translation>Anvend valgte ændringer på transaktionen</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1233"/>
+      <location filename="../windows/editorwindow.cpp" line="1248"/>
       <source>Discard changes in selected cells</source>
       <translation>Kassér ændringer i valgte celler</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1274"/>
+      <location filename="../windows/editorwindow.cpp" line="1289"/>
       <source>Cannot change database while having pending manual transaction. Please commit or rollback the transaction before changing the database.</source>
       <translation>Kan ikke skifte database, mens der er en ventende manuel transaktion. Bekræft eller rul transaktionen tilbage, før du skifter database.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1314"/>
+      <location filename="../windows/editorwindow.cpp" line="1329"/>
       <source>Manual transaction committed successfully.</source>
       <translation>Manuel transaktion blev bekræftet.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1343"/>
+      <location filename="../windows/editorwindow.cpp" line="1358"/>
       <source>Manual transaction rolled back.</source>
       <translation>Manuel transaktion blev rullet tilbage.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1386"/>
+      <location filename="../windows/editorwindow.cpp" line="1401"/>
       <source>No database selected in the SQL editor. Cannot create a view for unknown database.</source>
       <translation>Ingen database valgt i SQL-editoren. Kan ikke oprette en visning for en ukendt database.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1436"/>
+      <location filename="../windows/editorwindow.cpp" line="1451"/>
       <source>Editor window &quot;%1&quot; has uncommitted data.</source>
       <translation>Editorvinduet &quot;%1&quot; har ikke-committede data.</translation>
     </message>
@@ -6322,7 +6342,7 @@ Indtast et nyt, unikt navn, eller tryk på &apos;%1&apos; for at afbryde handlin
       <translation>Formindsk skriftstørrelse</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="779"/>
+      <location filename="../windows/editorwindow.cpp" line="787"/>
       <source>All files</source>
       <translation>Alle filer</translation>
     </message>
@@ -6337,7 +6357,7 @@ Indtast et nyt, unikt navn, eller tryk på &apos;%1&apos; for at afbryde handlin
       <translation>Vælg ny databasefil</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="778"/>
+      <location filename="../windows/editorwindow.cpp" line="786"/>
       <source>SQL files</source>
       <translation>SQL-filer</translation>
     </message>
@@ -6363,67 +6383,67 @@ Indtast et nyt, unikt navn, eller tryk på &apos;%1&apos; for at afbryde handlin
       <translation>Filtype</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="30"/>
+      <location filename="../windows/editorwindow.h" line="31"/>
       <source>SQL editor window</source>
       <translation>SQL-editorvindue</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="31"/>
+      <location filename="../windows/editorwindow.h" line="32"/>
       <source>Execute query</source>
       <translation>Udfør forespørgsel</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="32"/>
+      <location filename="../windows/editorwindow.h" line="33"/>
       <source>Execute single query under cursor</source>
       <translation>Udfør enkelt forespørgsel under markøren</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="33"/>
+      <location filename="../windows/editorwindow.h" line="34"/>
       <source>Execute all queries in editor</source>
       <translation>Udfør alle forespørgsler i editoren</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="34"/>
+      <location filename="../windows/editorwindow.h" line="35"/>
       <source>Execute EXPLAIN query</source>
       <translation>Udfør EXPLAIN-forespørgsel</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="35"/>
+      <location filename="../windows/editorwindow.h" line="36"/>
       <source>Export query results</source>
       <translation>Eksportér forespørgselsresultater</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="36"/>
+      <location filename="../windows/editorwindow.h" line="37"/>
       <source>Switch current working database to previous on the list</source>
       <translation>Skift aktuel arbejdsdatabase til den forrige på listen</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="37"/>
+      <location filename="../windows/editorwindow.h" line="38"/>
       <source>Switch current working database to next on the list</source>
       <translation>Skift aktuel arbejdsdatabase til den næste på listen</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="38"/>
+      <location filename="../windows/editorwindow.h" line="39"/>
       <source>Go to next editor tab</source>
       <translation>Gå til næste editorfane</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="39"/>
+      <location filename="../windows/editorwindow.h" line="40"/>
       <source>Go to previous editor tab</source>
       <translation>Gå til forrige editorfane</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="40"/>
+      <location filename="../windows/editorwindow.h" line="41"/>
       <source>Move keyboard input focus to the results view below</source>
       <translation>Flyt tastaturinputfokus til resultatvisningen nedenfor</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="41"/>
+      <location filename="../windows/editorwindow.h" line="42"/>
       <source>Move keyboard input focus to the SQL editor above</source>
       <translation>Flyt tastaturinputfokus til SQL-editoren ovenfor</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="42"/>
+      <location filename="../windows/editorwindow.h" line="43"/>
       <source>Delete selected SQL history entries</source>
       <translation>Slet valgte SQL-historikposter</translation>
     </message>
@@ -8455,7 +8475,7 @@ Vil du bekræfte strukturen, eller vil du gå tilbage til strukturfanen?</transl
   <context>
     <name>TaskBar</name>
     <message>
-      <location filename="../taskbar.cpp" line="519"/>
+      <location filename="../taskbar.cpp" line="531"/>
       <source>Wrap window list into multiple rows</source>
       <translation type="unfinished">Wrap window list into multiple rows</translation>
     </message>

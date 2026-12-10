@@ -1067,7 +1067,7 @@
     <name>ConfigDialog</name>
     <message>
       <location filename="../dialogs/configdialog.ui" line="14"/>
-      <location filename="../dialogs/configdialog.ui" line="3257"/>
+      <location filename="../dialogs/configdialog.ui" line="3279"/>
       <source>Configuration</source>
       <translation>Konfigurace</translation>
     </message>
@@ -1815,7 +1815,7 @@
     </message>
     <message>
       <location filename="../dialogs/configdialog.ui" line="2562"/>
-      <location filename="../dialogs/configdialog.ui" line="3247"/>
+      <location filename="../dialogs/configdialog.ui" line="3269"/>
       <source>Language</source>
       <translation>Jazyk</translation>
     </message>
@@ -1907,18 +1907,18 @@
       <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vyjádřeno v procentech výchozí velikosti.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="2971"/>
+      <location filename="../dialogs/configdialog.ui" line="2993"/>
       <source>Hide built-in plugins</source>
       <translation>Skrýt vestavěné pluginy</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3000"/>
+      <location filename="../dialogs/configdialog.ui" line="3022"/>
       <source>Current style:</source>
       <translation>Aktuální styl:</translation>
     </message>
     <message>
       <location filename="../dialogs/configdialog.ui" line="2755"/>
-      <location filename="../dialogs/configdialog.ui" line="3017"/>
+      <location filename="../dialogs/configdialog.ui" line="3039"/>
       <source>Preview</source>
       <translation>Náhled</translation>
     </message>
@@ -1938,47 +1938,62 @@
       <translation>&quot;Seznam oken&quot; v nabídce &quot;Zobrazit&quot;</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3027"/>
+      <location filename="../dialogs/configdialog.ui" line="2869"/>
+      <source>Window list</source>
+      <translation type="unfinished">Window list</translation>
+    </message>
+    <message>
+      <location filename="../dialogs/configdialog.ui" line="2875"/>
+      <source>&lt;p&gt;When there are more windows open than fit in a single row of the window list, buttons of remaining windows are placed in additional rows (or columns, if the window list is placed vertically), instead of being hidden behind the overflow arrow.&lt;/p&gt;</source>
+      <translation type="unfinished">&lt;p&gt;When there are more windows open than fit in a single row of the window list, buttons of remaining windows are placed in additional rows (or columns, if the window list is placed vertically), instead of being hidden behind the overflow arrow.&lt;/p&gt;</translation>
+    </message>
+    <message>
+      <location filename="../dialogs/configdialog.ui" line="2878"/>
+      <source>Wrap window list into multiple rows</source>
+      <translation type="unfinished">Wrap window list into multiple rows</translation>
+    </message>
+    <message>
+      <location filename="../dialogs/configdialog.ui" line="3049"/>
       <source>Enabled</source>
       <translation>Povoleno</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3203"/>
+      <location filename="../dialogs/configdialog.ui" line="3225"/>
       <source>Disabled</source>
       <translation>Zakázáno</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3252"/>
+      <location filename="../dialogs/configdialog.ui" line="3274"/>
       <source>Active formatter plugin</source>
       <translation>Aktivní plugin formátovače</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3290"/>
+      <location filename="../dialogs/configdialog.ui" line="3312"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Tip:&lt;/span&gt; In addition to the settings available here, font sizes can also be adjusted dynamically in most interface elements by holding &lt;span style=&quot; font-weight:700;&quot;&gt;Ctrl&lt;/span&gt; and scrolling the &lt;span style=&quot; font-weight:700;&quot;&gt;mouse wheel&lt;/span&gt; over the element whose font size you want to change.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
       <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Tip:&lt;/span&gt; Kromě zde dostupných nastavení lze velikost písma ve většině prvků rozhraní upravovat také dynamicky podržením klávesy &lt;span style=&quot; font-weight:700;&quot;&gt;Ctrl&lt;/span&gt; a posouváním &lt;span style=&quot; font-weight:700;&quot;&gt;kolečka myši&lt;/span&gt; nad prvkem, jehož velikost písma chcete změnit.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3309"/>
+      <location filename="../dialogs/configdialog.ui" line="3331"/>
       <source>SQL editor font</source>
       <translation>Písmo editoru SQL</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3325"/>
+      <location filename="../dialogs/configdialog.ui" line="3347"/>
       <source>Database list font</source>
       <translation>Písmo seznamu databází</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3341"/>
+      <location filename="../dialogs/configdialog.ui" line="3363"/>
       <source>Database list additional label font</source>
       <translation>Písmo doplňkového popisku seznamu databází</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3357"/>
+      <location filename="../dialogs/configdialog.ui" line="3379"/>
       <source>Data view font</source>
       <translation>Písmo zobrazení dat</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3373"/>
+      <location filename="../dialogs/configdialog.ui" line="3395"/>
       <source>Status field font</source>
       <translation>Písmo stavového pole</translation>
     </message>
@@ -2685,7 +2700,7 @@ Procházení dalších stránek bude možné po dokončení počítání řádk�
       <translation>Databáze</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2566"/>
+      <location filename="../dbtree/dbtree.cpp" line="2571"/>
       <source>Filter by name</source>
       <translation>Filtrovat podle názvu</translation>
     </message>
@@ -2936,7 +2951,7 @@ Procházení dalších stránek bude možné po dokončení počítání řádk�
     </message>
     <message>
       <location filename="../dbtree/dbtree.cpp" line="191"/>
-      <location filename="../dbtree/dbtree.cpp" line="1948"/>
+      <location filename="../dbtree/dbtree.cpp" line="1953"/>
       <source>Erase table data</source>
       <translation>Vymazat data tabulky</translation>
     </message>
@@ -3008,134 +3023,134 @@ Procházení dalších stránek bude možné po dokončení počítání řádk�
       <translation>Položka s názvem %1 již ve skupině %2 existuje.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1375"/>
+      <location filename="../dbtree/dbtree.cpp" line="1380"/>
       <source>Delete group</source>
       <translation>Odstranit skupinu</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1376"/>
+      <location filename="../dbtree/dbtree.cpp" line="1381"/>
       <source>Are you sure you want to delete groups: %1?
 All objects from these groups will be moved to respective parent groups.</source>
       <translation>Opravdu chcete odstranit skupiny: %1?
 Všechny objekty z těchto skupin budou přesunuty do příslušných nadřazených skupin.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1508"/>
+      <location filename="../dbtree/dbtree.cpp" line="1513"/>
       <source>Are you sure you want to remove database &apos;%1&apos; from the list?</source>
       <translation>Opravdu chcete odebrat databázi &apos;%1&apos; ze seznamu?</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1516"/>
+      <location filename="../dbtree/dbtree.cpp" line="1521"/>
       <source>Are you sure you want to remove following databases from the list:
 %1</source>
       <translation>Opravdu chcete odebrat následující databáze ze seznamu:
 %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1518"/>
+      <location filename="../dbtree/dbtree.cpp" line="1523"/>
       <source>Remove database</source>
       <translation>Odebrat databázi</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1573"/>
-      <location filename="../dbtree/dbtree.cpp" line="1778"/>
+      <location filename="../dbtree/dbtree.cpp" line="1578"/>
+      <location filename="../dbtree/dbtree.cpp" line="1783"/>
       <source>Cannot import, because no import plugin is loaded.</source>
       <translation>Nelze importovat, protože není načten žádný importní plugin.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1593"/>
-      <location filename="../dbtree/dbtree.cpp" line="1753"/>
-      <location filename="../dbtree/dbtree.cpp" line="1823"/>
+      <location filename="../dbtree/dbtree.cpp" line="1598"/>
+      <location filename="../dbtree/dbtree.cpp" line="1758"/>
+      <location filename="../dbtree/dbtree.cpp" line="1828"/>
       <source>Cannot export, because no export plugin is loaded.</source>
       <translation>Nelze exportovat, protože není načten žádný exportní plugin.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1869"/>
+      <location filename="../dbtree/dbtree.cpp" line="1874"/>
       <source>Vacuum (%1)</source>
       <translation>Vacuum (%1)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1883"/>
+      <location filename="../dbtree/dbtree.cpp" line="1888"/>
       <source>Integrity check (%1)</source>
       <translation>Kontrola integrity (%1)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1919"/>
+      <location filename="../dbtree/dbtree.cpp" line="1924"/>
       <source>Reset autoincrement</source>
       <translation>Resetovat autoincrement</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1919"/>
+      <location filename="../dbtree/dbtree.cpp" line="1924"/>
       <source>Are you sure you want to reset autoincrement value for table &apos;%1&apos;?</source>
       <translation>Opravdu chcete resetovat hodnotu autoincrement pro tabulku &apos;%1&apos;?</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1926"/>
+      <location filename="../dbtree/dbtree.cpp" line="1931"/>
       <source>An error occurred while trying to reset autoincrement value for table &apos;%1&apos;: %2</source>
       <translation>Při pokusu o resetování hodnoty autoincrement pro tabulku &apos;%1&apos; došlo k chybě: %2</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1928"/>
+      <location filename="../dbtree/dbtree.cpp" line="1933"/>
       <source>Autoincrement value for table &apos;%1&apos; has been reset successfully.</source>
       <translation>Hodnota autoincrement pro tabulku &apos;%1&apos; byla úspěšně resetována.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1948"/>
+      <location filename="../dbtree/dbtree.cpp" line="1953"/>
       <source>Are you sure you want to delete all data from table(s): %1?</source>
       <translation>Opravdu chcete odstranit všechna data z tabulk(y): %1?</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1960"/>
+      <location filename="../dbtree/dbtree.cpp" line="1965"/>
       <source>An error occurred while trying to delete data from table &apos;%1&apos;: %2</source>
       <translation>Při pokusu o odstranění dat z tabulky &apos;%1&apos; došlo k chybě: %2</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1964"/>
+      <location filename="../dbtree/dbtree.cpp" line="1969"/>
       <source>All data has been deleted for table &apos;%1&apos;.</source>
       <translation>Všechna data z tabulky &apos;%1&apos; byla odstraněna.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2103"/>
+      <location filename="../dbtree/dbtree.cpp" line="2108"/>
       <source>Following objects will be deleted: %1.</source>
       <translation>Následující objekty budou odstraněny: %1.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2106"/>
+      <location filename="../dbtree/dbtree.cpp" line="2111"/>
       <source>Following databases will be removed from list: %1.</source>
       <translation>Následující databáze budou odebrány ze seznamu: %1.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2109"/>
+      <location filename="../dbtree/dbtree.cpp" line="2114"/>
       <source>Remainig objects from deleted group will be moved in place where the group used to be.</source>
       <translation>Zbývající objekty z odstraněné skupiny budou přesunuty na místo, kde se skupina nacházela.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2111"/>
+      <location filename="../dbtree/dbtree.cpp" line="2116"/>
       <source>%1&lt;br&gt;&lt;br&gt;Are you sure you want to continue?</source>
       <translation>%1&lt;br&gt;&lt;br&gt;Opravdu chcete pokračovat?</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2113"/>
+      <location filename="../dbtree/dbtree.cpp" line="2118"/>
       <source>Delete objects</source>
       <translation>Odstranit objekty</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2294"/>
+      <location filename="../dbtree/dbtree.cpp" line="2299"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;List sync enabled.&lt;/p&gt;&lt;p&gt;Click to disable.&lt;/p&gt;&lt;p&gt;The list follows the active window and automatically selects and reveals the corresponding database object.&lt;/p&gt;&lt;/body&gt;&lt;/html</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;Synchronizace seznamu zapnuta.&lt;/p&gt;&lt;p&gt;Kliknutím ji vypnete.&lt;/p&gt;&lt;p&gt;Seznam sleduje aktivní okno a automaticky vybere a zobrazí odpovídající databázový objekt.&lt;/p&gt;&lt;/body&gt;&lt;/html</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2309"/>
+      <location filename="../dbtree/dbtree.cpp" line="2314"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;List sync disabled.&lt;/p&gt;&lt;p&gt;Click to enable.&lt;/p&gt;&lt;p&gt;When enabled, the object tree will follow the active editor and automatically select the corresponding database object.&lt;/p&gt;&lt;/body&gt;&lt;/html</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;Synchronizace seznamu vypnuta.&lt;/p&gt;&lt;p&gt;Kliknutím ji zapnete.&lt;/p&gt;&lt;p&gt;Je-li zapnuta, strom objektů bude sledovat aktivní editor a automaticky vybere odpovídající databázový objekt.&lt;/p&gt;&lt;/body&gt;&lt;/html</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2592"/>
+      <location filename="../dbtree/dbtree.cpp" line="2597"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;Connected.&lt;/p&gt;&lt;p&gt;Click here to disconnect, or middle-click on the database.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;Připojeno.&lt;/p&gt;&lt;p&gt;Kliknutím sem se odpojíte, nebo klikněte prostředním tlačítkem na databázi.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2600"/>
+      <location filename="../dbtree/dbtree.cpp" line="2605"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;Disconnected.&lt;/p&gt;&lt;p&gt;Click here to connect, or double-click on the database.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;Odpojeno.&lt;/p&gt;&lt;p&gt;Kliknutím sem se připojíte, nebo dvakrát klikněte na databázi.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -3170,148 +3185,148 @@ Všechny objekty z těchto skupin budou přesunuty do příslušných nadřazen�
   <context>
     <name>DbTreeModel</name>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="494"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="500"/>
       <source>Database: %1</source>
       <comment>dbtree tooltip</comment>
       <translation>Databáze: %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="495"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="501"/>
       <source>URI:</source>
       <comment>dbtree tooltip</comment>
       <translation>URI:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="499"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="505"/>
       <source>Format:</source>
       <comment>dbtree tooltip</comment>
       <translation>Formát:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="502"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="508"/>
       <source>File size:</source>
       <comment>dbtree tooltip</comment>
       <translation>Velikost souboru:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="505"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="511"/>
       <source>Encoding:</source>
       <comment>dbtree tooltip</comment>
       <translation>Kódování:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="510"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="516"/>
       <source>Error:</source>
       <comment>dbtree tooltip</comment>
       <translation>Chyba:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="514"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="520"/>
       <source>Double-click to edit this database</source>
       <comment>dbtree tooltip</comment>
       <translation>Dvojitým kliknutím upravíte tuto databázi</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="516"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="522"/>
       <source>Double-click to connect to this database</source>
       <comment>dbtree tooltip</comment>
       <translation>Dvojitým kliknutím se připojíte k této databázi</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="526"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="532"/>
       <source>Table : %1</source>
       <comment>dbtree tooltip</comment>
       <translation>Tabulka: %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="549"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="555"/>
       <source>Columns (%1):</source>
       <comment>dbtree tooltip</comment>
       <translation>Sloupce (%1):</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="552"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="558"/>
       <source>Indexes (%1):</source>
       <comment>dbtree tooltip</comment>
       <translation>Indexy (%1):</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="555"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="561"/>
       <source>Triggers (%1):</source>
       <comment>dbtree tooltip</comment>
       <translation>Triggery (%1):</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1343"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1349"/>
       <source>Copy</source>
       <translation>Kopírovat</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1344"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1350"/>
       <source>Move</source>
       <translation>Přesunout</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1346"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1352"/>
       <source>Include data</source>
       <translation>Zahrnout data</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1347"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1353"/>
       <source>Include indexes</source>
       <translation>Zahrnout indexy</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1348"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1354"/>
       <source>Include triggers</source>
       <translation>Zahrnout triggery</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1350"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1356"/>
       <source>Abort</source>
       <translation>Přerušit</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1409"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1415"/>
       <source>Could not add dropped database file &apos;%1&apos; automatically. Manual setup is necessary.</source>
       <translation>Nepodařilo se automaticky přidat přetažený soubor databáze &apos;%1&apos;. Je nutné ruční nastavení.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1488"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1494"/>
       <source>Referenced tables</source>
       <translation>Odkazované tabulky</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1489"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1495"/>
       <source>Do you want to include following referenced tables as well:
 %1</source>
       <translation>Chcete zahrnout také následující odkazované tabulky:
 %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1498"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1504"/>
       <source>Name conflict</source>
       <translation>Konflikt názvu</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1499"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1505"/>
       <source>Following object already exists in the target database.
 Please enter new, unique name, or press &apos;%1&apos; to abort the operation:</source>
       <translation>Následující objekt již v cílové databázi existuje.
 Zadejte prosím nový jedinečný název nebo stiskněte &apos;%1&apos; pro přerušení operace:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1512"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1518"/>
       <source>SQL statements conversion</source>
       <translation>Převod příkazů SQL</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1520"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1526"/>
       <source>Following error occurred while converting SQL statements to the target SQLite version:</source>
       <translation>Při převodu příkazů SQL na cílovou verzi SQLite došlo k následující chybě:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1521"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1527"/>
       <source>Would you like to ignore those errors and proceed?</source>
       <translation>Chcete tyto chyby ignorovat a pokračovat?</translation>
     </message>
@@ -6708,7 +6723,7 @@ najít další</translation>
     <message>
       <location filename="../dialogs/settingsexportdialog.ui" line="20"/>
       <location filename="../dialogs/settingsexportdialog.ui" line="32"/>
-      <location filename="../dialogs/settingsexportdialog.cpp" line="24"/>
+      <location filename="../dialogs/settingsexportdialog.cpp" line="29"/>
       <source>Output JSON file</source>
       <translation>Výstupní soubor JSON</translation>
     </message>
@@ -7184,117 +7199,117 @@ najít další</translation>
   <context>
     <name>SqlQueryModel</name>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="93"/>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="724"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="97"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="728"/>
       <source>Only one query can be executed simultaneously.</source>
       <translation>Současně lze spustit pouze jeden dotaz.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="111"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="115"/>
       <source>Cannot execute query on undefined or invalid database.</source>
       <translation>Nelze spustit dotaz nad nedefinovanou nebo neplatnou databází.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="118"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="122"/>
       <source>Cannot execute empty query.</source>
       <translation>Nelze spustit prázdný dotaz.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="126"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="130"/>
       <source>Uncommitted data</source>
       <translation>Nepotvrzená data</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="127"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="131"/>
       <source>There are uncommitted data changes. Do you want to proceed anyway? All uncommitted changes will be lost.</source>
       <translation>Existují nepotvrzené změny dat. Chcete přesto pokračovat? Všechny nepotvrzené změny budou ztraceny.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="599"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="603"/>
       <source>Cannot commit the data for a cell that refers to the already closed database.</source>
       <translation>Nelze potvrdit data pro buňku, která odkazuje na již zavřenou databázi.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="619"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="623"/>
       <source>Could not begin transaction on the database. Details: %1</source>
       <translation>Nepodařilo se zahájit transakci v databázi. Podrobnosti: %1</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="652"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="656"/>
       <source>An error occurred while committing the transaction: %1</source>
       <translation>Při potvrzování transakce došlo k chybě: %1</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="685"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="689"/>
       <source>An error occurred while rolling back the transaction: %1</source>
       <translation>Při vracení transakce zpět došlo k chybě: %1</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="897"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="901"/>
       <source>Tried to commit a cell which is not editable (yet modified and waiting for commit)! This is a bug. Please report it.</source>
       <translation>Došlo k pokusu potvrdit buňku, kterou nelze upravovat (přesto byla změněna a čeká na potvrzení)! Toto je chyba. Nahlaste ji prosím.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="923"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="927"/>
       <source>An error occurred while committing the data: %1</source>
       <translation>Při potvrzování dat došlo k chybě: %1</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="1057"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="1061"/>
       <source>Number of rows per page was decreased to %1 due to number of columns (%2) in the data view.</source>
       <translation>Počet řádků na stránku byl snížen na %1 kvůli počtu sloupců (%2) v datovém zobrazení.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="1466"/>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="1482"/>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="1531"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="1470"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="1486"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="1535"/>
       <source>Error while executing SQL query on database &apos;%1&apos;: %2</source>
       <translation>Chyba při spouštění SQL dotazu nad databází &apos;%1&apos;: %2</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="1528"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="1532"/>
       <source>Error while loading query results: %1</source>
       <translation>Chyba při načítání výsledků dotazu: %1</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2022"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2024"/>
       <source>Insert multiple rows</source>
       <translation>Vložit více řádků</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2022"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2024"/>
       <source>Number of rows to insert:</source>
       <translation>Počet řádků k vložení:</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2079"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2081"/>
       <source>Delete rows</source>
       <translation>Odstranit řádky</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2080"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2082"/>
       <source>You&apos;re about to delete newly inserted rows that are not committed yet. Row numbers: %1
 Such deletion will be permanent. Are you sure you want to delete them?</source>
       <translation>Chystáte se odstranit &apos;nově vložené’ řádky, které ještě nejsou potvrzené. Čísla řádků: %1
 Takové odstranění bude trvalé. Opravdu je chcete odstranit?</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2207"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2209"/>
       <source>Single-click sorts by the column.&lt;br&gt;Alt+click selects data in the column.</source>
       <translation>Jedno kliknutí řadí podle sloupce.&lt;br&gt;Alt+kliknutí vybere data ve sloupci.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2209"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2211"/>
       <source>Single-click selects data in the column.&lt;br&gt;Double-click sorts by the column.</source>
       <translation>Jedno kliknutí vybere data ve sloupci.&lt;br&gt;Dvojklik řadí podle sloupce.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2214"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2216"/>
       <source>Middle-click resets sorting.</source>
       <translation>Kliknutí prostředním tlačítkem resetuje řazení.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2215"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2217"/>
       <source>More options are available in the context menu.</source>
       <translation>Další možnosti jsou dostupné v kontextové nabídce.</translation>
     </message>
@@ -8435,6 +8450,14 @@ Chcete strukturu potvrdit, nebo se chcete vrátit na kartu struktury?</translati
       <location filename="../windows/tablewindow.cpp" line="1824"/>
       <source>Table window &quot;%1&quot; has uncommitted structure modifications.</source>
       <translation>Okno tabulky &quot;%1&quot; má nepotvrzené úpravy struktury.</translation>
+    </message>
+  </context>
+  <context>
+    <name>TaskBar</name>
+    <message>
+      <location filename="../taskbar.cpp" line="519"/>
+      <source>Wrap window list into multiple rows</source>
+      <translation type="unfinished">Wrap window list into multiple rows</translation>
     </message>
   </context>
   <context>

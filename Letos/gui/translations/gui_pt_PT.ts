@@ -1067,7 +1067,7 @@
     <name>ConfigDialog</name>
     <message>
       <location filename="../dialogs/configdialog.ui" line="14"/>
-      <location filename="../dialogs/configdialog.ui" line="3257"/>
+      <location filename="../dialogs/configdialog.ui" line="3279"/>
       <source>Configuration</source>
       <translation>Configuração</translation>
     </message>
@@ -1815,7 +1815,7 @@
     </message>
     <message>
       <location filename="../dialogs/configdialog.ui" line="2562"/>
-      <location filename="../dialogs/configdialog.ui" line="3247"/>
+      <location filename="../dialogs/configdialog.ui" line="3269"/>
       <source>Language</source>
       <translation>Idioma</translation>
     </message>
@@ -1907,18 +1907,18 @@
       <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Expresso em porcentagem do tamanho padrão.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="2971"/>
+      <location filename="../dialogs/configdialog.ui" line="2993"/>
       <source>Hide built-in plugins</source>
       <translation>Ocultar plugins incorporados</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3000"/>
+      <location filename="../dialogs/configdialog.ui" line="3022"/>
       <source>Current style:</source>
       <translation>Estilo atual:</translation>
     </message>
     <message>
       <location filename="../dialogs/configdialog.ui" line="2755"/>
-      <location filename="../dialogs/configdialog.ui" line="3017"/>
+      <location filename="../dialogs/configdialog.ui" line="3039"/>
       <source>Preview</source>
       <translation>Pré-visualização</translation>
     </message>
@@ -1938,47 +1938,62 @@
       <translation>&quot;Lista de janelas&quot; em &quot;Exibir&quot;</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3027"/>
+      <location filename="../dialogs/configdialog.ui" line="2869"/>
+      <source>Window list</source>
+      <translation type="unfinished">Window list</translation>
+    </message>
+    <message>
+      <location filename="../dialogs/configdialog.ui" line="2875"/>
+      <source>&lt;p&gt;When there are more windows open than fit in a single row of the window list, buttons of remaining windows are placed in additional rows (or columns, if the window list is placed vertically), instead of being hidden behind the overflow arrow.&lt;/p&gt;</source>
+      <translation type="unfinished">&lt;p&gt;When there are more windows open than fit in a single row of the window list, buttons of remaining windows are placed in additional rows (or columns, if the window list is placed vertically), instead of being hidden behind the overflow arrow.&lt;/p&gt;</translation>
+    </message>
+    <message>
+      <location filename="../dialogs/configdialog.ui" line="2878"/>
+      <source>Wrap window list into multiple rows</source>
+      <translation type="unfinished">Wrap window list into multiple rows</translation>
+    </message>
+    <message>
+      <location filename="../dialogs/configdialog.ui" line="3049"/>
       <source>Enabled</source>
       <translation>Ativado</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3203"/>
+      <location filename="../dialogs/configdialog.ui" line="3225"/>
       <source>Disabled</source>
       <translation>Desativado</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3252"/>
+      <location filename="../dialogs/configdialog.ui" line="3274"/>
       <source>Active formatter plugin</source>
       <translation>Plugin formatador ativo</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3290"/>
+      <location filename="../dialogs/configdialog.ui" line="3312"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Tip:&lt;/span&gt; In addition to the settings available here, font sizes can also be adjusted dynamically in most interface elements by holding &lt;span style=&quot; font-weight:700;&quot;&gt;Ctrl&lt;/span&gt; and scrolling the &lt;span style=&quot; font-weight:700;&quot;&gt;mouse wheel&lt;/span&gt; over the element whose font size you want to change.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
       <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Dica:&lt;/span&gt; Além das configurações disponíveis aqui, os tamanhos de fonte também podem ser ajustados dinamicamente na maioria dos elementos da interface mantendo &lt;span style=&quot; font-weight:700;&quot;&gt;Ctrl&lt;/span&gt; pressionado e rolando a &lt;span style=&quot; font-weight:700;&quot;&gt;roda do mouse&lt;/span&gt; sobre o elemento cujo tamanho de fonte você deseja alterar.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3309"/>
+      <location filename="../dialogs/configdialog.ui" line="3331"/>
       <source>SQL editor font</source>
       <translation>Fonte do editor SQL</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3325"/>
+      <location filename="../dialogs/configdialog.ui" line="3347"/>
       <source>Database list font</source>
       <translation>Fonte da lista de bancos de dados</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3341"/>
+      <location filename="../dialogs/configdialog.ui" line="3363"/>
       <source>Database list additional label font</source>
       <translation>Fonte do rótulo adicional da lista de bancos de dados</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3357"/>
+      <location filename="../dialogs/configdialog.ui" line="3379"/>
       <source>Data view font</source>
       <translation>Fonte da visualização de dados</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3373"/>
+      <location filename="../dialogs/configdialog.ui" line="3395"/>
       <source>Status field font</source>
       <translation>Fonte do campo de status</translation>
     </message>
@@ -2685,7 +2700,7 @@ A navegação em outras páginas será possível depois que a contagem de linhas
       <translation>Bancos de dados</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2566"/>
+      <location filename="../dbtree/dbtree.cpp" line="2571"/>
       <source>Filter by name</source>
       <translation>Filtrar por nome</translation>
     </message>
@@ -2936,7 +2951,7 @@ A navegação em outras páginas será possível depois que a contagem de linhas
     </message>
     <message>
       <location filename="../dbtree/dbtree.cpp" line="191"/>
-      <location filename="../dbtree/dbtree.cpp" line="1948"/>
+      <location filename="../dbtree/dbtree.cpp" line="1953"/>
       <source>Erase table data</source>
       <translation>Apagar dados da tabela</translation>
     </message>
@@ -3008,134 +3023,134 @@ A navegação em outras páginas será possível depois que a contagem de linhas
       <translation>Uma entrada com o nome %1 já existe no grupo %2.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1375"/>
+      <location filename="../dbtree/dbtree.cpp" line="1380"/>
       <source>Delete group</source>
       <translation>Excluir grupo</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1376"/>
+      <location filename="../dbtree/dbtree.cpp" line="1381"/>
       <source>Are you sure you want to delete groups: %1?
 All objects from these groups will be moved to respective parent groups.</source>
       <translation>Tem certeza de que deseja excluir os grupos: %1?
 Todos os objetos desses grupos serão movidos para os respectivos grupos pai.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1508"/>
+      <location filename="../dbtree/dbtree.cpp" line="1513"/>
       <source>Are you sure you want to remove database &apos;%1&apos; from the list?</source>
       <translation>Tem certeza de que deseja remover o banco de dados &apos;%1&apos; da lista?</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1516"/>
+      <location filename="../dbtree/dbtree.cpp" line="1521"/>
       <source>Are you sure you want to remove following databases from the list:
 %1</source>
       <translation>Tem certeza de que deseja remover os seguintes bancos de dados da lista:
 %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1518"/>
+      <location filename="../dbtree/dbtree.cpp" line="1523"/>
       <source>Remove database</source>
       <translation>Remover banco de dados</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1573"/>
-      <location filename="../dbtree/dbtree.cpp" line="1778"/>
+      <location filename="../dbtree/dbtree.cpp" line="1578"/>
+      <location filename="../dbtree/dbtree.cpp" line="1783"/>
       <source>Cannot import, because no import plugin is loaded.</source>
       <translation>Não é possível importar, porque nenhum plugin de importação está carregado.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1593"/>
-      <location filename="../dbtree/dbtree.cpp" line="1753"/>
-      <location filename="../dbtree/dbtree.cpp" line="1823"/>
+      <location filename="../dbtree/dbtree.cpp" line="1598"/>
+      <location filename="../dbtree/dbtree.cpp" line="1758"/>
+      <location filename="../dbtree/dbtree.cpp" line="1828"/>
       <source>Cannot export, because no export plugin is loaded.</source>
       <translation>Não é possível exportar, porque nenhum plugin de exportação está carregado.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1869"/>
+      <location filename="../dbtree/dbtree.cpp" line="1874"/>
       <source>Vacuum (%1)</source>
       <translation>Vácuo (%1)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1883"/>
+      <location filename="../dbtree/dbtree.cpp" line="1888"/>
       <source>Integrity check (%1)</source>
       <translation>Verificação de integridade (%1)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1919"/>
+      <location filename="../dbtree/dbtree.cpp" line="1924"/>
       <source>Reset autoincrement</source>
       <translation>Redefinir autoincremento</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1919"/>
+      <location filename="../dbtree/dbtree.cpp" line="1924"/>
       <source>Are you sure you want to reset autoincrement value for table &apos;%1&apos;?</source>
       <translation>Tem certeza de que deseja redefinir o valor de autoincremento para a tabela &apos;%1&apos;?</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1926"/>
+      <location filename="../dbtree/dbtree.cpp" line="1931"/>
       <source>An error occurred while trying to reset autoincrement value for table &apos;%1&apos;: %2</source>
       <translation>Ocorreu um erro ao tentar redefinir o valor de autoincremento para a tabela &apos;%1&apos;: %2</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1928"/>
+      <location filename="../dbtree/dbtree.cpp" line="1933"/>
       <source>Autoincrement value for table &apos;%1&apos; has been reset successfully.</source>
       <translation>O valor de autoincremento para a tabela &apos;%1&apos; foi redefinido com sucesso.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1948"/>
+      <location filename="../dbtree/dbtree.cpp" line="1953"/>
       <source>Are you sure you want to delete all data from table(s): %1?</source>
       <translation>Tem certeza de que deseja excluir todos os dados das tabelas: %1?</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1960"/>
+      <location filename="../dbtree/dbtree.cpp" line="1965"/>
       <source>An error occurred while trying to delete data from table &apos;%1&apos;: %2</source>
       <translation>Ocorreu um erro ao tentar excluir dados da tabela &apos;%1&apos;: %2</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1964"/>
+      <location filename="../dbtree/dbtree.cpp" line="1969"/>
       <source>All data has been deleted for table &apos;%1&apos;.</source>
       <translation>Todos os dados foram excluídos da tabela &apos;%1&apos;.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2103"/>
+      <location filename="../dbtree/dbtree.cpp" line="2108"/>
       <source>Following objects will be deleted: %1.</source>
       <translation>Os seguintes objetos serão excluídos: %1.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2106"/>
+      <location filename="../dbtree/dbtree.cpp" line="2111"/>
       <source>Following databases will be removed from list: %1.</source>
       <translation>Os seguintes bancos de dados serão removidos da lista: %1.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2109"/>
+      <location filename="../dbtree/dbtree.cpp" line="2114"/>
       <source>Remainig objects from deleted group will be moved in place where the group used to be.</source>
       <translation>Os objetos restantes do grupo excluído serão movidos para o local onde o grupo estava.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2111"/>
+      <location filename="../dbtree/dbtree.cpp" line="2116"/>
       <source>%1&lt;br&gt;&lt;br&gt;Are you sure you want to continue?</source>
       <translation>%1&lt;br&gt;&lt;br&gt;Tem certeza de que deseja continuar?</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2113"/>
+      <location filename="../dbtree/dbtree.cpp" line="2118"/>
       <source>Delete objects</source>
       <translation>Excluir objetos</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2294"/>
+      <location filename="../dbtree/dbtree.cpp" line="2299"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;List sync enabled.&lt;/p&gt;&lt;p&gt;Click to disable.&lt;/p&gt;&lt;p&gt;The list follows the active window and automatically selects and reveals the corresponding database object.&lt;/p&gt;&lt;/body&gt;&lt;/html</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;Sincronização da lista ativada.&lt;/p&gt;&lt;p&gt;Clique para desativar.&lt;/p&gt;&lt;p&gt;A lista acompanha a janela ativa e seleciona e revela automaticamente o objeto de banco de dados correspondente.&lt;/p&gt;&lt;/body&gt;&lt;/html</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2309"/>
+      <location filename="../dbtree/dbtree.cpp" line="2314"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;List sync disabled.&lt;/p&gt;&lt;p&gt;Click to enable.&lt;/p&gt;&lt;p&gt;When enabled, the object tree will follow the active editor and automatically select the corresponding database object.&lt;/p&gt;&lt;/body&gt;&lt;/html</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;Sincronização da lista desativada.&lt;/p&gt;&lt;p&gt;Clique para ativar.&lt;/p&gt;&lt;p&gt;Quando ativada, a árvore de objetos acompanhará o editor ativo e selecionará automaticamente o objeto de banco de dados correspondente.&lt;/p&gt;&lt;/body&gt;&lt;/html</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2592"/>
+      <location filename="../dbtree/dbtree.cpp" line="2597"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;Connected.&lt;/p&gt;&lt;p&gt;Click here to disconnect, or middle-click on the database.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;Conectado.&lt;/p&gt;&lt;p&gt;Clique aqui para desconectar ou clique com o botão do meio no banco de dados.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2600"/>
+      <location filename="../dbtree/dbtree.cpp" line="2605"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;Disconnected.&lt;/p&gt;&lt;p&gt;Click here to connect, or double-click on the database.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;Desconectado.&lt;/p&gt;&lt;p&gt;Clique aqui para conectar ou clique duas vezes no banco de dados.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -3170,148 +3185,148 @@ Todos os objetos desses grupos serão movidos para os respectivos grupos pai.</t
   <context>
     <name>DbTreeModel</name>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="494"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="500"/>
       <source>Database: %1</source>
       <comment>dbtree tooltip</comment>
       <translation>Banco de dados: %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="495"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="501"/>
       <source>URI:</source>
       <comment>dbtree tooltip</comment>
       <translation>URI:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="499"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="505"/>
       <source>Format:</source>
       <comment>dbtree tooltip</comment>
       <translation>Formato:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="502"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="508"/>
       <source>File size:</source>
       <comment>dbtree tooltip</comment>
       <translation>Tamanho do arquivo:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="505"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="511"/>
       <source>Encoding:</source>
       <comment>dbtree tooltip</comment>
       <translation>Codificação:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="510"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="516"/>
       <source>Error:</source>
       <comment>dbtree tooltip</comment>
       <translation>Erro:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="514"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="520"/>
       <source>Double-click to edit this database</source>
       <comment>dbtree tooltip</comment>
       <translation>Clique duas vezes para editar este banco de dados</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="516"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="522"/>
       <source>Double-click to connect to this database</source>
       <comment>dbtree tooltip</comment>
       <translation>Clique duas vezes para conectar a este banco de dados</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="526"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="532"/>
       <source>Table : %1</source>
       <comment>dbtree tooltip</comment>
       <translation>Tabela: %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="549"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="555"/>
       <source>Columns (%1):</source>
       <comment>dbtree tooltip</comment>
       <translation>Colunas (%1):</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="552"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="558"/>
       <source>Indexes (%1):</source>
       <comment>dbtree tooltip</comment>
       <translation>Índices (%1):</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="555"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="561"/>
       <source>Triggers (%1):</source>
       <comment>dbtree tooltip</comment>
       <translation>Gatilhos (%1):</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1343"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1349"/>
       <source>Copy</source>
       <translation>Copiar</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1344"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1350"/>
       <source>Move</source>
       <translation>Mover</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1346"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1352"/>
       <source>Include data</source>
       <translation>Incluir dados</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1347"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1353"/>
       <source>Include indexes</source>
       <translation>Incluir índices</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1348"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1354"/>
       <source>Include triggers</source>
       <translation>Incluir triggers</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1350"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1356"/>
       <source>Abort</source>
       <translation>Interromper</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1409"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1415"/>
       <source>Could not add dropped database file &apos;%1&apos; automatically. Manual setup is necessary.</source>
       <translation>Não foi possível adicionar automaticamente o arquivo de banco de dados solto &apos;%1&apos;. É necessária configuração manual.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1488"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1494"/>
       <source>Referenced tables</source>
       <translation>Tabelas referenciadas</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1489"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1495"/>
       <source>Do you want to include following referenced tables as well:
 %1</source>
       <translation>Deseja incluir também as seguintes tabelas referenciadas:
 %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1498"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1504"/>
       <source>Name conflict</source>
       <translation>Conflito de nome</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1499"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1505"/>
       <source>Following object already exists in the target database.
 Please enter new, unique name, or press &apos;%1&apos; to abort the operation:</source>
       <translation>O seguinte objeto já existe no banco de dados de destino.
 Insira um novo nome único ou pressione &apos;%1&apos; para interromper a operação:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1512"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1518"/>
       <source>SQL statements conversion</source>
       <translation>Conversão de instruções SQL</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1520"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1526"/>
       <source>Following error occurred while converting SQL statements to the target SQLite version:</source>
       <translation>O seguinte erro ocorreu ao converter instruções SQL para a versão de destino do SQLite:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1521"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1527"/>
       <source>Would you like to ignore those errors and proceed?</source>
       <translation>Deseja ignorar esses erros e prosseguir?</translation>
     </message>
@@ -6708,7 +6723,7 @@ localizar próximo</translation>
     <message>
       <location filename="../dialogs/settingsexportdialog.ui" line="20"/>
       <location filename="../dialogs/settingsexportdialog.ui" line="32"/>
-      <location filename="../dialogs/settingsexportdialog.cpp" line="24"/>
+      <location filename="../dialogs/settingsexportdialog.cpp" line="29"/>
       <source>Output JSON file</source>
       <translation>Arquivo JSON de saída</translation>
     </message>
@@ -7184,117 +7199,117 @@ localizar próximo</translation>
   <context>
     <name>SqlQueryModel</name>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="93"/>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="724"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="97"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="728"/>
       <source>Only one query can be executed simultaneously.</source>
       <translation>Apenas uma consulta pode ser executada simultaneamente.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="111"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="115"/>
       <source>Cannot execute query on undefined or invalid database.</source>
       <translation>Não é possível executar consulta em banco de dados indefinido ou inválido.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="118"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="122"/>
       <source>Cannot execute empty query.</source>
       <translation>Não é possível executar uma consulta vazia.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="126"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="130"/>
       <source>Uncommitted data</source>
       <translation>Dados não confirmados</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="127"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="131"/>
       <source>There are uncommitted data changes. Do you want to proceed anyway? All uncommitted changes will be lost.</source>
       <translation>Há alterações de dados não confirmadas. Deseja prosseguir mesmo assim? Todas as alterações não confirmadas serão perdidas.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="599"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="603"/>
       <source>Cannot commit the data for a cell that refers to the already closed database.</source>
       <translation>Não é possível confirmar os dados de uma célula que se refere a um banco de dados já fechado.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="619"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="623"/>
       <source>Could not begin transaction on the database. Details: %1</source>
       <translation>Não foi possível iniciar a transação no banco de dados. Detalhes: %1</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="652"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="656"/>
       <source>An error occurred while committing the transaction: %1</source>
       <translation>Ocorreu um erro ao confirmar a transação: %1</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="685"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="689"/>
       <source>An error occurred while rolling back the transaction: %1</source>
       <translation>Ocorreu um erro ao reverter a transação: %1</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="897"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="901"/>
       <source>Tried to commit a cell which is not editable (yet modified and waiting for commit)! This is a bug. Please report it.</source>
       <translation>Tentou confirmar uma célula que não é editável (mas foi modificada e aguarda confirmação)! Isto é um bug. Por favor, relate-o.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="923"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="927"/>
       <source>An error occurred while committing the data: %1</source>
       <translation>Ocorreu um erro ao confirmar os dados: %1</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="1057"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="1061"/>
       <source>Number of rows per page was decreased to %1 due to number of columns (%2) in the data view.</source>
       <translation>O número de linhas por página foi reduzido para %1 devido ao número de colunas (%2) na visualização de dados.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="1466"/>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="1482"/>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="1531"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="1470"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="1486"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="1535"/>
       <source>Error while executing SQL query on database &apos;%1&apos;: %2</source>
       <translation>Erro ao executar consulta SQL no banco de dados &apos;%1&apos;: %2</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="1528"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="1532"/>
       <source>Error while loading query results: %1</source>
       <translation>Erro ao carregar resultados da consulta: %1</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2022"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2024"/>
       <source>Insert multiple rows</source>
       <translation>Inserir várias linhas</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2022"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2024"/>
       <source>Number of rows to insert:</source>
       <translation>Número de linhas a inserir:</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2079"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2081"/>
       <source>Delete rows</source>
       <translation>Excluir linhas</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2080"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2082"/>
       <source>You&apos;re about to delete newly inserted rows that are not committed yet. Row numbers: %1
 Such deletion will be permanent. Are you sure you want to delete them?</source>
       <translation>Você está prestes a excluir linhas recém-inseridas que ainda não foram confirmadas. Números das linhas: %1
 Essa exclusão será permanente. Tem certeza de que deseja excluí-las?</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2207"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2209"/>
       <source>Single-click sorts by the column.&lt;br&gt;Alt+click selects data in the column.</source>
       <translation>Um clique ordena pela coluna.&lt;br&gt;Alt+clique seleciona dados na coluna.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2209"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2211"/>
       <source>Single-click selects data in the column.&lt;br&gt;Double-click sorts by the column.</source>
       <translation>Um clique seleciona dados na coluna.&lt;br&gt;Duplo clique ordena pela coluna.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2214"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2216"/>
       <source>Middle-click resets sorting.</source>
       <translation>Clique do meio redefine a ordenação.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2215"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2217"/>
       <source>More options are available in the context menu.</source>
       <translation>Mais opções estão disponíveis no menu de contexto.</translation>
     </message>
@@ -8435,6 +8450,14 @@ Deseja confirmar a estrutura ou voltar para a aba de estrutura?</translation>
       <location filename="../windows/tablewindow.cpp" line="1824"/>
       <source>Table window &quot;%1&quot; has uncommitted structure modifications.</source>
       <translation>A janela de tabela &quot;%1&quot; tem modificações de estrutura não confirmadas.</translation>
+    </message>
+  </context>
+  <context>
+    <name>TaskBar</name>
+    <message>
+      <location filename="../taskbar.cpp" line="519"/>
+      <source>Wrap window list into multiple rows</source>
+      <translation type="unfinished">Wrap window list into multiple rows</translation>
     </message>
   </context>
   <context>

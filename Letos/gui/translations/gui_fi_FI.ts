@@ -1067,7 +1067,7 @@
     <name>ConfigDialog</name>
     <message>
       <location filename="../dialogs/configdialog.ui" line="14"/>
-      <location filename="../dialogs/configdialog.ui" line="3257"/>
+      <location filename="../dialogs/configdialog.ui" line="3279"/>
       <source>Configuration</source>
       <translation>Asetukset</translation>
     </message>
@@ -1815,7 +1815,7 @@
     </message>
     <message>
       <location filename="../dialogs/configdialog.ui" line="2562"/>
-      <location filename="../dialogs/configdialog.ui" line="3247"/>
+      <location filename="../dialogs/configdialog.ui" line="3269"/>
       <source>Language</source>
       <translation>Kieli</translation>
     </message>
@@ -1907,18 +1907,18 @@
       <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ilmaistu prosentteina oletuskoosta.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="2971"/>
+      <location filename="../dialogs/configdialog.ui" line="2993"/>
       <source>Hide built-in plugins</source>
       <translation>Piilota sisäänrakennetut liitännäiset</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3000"/>
+      <location filename="../dialogs/configdialog.ui" line="3022"/>
       <source>Current style:</source>
       <translation>Nykyinen tyyli:</translation>
     </message>
     <message>
       <location filename="../dialogs/configdialog.ui" line="2755"/>
-      <location filename="../dialogs/configdialog.ui" line="3017"/>
+      <location filename="../dialogs/configdialog.ui" line="3039"/>
       <source>Preview</source>
       <translation>Esikatselu</translation>
     </message>
@@ -1938,47 +1938,62 @@
       <translation>&quot;Ikkunaluettelo&quot; kohdan &quot;Näytä&quot; alla</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3027"/>
+      <location filename="../dialogs/configdialog.ui" line="2869"/>
+      <source>Window list</source>
+      <translation type="unfinished">Window list</translation>
+    </message>
+    <message>
+      <location filename="../dialogs/configdialog.ui" line="2875"/>
+      <source>&lt;p&gt;When there are more windows open than fit in a single row of the window list, buttons of remaining windows are placed in additional rows (or columns, if the window list is placed vertically), instead of being hidden behind the overflow arrow.&lt;/p&gt;</source>
+      <translation type="unfinished">&lt;p&gt;When there are more windows open than fit in a single row of the window list, buttons of remaining windows are placed in additional rows (or columns, if the window list is placed vertically), instead of being hidden behind the overflow arrow.&lt;/p&gt;</translation>
+    </message>
+    <message>
+      <location filename="../dialogs/configdialog.ui" line="2878"/>
+      <source>Wrap window list into multiple rows</source>
+      <translation type="unfinished">Wrap window list into multiple rows</translation>
+    </message>
+    <message>
+      <location filename="../dialogs/configdialog.ui" line="3049"/>
       <source>Enabled</source>
       <translation>Käytössä</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3203"/>
+      <location filename="../dialogs/configdialog.ui" line="3225"/>
       <source>Disabled</source>
       <translation>Ei käytössä</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3252"/>
+      <location filename="../dialogs/configdialog.ui" line="3274"/>
       <source>Active formatter plugin</source>
       <translation>Aktiivinen muotoiluliitännäinen</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3290"/>
+      <location filename="../dialogs/configdialog.ui" line="3312"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Tip:&lt;/span&gt; In addition to the settings available here, font sizes can also be adjusted dynamically in most interface elements by holding &lt;span style=&quot; font-weight:700;&quot;&gt;Ctrl&lt;/span&gt; and scrolling the &lt;span style=&quot; font-weight:700;&quot;&gt;mouse wheel&lt;/span&gt; over the element whose font size you want to change.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
       <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Vinkki:&lt;/span&gt; Tässä saatavilla olevien asetusten lisäksi fonttikokoja voidaan säätää dynaamisesti useimmissa käyttöliittymän osissa pitämällä &lt;span style=&quot; font-weight:700;&quot;&gt;Ctrl&lt;/span&gt;-näppäintä painettuna ja vierittämällä &lt;span style=&quot; font-weight:700;&quot;&gt;hiiren rullaa&lt;/span&gt; sen elementin päällä, jonka fonttikokoa haluat muuttaa.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3309"/>
+      <location filename="../dialogs/configdialog.ui" line="3331"/>
       <source>SQL editor font</source>
       <translation>SQL-editorin fontti</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3325"/>
+      <location filename="../dialogs/configdialog.ui" line="3347"/>
       <source>Database list font</source>
       <translation>Tietokantaluettelon fontti</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3341"/>
+      <location filename="../dialogs/configdialog.ui" line="3363"/>
       <source>Database list additional label font</source>
       <translation>Tietokantaluettelon lisäselitteen fontti</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3357"/>
+      <location filename="../dialogs/configdialog.ui" line="3379"/>
       <source>Data view font</source>
       <translation>Tietonäkymän fontti</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3373"/>
+      <location filename="../dialogs/configdialog.ui" line="3395"/>
       <source>Status field font</source>
       <translation>Tilakentän fontti</translation>
     </message>
@@ -2685,7 +2700,7 @@ Muiden sivujen selaaminen on mahdollista, kun rivien laskenta on valmis.</transl
       <translation>Tietokannat</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2566"/>
+      <location filename="../dbtree/dbtree.cpp" line="2571"/>
       <source>Filter by name</source>
       <translation>Suodata nimen mukaan</translation>
     </message>
@@ -2936,7 +2951,7 @@ Muiden sivujen selaaminen on mahdollista, kun rivien laskenta on valmis.</transl
     </message>
     <message>
       <location filename="../dbtree/dbtree.cpp" line="191"/>
-      <location filename="../dbtree/dbtree.cpp" line="1948"/>
+      <location filename="../dbtree/dbtree.cpp" line="1953"/>
       <source>Erase table data</source>
       <translation>Tyhjennä taulun tiedot</translation>
     </message>
@@ -3008,134 +3023,134 @@ Muiden sivujen selaaminen on mahdollista, kun rivien laskenta on valmis.</transl
       <translation>Merkintä nimellä %1 on jo olemassa ryhmässä %2.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1375"/>
+      <location filename="../dbtree/dbtree.cpp" line="1380"/>
       <source>Delete group</source>
       <translation>Poista ryhmä</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1376"/>
+      <location filename="../dbtree/dbtree.cpp" line="1381"/>
       <source>Are you sure you want to delete groups: %1?
 All objects from these groups will be moved to respective parent groups.</source>
       <translation>Haluatko varmasti poistaa ryhmät: %1?
 Kaikki näiden ryhmien objektit siirretään vastaaviin ylätason ryhmiin.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1508"/>
+      <location filename="../dbtree/dbtree.cpp" line="1513"/>
       <source>Are you sure you want to remove database &apos;%1&apos; from the list?</source>
       <translation>Haluatko varmasti poistaa tietokannan &apos;%1&apos; luettelosta?</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1516"/>
+      <location filename="../dbtree/dbtree.cpp" line="1521"/>
       <source>Are you sure you want to remove following databases from the list:
 %1</source>
       <translation>Haluatko varmasti poistaa seuraavat tietokannat luettelosta:
 %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1518"/>
+      <location filename="../dbtree/dbtree.cpp" line="1523"/>
       <source>Remove database</source>
       <translation>Poista tietokanta luettelosta</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1573"/>
-      <location filename="../dbtree/dbtree.cpp" line="1778"/>
+      <location filename="../dbtree/dbtree.cpp" line="1578"/>
+      <location filename="../dbtree/dbtree.cpp" line="1783"/>
       <source>Cannot import, because no import plugin is loaded.</source>
       <translation>Tuontia ei voi tehdä, koska tuontiliitännäistä ei ole ladattu.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1593"/>
-      <location filename="../dbtree/dbtree.cpp" line="1753"/>
-      <location filename="../dbtree/dbtree.cpp" line="1823"/>
+      <location filename="../dbtree/dbtree.cpp" line="1598"/>
+      <location filename="../dbtree/dbtree.cpp" line="1758"/>
+      <location filename="../dbtree/dbtree.cpp" line="1828"/>
       <source>Cannot export, because no export plugin is loaded.</source>
       <translation>Vientiä ei voi tehdä, koska vientiliitännäistä ei ole ladattu.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1869"/>
+      <location filename="../dbtree/dbtree.cpp" line="1874"/>
       <source>Vacuum (%1)</source>
       <translation>Tiivistä (%1)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1883"/>
+      <location filename="../dbtree/dbtree.cpp" line="1888"/>
       <source>Integrity check (%1)</source>
       <translation>Eheyden tarkistus (%1)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1919"/>
+      <location filename="../dbtree/dbtree.cpp" line="1924"/>
       <source>Reset autoincrement</source>
       <translation>Nollaa autoincrement</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1919"/>
+      <location filename="../dbtree/dbtree.cpp" line="1924"/>
       <source>Are you sure you want to reset autoincrement value for table &apos;%1&apos;?</source>
       <translation>Haluatko varmasti nollata taulun &apos;%1&apos; autoincrement-arvon?</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1926"/>
+      <location filename="../dbtree/dbtree.cpp" line="1931"/>
       <source>An error occurred while trying to reset autoincrement value for table &apos;%1&apos;: %2</source>
       <translation>Taulun &apos;%1&apos; autoincrement-arvoa nollattaessa tapahtui virhe: %2</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1928"/>
+      <location filename="../dbtree/dbtree.cpp" line="1933"/>
       <source>Autoincrement value for table &apos;%1&apos; has been reset successfully.</source>
       <translation>Taulun &apos;%1&apos; autoincrement-arvo on nollattu onnistuneesti.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1948"/>
+      <location filename="../dbtree/dbtree.cpp" line="1953"/>
       <source>Are you sure you want to delete all data from table(s): %1?</source>
       <translation>Haluatko varmasti poistaa kaikki tiedot taulusta/tauluista: %1?</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1960"/>
+      <location filename="../dbtree/dbtree.cpp" line="1965"/>
       <source>An error occurred while trying to delete data from table &apos;%1&apos;: %2</source>
       <translation>Taulun &apos;%1&apos; tietoja poistettaessa tapahtui virhe: %2</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1964"/>
+      <location filename="../dbtree/dbtree.cpp" line="1969"/>
       <source>All data has been deleted for table &apos;%1&apos;.</source>
       <translation>Kaikki tiedot on poistettu taulusta &apos;%1&apos;.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2103"/>
+      <location filename="../dbtree/dbtree.cpp" line="2108"/>
       <source>Following objects will be deleted: %1.</source>
       <translation>Seuraavat objektit poistetaan: %1.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2106"/>
+      <location filename="../dbtree/dbtree.cpp" line="2111"/>
       <source>Following databases will be removed from list: %1.</source>
       <translation>Seuraavat tietokannat poistetaan luettelosta: %1.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2109"/>
+      <location filename="../dbtree/dbtree.cpp" line="2114"/>
       <source>Remainig objects from deleted group will be moved in place where the group used to be.</source>
       <translation>Poistetun ryhmän jäljellä olevat objektit siirretään siihen paikkaan, jossa ryhmä oli.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2111"/>
+      <location filename="../dbtree/dbtree.cpp" line="2116"/>
       <source>%1&lt;br&gt;&lt;br&gt;Are you sure you want to continue?</source>
       <translation>%1&lt;br&gt;&lt;br&gt;Haluatko varmasti jatkaa?</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2113"/>
+      <location filename="../dbtree/dbtree.cpp" line="2118"/>
       <source>Delete objects</source>
       <translation>Poista objektit</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2294"/>
+      <location filename="../dbtree/dbtree.cpp" line="2299"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;List sync enabled.&lt;/p&gt;&lt;p&gt;Click to disable.&lt;/p&gt;&lt;p&gt;The list follows the active window and automatically selects and reveals the corresponding database object.&lt;/p&gt;&lt;/body&gt;&lt;/html</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;Luettelon synkronointi käytössä.&lt;/p&gt;&lt;p&gt;Poista käytöstä napsauttamalla.&lt;/p&gt;&lt;p&gt;Luettelo seuraa aktiivista ikkunaa ja valitsee sekä tuo näkyviin vastaavan tietokantaobjektin automaattisesti.&lt;/p&gt;&lt;/body&gt;&lt;/html</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2309"/>
+      <location filename="../dbtree/dbtree.cpp" line="2314"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;List sync disabled.&lt;/p&gt;&lt;p&gt;Click to enable.&lt;/p&gt;&lt;p&gt;When enabled, the object tree will follow the active editor and automatically select the corresponding database object.&lt;/p&gt;&lt;/body&gt;&lt;/html</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;Luettelon synkronointi poissa käytöstä.&lt;/p&gt;&lt;p&gt;Ota käyttöön napsauttamalla.&lt;/p&gt;&lt;p&gt;Kun se on käytössä, objektipuu seuraa aktiivista editoria ja valitsee vastaavan tietokantaobjektin automaattisesti.&lt;/p&gt;&lt;/body&gt;&lt;/html</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2592"/>
+      <location filename="../dbtree/dbtree.cpp" line="2597"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;Connected.&lt;/p&gt;&lt;p&gt;Click here to disconnect, or middle-click on the database.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;Yhdistetty.&lt;/p&gt;&lt;p&gt;Katkaise yhteys napsauttamalla tästä tai napsauttamalla tietokantaa hiiren keskipainikkeella.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2600"/>
+      <location filename="../dbtree/dbtree.cpp" line="2605"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;Disconnected.&lt;/p&gt;&lt;p&gt;Click here to connect, or double-click on the database.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;Yhteys katkaistu.&lt;/p&gt;&lt;p&gt;Yhdistä napsauttamalla tästä tai kaksoisnapsauttamalla tietokantaa.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -3170,148 +3185,148 @@ Kaikki näiden ryhmien objektit siirretään vastaaviin ylätason ryhmiin.</tran
   <context>
     <name>DbTreeModel</name>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="494"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="500"/>
       <source>Database: %1</source>
       <comment>dbtree tooltip</comment>
       <translation>Tietokanta: %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="495"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="501"/>
       <source>URI:</source>
       <comment>dbtree tooltip</comment>
       <translation>URI:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="499"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="505"/>
       <source>Format:</source>
       <comment>dbtree tooltip</comment>
       <translation>Muoto:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="502"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="508"/>
       <source>File size:</source>
       <comment>dbtree tooltip</comment>
       <translation>Tiedoston koko:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="505"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="511"/>
       <source>Encoding:</source>
       <comment>dbtree tooltip</comment>
       <translation>Koodaus:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="510"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="516"/>
       <source>Error:</source>
       <comment>dbtree tooltip</comment>
       <translation>Virhe:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="514"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="520"/>
       <source>Double-click to edit this database</source>
       <comment>dbtree tooltip</comment>
       <translation>Muokkaa tätä tietokantaa kaksoisnapsauttamalla</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="516"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="522"/>
       <source>Double-click to connect to this database</source>
       <comment>dbtree tooltip</comment>
       <translation>Yhdistä tähän tietokantaan kaksoisnapsauttamalla</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="526"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="532"/>
       <source>Table : %1</source>
       <comment>dbtree tooltip</comment>
       <translation>Taulu: %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="549"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="555"/>
       <source>Columns (%1):</source>
       <comment>dbtree tooltip</comment>
       <translation>Sarakkeet (%1):</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="552"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="558"/>
       <source>Indexes (%1):</source>
       <comment>dbtree tooltip</comment>
       <translation>Indeksit (%1):</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="555"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="561"/>
       <source>Triggers (%1):</source>
       <comment>dbtree tooltip</comment>
       <translation>Liipaisimet (%1):</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1343"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1349"/>
       <source>Copy</source>
       <translation>Kopioi</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1344"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1350"/>
       <source>Move</source>
       <translation>Siirrä</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1346"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1352"/>
       <source>Include data</source>
       <translation>Sisällytä tiedot</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1347"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1353"/>
       <source>Include indexes</source>
       <translation>Sisällytä indeksit</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1348"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1354"/>
       <source>Include triggers</source>
       <translation>Sisällytä liipaisimet</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1350"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1356"/>
       <source>Abort</source>
       <translation>Keskeytä</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1409"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1415"/>
       <source>Could not add dropped database file &apos;%1&apos; automatically. Manual setup is necessary.</source>
       <translation>Pudotettua tietokantatiedostoa &apos;%1&apos; ei voitu lisätä automaattisesti. Käsin tehtävä määritys on tarpeen.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1488"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1494"/>
       <source>Referenced tables</source>
       <translation>Viitatut taulut</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1489"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1495"/>
       <source>Do you want to include following referenced tables as well:
 %1</source>
       <translation>Haluatko sisällyttää myös seuraavat viitatut taulut:
 %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1498"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1504"/>
       <source>Name conflict</source>
       <translation>Nimiristiriita</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1499"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1505"/>
       <source>Following object already exists in the target database.
 Please enter new, unique name, or press &apos;%1&apos; to abort the operation:</source>
       <translation>Seuraava objekti on jo olemassa kohdetietokannassa.
 Anna uusi, yksilöllinen nimi tai keskeytä toiminto painamalla &apos;%1&apos;:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1512"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1518"/>
       <source>SQL statements conversion</source>
       <translation>SQL-lauseiden muunnos</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1520"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1526"/>
       <source>Following error occurred while converting SQL statements to the target SQLite version:</source>
       <translation>Seuraava virhe tapahtui muunnettaessa SQL-lauseita kohteena olevaan SQLite-versioon:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1521"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1527"/>
       <source>Would you like to ignore those errors and proceed?</source>
       <translation>Haluatko ohittaa nämä virheet ja jatkaa?</translation>
     </message>
@@ -6708,7 +6723,7 @@ etsi seuraava</translation>
     <message>
       <location filename="../dialogs/settingsexportdialog.ui" line="20"/>
       <location filename="../dialogs/settingsexportdialog.ui" line="32"/>
-      <location filename="../dialogs/settingsexportdialog.cpp" line="24"/>
+      <location filename="../dialogs/settingsexportdialog.cpp" line="29"/>
       <source>Output JSON file</source>
       <translation>Tulostettava JSON-tiedosto</translation>
     </message>
@@ -7184,117 +7199,117 @@ etsi seuraava</translation>
   <context>
     <name>SqlQueryModel</name>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="93"/>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="724"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="97"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="728"/>
       <source>Only one query can be executed simultaneously.</source>
       <translation>Vain yksi kysely voidaan suorittaa samanaikaisesti.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="111"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="115"/>
       <source>Cannot execute query on undefined or invalid database.</source>
       <translation>Kyselyä ei voi suorittaa määrittämättömässä tai virheellisessä tietokannassa.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="118"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="122"/>
       <source>Cannot execute empty query.</source>
       <translation>Tyhjää kyselyä ei voi suorittaa.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="126"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="130"/>
       <source>Uncommitted data</source>
       <translation>Vahvistamattomat tiedot</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="127"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="131"/>
       <source>There are uncommitted data changes. Do you want to proceed anyway? All uncommitted changes will be lost.</source>
       <translation>Tiedoissa on vahvistamattomia muutoksia. Haluatko silti jatkaa? Kaikki vahvistamattomat muutokset menetetään.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="599"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="603"/>
       <source>Cannot commit the data for a cell that refers to the already closed database.</source>
       <translation>Tietoja ei voi vahvistaa solulle, joka viittaa jo suljettuun tietokantaan.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="619"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="623"/>
       <source>Could not begin transaction on the database. Details: %1</source>
       <translation>Tapahtumaa ei voitu aloittaa tietokannassa. Tiedot: %1</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="652"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="656"/>
       <source>An error occurred while committing the transaction: %1</source>
       <translation>Tapahtuman vahvistamisen aikana tapahtui virhe: %1</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="685"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="689"/>
       <source>An error occurred while rolling back the transaction: %1</source>
       <translation>Tapahtuman peruuttamisen aikana tapahtui virhe: %1</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="897"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="901"/>
       <source>Tried to commit a cell which is not editable (yet modified and waiting for commit)! This is a bug. Please report it.</source>
       <translation>Yritettiin vahvistaa solu, jota ei voi muokata (mutta joka on muuttunut ja odottaa vahvistusta)! Tämä on ohjelmavirhe. Ilmoita siitä.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="923"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="927"/>
       <source>An error occurred while committing the data: %1</source>
       <translation>Tietojen vahvistamisen aikana tapahtui virhe: %1</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="1057"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="1061"/>
       <source>Number of rows per page was decreased to %1 due to number of columns (%2) in the data view.</source>
       <translation>Rivien määrä sivua kohden pienennettiin arvoon %1 tietonäkymän sarakkeiden määrän (%2) vuoksi.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="1466"/>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="1482"/>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="1531"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="1470"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="1486"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="1535"/>
       <source>Error while executing SQL query on database &apos;%1&apos;: %2</source>
       <translation>Virhe suoritettaessa SQL-kyselyä tietokannassa &apos;%1&apos;: %2</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="1528"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="1532"/>
       <source>Error while loading query results: %1</source>
       <translation>Virhe ladattaessa kyselyn tuloksia: %1</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2022"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2024"/>
       <source>Insert multiple rows</source>
       <translation>Lisää useita rivejä</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2022"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2024"/>
       <source>Number of rows to insert:</source>
       <translation>Lisättävien rivien määrä:</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2079"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2081"/>
       <source>Delete rows</source>
       <translation>Poista rivit</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2080"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2082"/>
       <source>You&apos;re about to delete newly inserted rows that are not committed yet. Row numbers: %1
 Such deletion will be permanent. Are you sure you want to delete them?</source>
       <translation>Olet poistamassa juuri lisättyjä rivejä, joita ei ole vielä vahvistettu. Rivinumerot: %1
 Tällainen poisto on pysyvä. Haluatko varmasti poistaa ne?</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2207"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2209"/>
       <source>Single-click sorts by the column.&lt;br&gt;Alt+click selects data in the column.</source>
       <translation>Yksi napsautus lajittelee sarakkeen mukaan.&lt;br&gt;Alt+napsautus valitsee sarakkeen tiedot.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2209"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2211"/>
       <source>Single-click selects data in the column.&lt;br&gt;Double-click sorts by the column.</source>
       <translation>Yksi napsautus valitsee sarakkeen tiedot.&lt;br&gt;Kaksoisnapsautus lajittelee sarakkeen mukaan.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2214"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2216"/>
       <source>Middle-click resets sorting.</source>
       <translation>Keskinapsautus nollaa lajittelun.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2215"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2217"/>
       <source>More options are available in the context menu.</source>
       <translation>Lisää vaihtoehtoja on saatavilla kontekstivalikossa.</translation>
     </message>
@@ -8435,6 +8450,14 @@ Haluatko vahvistaa rakenteen vai palata rakennevälilehdelle?</translation>
       <location filename="../windows/tablewindow.cpp" line="1824"/>
       <source>Table window &quot;%1&quot; has uncommitted structure modifications.</source>
       <translation>Tauluikkunassa &quot;%1&quot; on vahvistamattomia rakenteen muutoksia.</translation>
+    </message>
+  </context>
+  <context>
+    <name>TaskBar</name>
+    <message>
+      <location filename="../taskbar.cpp" line="519"/>
+      <source>Wrap window list into multiple rows</source>
+      <translation type="unfinished">Wrap window list into multiple rows</translation>
     </message>
   </context>
   <context>

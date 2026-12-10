@@ -44,7 +44,7 @@
 
 DEFINE_SINGLETON(Letos)
 
-static const int letosVersion = 40004;
+static const int letosVersion = 40005;
 
 Letos::Letos()
 {

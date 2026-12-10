@@ -72,6 +72,12 @@ void DbTreeModel::move(QStandardItem *itemToMove, QStandardItem *newParentItem, 
         return;
     }
 
+    for (QStandardItem* ancestor = newParentItem; ancestor; ancestor = ancestor->parent())
+    {
+        if (ancestor == itemToMove)
+            return;
+    }
+
     int oldRow = itemToMove->index().row();
     currParent->takeRow(oldRow);
 

@@ -1342,8 +1342,9 @@ void DbTree::createGroup()
     if (name.isNull())
         return;
 
+    const QList<DbTreeItem*> parentPath = dbTreeParentItem ? dbTreeParentItem->getPathToRoot() : QList<DbTreeItem*>{};
     QList<DbTreeItem*> itemsToMove = getModel()->getItemsForIndexes(ui->treeView->getSelectedIndexes())
-            | FILTER(item, {return item != currItemToMove;})
+            | FILTER(item, {return item != currItemToMove && !parentPath.contains(item);})
             | FILTER(item, {return item->getType() == DbTreeItem::Type::DB || item->getType() == DbTreeItem::Type::DIR;});
 
     int newDirRow = currItemToMove ?
@@ -1351,13 +1352,17 @@ void DbTree::createGroup()
                 (itemsToMove.isEmpty() ? -1 : itemsToMove.first()->index().row());
 
     DbTreeItem* newDir = treeModel->createGroup(name, parentItem);
-    treeModel->move(newDir, parentItem, newDirRow);
+    if (newDirRow >= 0)
+        treeModel->move(newDir, parentItem, newDirRow);
 
     if (currItemToMove)// currItem in some cases may be not selected
         treeModel->move(currItemToMove, newDir);
 
     for (DbTreeItem* item : itemsToMove)
         treeModel->move(item, newDir);
+
+    if (dbTreeParentItem)
+        ui->treeView->expand(dbTreeParentItem->index());
 }
 
 void DbTree::deleteGroup()

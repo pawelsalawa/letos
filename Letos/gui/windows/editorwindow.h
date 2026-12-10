@@ -184,6 +184,7 @@ class GUI_API_EXPORT EditorWindow : public MdiChild
         ResultsDisplayMode resultsDisplayMode = ResultsDisplayMode::BELOW_QUERY;
         Db* txDb = nullptr;
         bool currentlyAutoCommit = true;
+        bool resultsLoading = false;
 
     private slots:
         void execQuery(int explain = -1, EditorWindow::QueryExecMode querySelectionMode = EditorWindow::DEFAULT);

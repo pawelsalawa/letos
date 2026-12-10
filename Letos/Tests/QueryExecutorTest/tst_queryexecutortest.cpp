@@ -64,6 +64,8 @@ class QueryExecutorTest : public QObject
         void metadataFallback();
         void nestedRowIds_data();
         void nestedRowIds();
+        void simpleExecutionAfterConnectionChange_data();
+        void simpleExecutionAfterConnectionChange();
 };
 
 bool QueryExecutorTest::execSql(Db* database, const QString& sql)
@@ -547,6 +549,55 @@ void QueryExecutorTest::implicitCteDml()
     executor.releaseResultsAndCleanup();
     releaseResults.dismiss();
     QCOMPARE(db->exec("PRAGMA database_list")->getAll().size(), 1);
+}
+
+void QueryExecutorTest::simpleExecutionAfterConnectionChange_data()
+{
+    QTest::addColumn<bool>("clearConnectionFirst");
+    QTest::newRow("switch-connection") << false;
+    QTest::newRow("clear-connection") << true;
+}
+
+void QueryExecutorTest::simpleExecutionAfterConnectionChange()
+{
+    QFETCH(bool, clearConnectionFirst);
+
+    QScopedPointer<Db> previousDb(db->clone());
+    QVERIFY(previousDb->openQuiet());
+    QVERIFY(execSql(previousDb.data(), "CREATE TEMP TABLE connection_marker(value INTEGER)"));
+    QVERIFY(execSql(previousDb.data(), "INSERT INTO connection_marker VALUES(11)"));
+    QVERIFY(execSql(db, "CREATE TEMP TABLE connection_marker(value INTEGER)"));
+    QVERIFY(execSql(db, "INSERT INTO connection_marker VALUES(22)"));
+
+    QueryExecutor executor(previousDb.data(), "SELECT value FROM connection_marker");
+    executor.setAsyncMode(false);
+    executor.setPreloadResults(true);
+    executor.setForceSimpleMode(true);
+    QSignalSpy failed(&executor, &QueryExecutor::executionFailed);
+    QSignalSpy finished(&executor, &QueryExecutor::executionFinished);
+    auto releaseResults = qScopeGuard([&] {
+        finished.clear();
+        executor.releaseResultsAndCleanup();
+    });
+
+    executor.exec();
+    QVERIFY(failed.isEmpty());
+    QCOMPARE(finished.size(), 1);
+    QCOMPARE(readRows(executor.getResults()), Rows({{11}}));
+    finished.clear();
+    executor.releaseResultsAndCleanup();
+
+    // The old connection may be destroyed before the next simple execution.
+    executor.setDb(clearConnectionFirst ? nullptr : db);
+    if (clearConnectionFirst)
+        executor.setDb(db);
+    QVERIFY(previousDb->closeQuiet());
+    previousDb.reset();
+
+    executor.exec();
+    QVERIFY2(failed.isEmpty(), failed.isEmpty() ? "" : qPrintable(failed.first().at(1).toString()));
+    QCOMPARE(finished.size(), 1);
+    QCOMPARE(readRows(executor.getResults()), Rows({{22}}));
 }
 
 QTEST_GUILESS_MAIN(QueryExecutorTest)

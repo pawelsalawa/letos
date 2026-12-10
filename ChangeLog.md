@@ -11,6 +11,7 @@
 - BUGFIX: #5864 Fixed double db entries in restored SQL editors. Thanks to @sanketpatel32!
 - BUGFIX: #5861 Fixed crash when opening tables after database rename. Thanks to @sanketpatel32!
 - BUGFIX: #5843 Fixed tab navigation issues with column filters and status field.
+- BUGFIX: #5863 #5862 Fixed crashes related to manual commit feature.
 - BUGFIX: Fixed Csv importing for various line-ending types.
 
 ### 4.0.4

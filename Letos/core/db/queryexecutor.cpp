@@ -897,6 +897,7 @@ void QueryExecutor::setDb(Db* value)
         return;
 
     db = value;
+    simpleExecutor->setDb(db);
     if (countingDb)
     {
         if (countingDb->isOpen())

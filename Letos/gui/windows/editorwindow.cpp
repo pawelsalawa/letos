@@ -146,8 +146,10 @@ void EditorWindow::init()
     connect(resultsModel, SIGNAL(executionFailed(QString)), this, SLOT(executionFailed(QString)));
     connect(resultsModel, &SqlQueryModel::loadingEnded, this, [this](bool successful)
     {
+        resultsLoading = false;
         if (!successful)
             explicitlyQueriedDatabase.clear();
+        updateState();
     });
     connect(resultsModel, SIGNAL(storeExecutionInHistory()), this, SLOT(storeExecutionInHistory()));
 
@@ -186,8 +188,13 @@ void EditorWindow::init()
     connect(DBLIST, &DbManager::dbAboutToBeDisconnected, this, &EditorWindow::handleDbAboutToDisconnect);
     connect(ui->dataView, &DataView::commitStatusChanged, this, &EditorWindow::updateManualCommitStatus);
 
-    // Status field message blocks
-    connect(resultsModel, &SqlQueryModel::executionStarted, this, [this]() {STATUSFIELD->blockFadeOutFor(this);});
+    connect(resultsModel, &SqlQueryModel::executionStarted, this, [this]()
+    {
+        // The executor starts after this signal; keep the connection fixed until results reach the GUI.
+        resultsLoading = true;
+        updateState();
+        STATUSFIELD->blockFadeOutFor(this);
+    });
 
     updateState();
     updateManualCommitIconsAndLabels(!currentlyAutoCommit);
@@ -822,6 +829,9 @@ bool EditorWindow::initManualCommitForCurrentDb(bool askForWal)
         return true;
 
     Db* currentDb = getCurrentDb();
+    if (!currentDb)
+        return false;
+
     QString journalMode = currentDb->exec("PRAGMA journal_mode")->getSingleCell().toString().toUpper();
     if (journalMode != "WAL")
     {
@@ -874,6 +884,7 @@ bool EditorWindow::cleanUpManualCommitForCurrentDb()
 
         txDb->closeQuiet();
     }
+    resultsModel->setDb(getCurrentDb());
     delete txDb;
     txDb = nullptr;
 
@@ -889,6 +900,9 @@ bool EditorWindow::setAutoCommit(bool enabled, bool askForWal)
 {
     if (enabled == currentlyAutoCommit)
         return true;
+
+    if (resultsLoading || resultsModel->isExecutionInProgress())
+        return false;
 
     // Cleanup before switching to auto-commit, init after switching to manual commit.
     // It's because these methods internally double-check auto-commit status,
@@ -1006,6 +1020,7 @@ void EditorWindow::executionSuccessful()
 
 void EditorWindow::executionFailed(const QString &errorText)
 {
+    resultsLoading = false;
     explicitlyQueriedDatabase.clear();
     notifyError(errorText);
     STATUSFIELD->releaseFadeOutFor(this);
@@ -1216,7 +1231,7 @@ void EditorWindow::setNewResultsDisplayMode(ResultsDisplayMode mode)
 void EditorWindow::updateManualCommitStatus()
 {
     bool manualCommit = !currentlyAutoCommit;
-    bool executionInProgress = resultsModel->isExecutionInProgress();
+    bool executionInProgress = resultsLoading || resultsModel->isExecutionInProgress();
 
     if (actionMap[QUERIES_TX_SEP]->isVisible() == actionMap[AUTO_COMMIT]->isChecked()) // manual tx action visibility equal to enabled autocommit? requires update
         updateManualCommitIconsAndLabels(manualCommit);
@@ -1409,10 +1424,11 @@ void EditorWindow::createViewFromQuery()
 
 void EditorWindow::updateState()
 {
-    bool executionInProgress = resultsModel->isExecutionInProgress();
-    actionMap[CURRENT_DB]->setEnabled(!executionInProgress);
+    bool executionInProgress = resultsLoading || resultsModel->isExecutionInProgress();
+    actionMap[AUTO_COMMIT]->setEnabled(!executionInProgress);
     actionMap[EXEC_QUERY]->setEnabled(!executionInProgress);
     actionMap[EXPLAIN_QUERY]->setEnabled(!executionInProgress);
+    updateManualCommitStatus();
 }
 
 void EditorWindow::checkTextChangedForSession()

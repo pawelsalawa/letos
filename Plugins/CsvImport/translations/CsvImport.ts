@@ -4,17 +4,17 @@
 <context>
     <name>CsvImport</name>
     <message>
-        <location filename="../csvimport.cpp" line="32"/>
+        <location filename="../csvimport.cpp" line="31"/>
         <source>Cannot read file %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../csvimport.cpp" line="64"/>
+        <location filename="../csvimport.cpp" line="65"/>
         <source>Could not find any data in the file %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../csvimport.cpp" line="170"/>
+        <location filename="../csvimport.cpp" line="172"/>
         <source>Enter the custom separator character.</source>
         <translation type="unfinished"></translation>
     </message>

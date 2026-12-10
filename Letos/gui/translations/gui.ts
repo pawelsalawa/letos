@@ -8438,7 +8438,7 @@ Do you want to commit the structure, or do you want to go back to the structure 
 <context>
     <name>TaskBar</name>
     <message>
-        <location filename="../taskbar.cpp" line="519"/>
+        <location filename="../taskbar.cpp" line="531"/>
         <source>Wrap window list into multiple rows</source>
         <translation type="unfinished"></translation>
     </message>

@@ -12,6 +12,7 @@
 #include <QStyle>
 #include <QRubberBand>
 #include <QApplication>
+#include <QLayout>
 #include <QMenu>
 #include <QResizeEvent>
 #include <climits>
@@ -354,6 +355,17 @@ void TaskBar::setWrapping(bool enabled)
             if (btn)
                 setupTaskButton(btn);
         }
+
+        // Qt can position the overflow button using the old, wrapped toolbar geometry.
+        // Lay out the actions again after the main window has resized the toolbar.
+        QMetaObject::invokeMethod(this, [this]()
+        {
+            if (wrapping)
+                return;
+
+            layout()->invalidate();
+            layout()->activate();
+        }, Qt::QueuedConnection);
     }
 }
 

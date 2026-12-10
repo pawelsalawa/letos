@@ -1,10 +1,12 @@
 # ChangeLog
 
 ### 4.0.5
+- ADDED: Task bar now can display all tasks in multiple rows, instead of wrapping them under dropdown menu. Thanks to @kolardav!
 - BUGFIX: #5836 Fixed creating nested groups in database list.
 - BUGFIX: #5841 Compilation fix for FreeBSD.
 - BUGFIX: #5850 Fixed crash on recent MacOS versions.
 - BUGFIX: #5842 Fixed saving SQL history entires.
+- BUGFIX: #5849 Fixed file dialogs for exporting certain settings of the applications (i.e. functions collection, etc), so the use the Save File dialog, instead of Open File variant. Thanks to @yyamasak-rias!
 
 ### 4.0.4
 - CHANGE: #5819 Added an option on the Database list configuration page to expand or collapse connected databases on double-click instead of opening their settings.

@@ -3,7 +3,8 @@ QToolBar {
         padding: 0px;
 }
 
-QToolBar > QToolButton {
+QToolBar > QToolButton,
+TaskBar QToolButton {
         padding: 0px;
         margin-top: 2px;
         margin-bottom: 2px;

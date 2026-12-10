@@ -2294,59 +2294,59 @@
   <context>
     <name>DataView</name>
     <message>
-      <location filename="../dataview.cpp" line="125"/>
+      <location filename="../dataview.cpp" line="126"/>
       <source>Filter data</source>
       <comment>data view</comment>
       <translation>筛选数据</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="126"/>
+      <location filename="../dataview.cpp" line="127"/>
       <source>Filter by value in any column</source>
       <comment>data view</comment>
       <translation>按任意列的值进行筛选</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="135"/>
+      <location filename="../dataview.cpp" line="136"/>
       <source>Grid view</source>
       <translation>网格视图</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="136"/>
+      <location filename="../dataview.cpp" line="137"/>
       <source>Form view</source>
       <translation>表单视图</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="239"/>
+      <location filename="../dataview.cpp" line="240"/>
       <source>Find in data</source>
       <comment>data view</comment>
       <translation>在数据中查找</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="240"/>
+      <location filename="../dataview.cpp" line="241"/>
       <source>Refresh table data</source>
       <comment>data view</comment>
       <translation>刷新表数据</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="256"/>
+      <location filename="../dataview.cpp" line="259"/>
       <source>First page</source>
       <comment>data view</comment>
       <translation>第一页</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="257"/>
+      <location filename="../dataview.cpp" line="260"/>
       <source>Previous page</source>
       <comment>data view</comment>
       <translation>上一页</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="259"/>
+      <location filename="../dataview.cpp" line="262"/>
       <source>Next page</source>
       <comment>data view</comment>
       <translation>下一页</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="260"/>
+      <location filename="../dataview.cpp" line="263"/>
       <source>Last page</source>
       <comment>data view</comment>
       <translation>最后一页</translation>
@@ -2370,28 +2370,28 @@
       <translation>当前页码可用行数：%1 - %2</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="811"/>
+      <location filename="../dataview.cpp" line="894"/>
       <source>Sum: %1</source>
       <translation>总计：%1</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="964"/>
+      <location filename="../dataview.cpp" line="1046"/>
       <source>Total pages available: %1</source>
       <translation>总计可用页数：%1</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="974"/>
+      <location filename="../dataview.cpp" line="1056"/>
       <source>Total rows loaded: %1</source>
       <translation>已加载行数：%1</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1370"/>
+      <location filename="../dataview.cpp" line="1488"/>
       <source>Filter by text (if contains)</source>
       <comment>data view</comment>
       <translation>按文本筛选（如果包含）</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1371"/>
+      <location filename="../dataview.cpp" line="1489"/>
       <source>Filter strictly by text (if equals)</source>
       <comment>data view</comment>
       <translation>严格按文本筛选（如果相等）</translation>
@@ -2403,13 +2403,13 @@
       <translation>顶部标签</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="54"/>
+      <location filename="../dataview.cpp" line="55"/>
       <source>Sum of values in selected cells</source>
       <comment>data view</comment>
       <translation>所选单元格中的值之和</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="105"/>
+      <location filename="../dataview.cpp" line="106"/>
       <source>Row:</source>
       <translation>行：</translation>
     </message>
@@ -2438,42 +2438,42 @@
       <translation>放置新行于数据视图末尾</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="987"/>
+      <location filename="../dataview.cpp" line="1069"/>
       <source>Total number of rows is being counted.
 Browsing other pages will be possible after the row counting is done.</source>
       <translation>正在统计总行数。
 请在此操作完成后再浏览其他页面。</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1337"/>
+      <location filename="../dataview.cpp" line="1439"/>
       <source>Filter</source>
       <translation>筛选</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1340"/>
+      <location filename="../dataview.cpp" line="1442"/>
       <source>Hit Enter key or press &quot;Apply filter&quot; button on toolbar to apply new value.</source>
       <translation>按回车键或点击工具栏上的“应用筛选”按钮来应用新值。</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1372"/>
+      <location filename="../dataview.cpp" line="1490"/>
       <source>Filter by the Regular Expression</source>
       <comment>data view</comment>
       <translation>以正则表达式筛选</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1373"/>
+      <location filename="../dataview.cpp" line="1491"/>
       <source>Filter by SQL expression</source>
       <comment>data view</comment>
       <translation>以 SQL 表达式筛选</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1392"/>
+      <location filename="../dataview.cpp" line="1510"/>
       <source>Show filter inputs per column</source>
       <comment>data view</comment>
       <translation>在每个列上展示筛选器输入框</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1396"/>
+      <location filename="../dataview.cpp" line="1514"/>
       <source>Apply filter</source>
       <comment>data view</comment>
       <translation>应用筛选器</translation>
@@ -2624,70 +2624,70 @@ Browsing other pages will be possible after the row counting is done.</source>
   <context>
     <name>DbObjectDialogs</name>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="176"/>
+      <location filename="../dbobjectdialogs.cpp" line="179"/>
       <source>Delete table</source>
       <translation>删除表</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="177"/>
+      <location filename="../dbobjectdialogs.cpp" line="180"/>
       <source>Are you sure you want to delete table %1?</source>
       <translation>确定要删除表“%1”吗？</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="181"/>
+      <location filename="../dbobjectdialogs.cpp" line="184"/>
       <source>Delete index</source>
       <translation>删除索引</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="182"/>
+      <location filename="../dbobjectdialogs.cpp" line="185"/>
       <source>Are you sure you want to delete index %1?</source>
       <translation>确定要删除索引“%1”吗？</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="186"/>
+      <location filename="../dbobjectdialogs.cpp" line="189"/>
       <source>Delete trigger</source>
       <translation>删除触发器</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="187"/>
+      <location filename="../dbobjectdialogs.cpp" line="190"/>
       <source>Are you sure you want to delete trigger %1?</source>
       <translation>确定要删除触发器“%1”吗？</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="191"/>
+      <location filename="../dbobjectdialogs.cpp" line="194"/>
       <source>Delete view</source>
       <translation>删除视图</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="192"/>
+      <location filename="../dbobjectdialogs.cpp" line="195"/>
       <source>Are you sure you want to delete view %1?</source>
       <translation>确定要删除视图“%1”吗？</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="214"/>
-      <location filename="../dbobjectdialogs.cpp" line="346"/>
+      <location filename="../dbobjectdialogs.cpp" line="217"/>
+      <location filename="../dbobjectdialogs.cpp" line="349"/>
       <source>Error while dropping %1: %2</source>
       <translation>丢弃 %1 时出错： %2</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="322"/>
+      <location filename="../dbobjectdialogs.cpp" line="325"/>
       <source>Delete objects</source>
       <translation>删除对象</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="323"/>
+      <location filename="../dbobjectdialogs.cpp" line="326"/>
       <source>Are you sure you want to delete following objects:
 %1</source>
       <translation>您确认要删除以下对象吗：
 %1</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="330"/>
+      <location filename="../dbobjectdialogs.cpp" line="333"/>
       <source>Cannot start transaction. Details: %1</source>
       <translation>无法开始事务。详情：%1</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="357"/>
+      <location filename="../dbobjectdialogs.cpp" line="360"/>
       <source>Cannot commit transaction. Details: %1</source>
       <translation>无法提交事务。详情：%1</translation>
     </message>
@@ -2700,457 +2700,477 @@ Browsing other pages will be possible after the row counting is done.</source>
       <translation>数据库</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2571"/>
+      <location filename="../dbtree/dbtree.cpp" line="2591"/>
       <source>Filter by name</source>
       <translation>按名称过滤</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="143"/>
+      <location filename="../dbtree/dbtree.cpp" line="144"/>
       <source>Copy</source>
       <translation>复制</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="144"/>
+      <location filename="../dbtree/dbtree.cpp" line="145"/>
       <source>Paste</source>
       <translation>粘贴</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="145"/>
+      <location filename="../dbtree/dbtree.cpp" line="146"/>
       <source>Select all</source>
       <translation>全选</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="146"/>
+      <location filename="../dbtree/dbtree.cpp" line="147"/>
       <source>Create a group</source>
       <translation>创建分组</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="147"/>
+      <location filename="../dbtree/dbtree.cpp" line="148"/>
       <source>Delete the group</source>
       <translation>删除分组</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="148"/>
+      <location filename="../dbtree/dbtree.cpp" line="149"/>
       <source>Rename the group</source>
       <translation>重命名分组</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="153"/>
+      <location filename="../dbtree/dbtree.cpp" line="154"/>
       <source>&amp;Edit the database</source>
       <translation>编辑数据库(&amp;E)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="155"/>
+      <location filename="../dbtree/dbtree.cpp" line="156"/>
       <source>&amp;Remove the database</source>
       <translation>移除数据库(&amp;R)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="156"/>
+      <location filename="../dbtree/dbtree.cpp" line="157"/>
       <source>&amp;Connect to the database</source>
       <translation>连接到数据库(&amp;C)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="157"/>
+      <location filename="../dbtree/dbtree.cpp" line="158"/>
       <source>&amp;Disconnect from the database</source>
       <translation>断开数据库连接(&amp;D)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="160"/>
+      <location filename="../dbtree/dbtree.cpp" line="161"/>
       <source>Vac&amp;uum</source>
       <translation>释放空闲占用（VACUUM）(&amp;U)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="161"/>
+      <location filename="../dbtree/dbtree.cpp" line="162"/>
       <source>&amp;Integrity check</source>
       <translation>检查完整性(&amp;I)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="162"/>
+      <location filename="../dbtree/dbtree.cpp" line="163"/>
       <source>Create a &amp;table</source>
       <translation>新建表(&amp;T)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="163"/>
+      <location filename="../dbtree/dbtree.cpp" line="164"/>
       <source>Edit the t&amp;able</source>
       <translation>编辑表(&amp;A)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="165"/>
+      <location filename="../dbtree/dbtree.cpp" line="166"/>
       <source>Delete the ta&amp;ble</source>
       <translation>删除表(&amp;B)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="166"/>
+      <location filename="../dbtree/dbtree.cpp" line="167"/>
       <source>Export the table</source>
       <translation>导出表</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="167"/>
+      <location filename="../dbtree/dbtree.cpp" line="168"/>
       <source>Import into the table</source>
       <translation>导入到表</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="169"/>
+      <location filename="../dbtree/dbtree.cpp" line="170"/>
       <source>Populate table</source>
       <translation>填充表</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="170"/>
+      <location filename="../dbtree/dbtree.cpp" line="171"/>
       <source>Create similar table</source>
       <translation>创建相似的表</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="171"/>
+      <location filename="../dbtree/dbtree.cpp" line="172"/>
       <source>Reset autoincrement sequence</source>
       <translation>重置自动递增序列</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="172"/>
+      <location filename="../dbtree/dbtree.cpp" line="173"/>
       <source>Create an &amp;index</source>
       <translation>创建索引(&amp;I)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="173"/>
+      <location filename="../dbtree/dbtree.cpp" line="174"/>
       <source>Edit the i&amp;ndex</source>
       <translation>编辑索引(&amp;N)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="175"/>
+      <location filename="../dbtree/dbtree.cpp" line="176"/>
       <source>Delete the in&amp;dex</source>
       <translation>删除索引(&amp;D)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="176"/>
+      <location filename="../dbtree/dbtree.cpp" line="177"/>
       <source>Create a trig&amp;ger</source>
       <translation>创建触发器(&amp;G)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="177"/>
+      <location filename="../dbtree/dbtree.cpp" line="178"/>
       <source>Edit the trigg&amp;er</source>
       <translation>编辑触发器(&amp;E)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="179"/>
+      <location filename="../dbtree/dbtree.cpp" line="180"/>
       <source>Delete the trigge&amp;r</source>
       <translation>删除触发器(&amp;R)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="180"/>
+      <location filename="../dbtree/dbtree.cpp" line="181"/>
       <source>Create a &amp;view</source>
       <translation>创建视图(&amp;V)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="181"/>
+      <location filename="../dbtree/dbtree.cpp" line="182"/>
       <source>Edit the v&amp;iew</source>
       <translation>编辑视图(&amp;I)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="183"/>
+      <location filename="../dbtree/dbtree.cpp" line="184"/>
       <source>Delete the vi&amp;ew</source>
       <translation>删除视图(&amp;E)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="184"/>
+      <location filename="../dbtree/dbtree.cpp" line="185"/>
       <source>Add a column</source>
       <translation>添加字段</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="185"/>
+      <location filename="../dbtree/dbtree.cpp" line="186"/>
       <source>Edit the column</source>
       <translation>编辑字段</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="187"/>
+      <location filename="../dbtree/dbtree.cpp" line="188"/>
       <source>Delete the column</source>
       <translation>删除字段</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="188"/>
+      <location filename="../dbtree/dbtree.cpp" line="189"/>
       <source>Delete selected items</source>
       <translation>删除已选项目</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="208"/>
+      <location filename="../dbtree/dbtree.cpp" line="209"/>
       <source>Clear filter</source>
       <translation>清除过滤器</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="189"/>
+      <location filename="../dbtree/dbtree.cpp" line="190"/>
       <source>&amp;Refresh all database schemas</source>
       <translation>刷新全部数据库结构(&amp;R)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="149"/>
+      <location filename="../dbtree/dbtree.cpp" line="150"/>
       <source>&amp;Create new database</source>
       <translation>创建新数据库(&amp;C)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="150"/>
+      <location filename="../dbtree/dbtree.cpp" line="151"/>
       <source>&amp;Open existing database</source>
       <translation>打开现有数据库(&amp;O)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="151"/>
+      <location filename="../dbtree/dbtree.cpp" line="152"/>
       <source>&amp;Open existing database or SQL file</source>
       <translation>打开现有数据库或 SQL 文件(&amp;O)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="152"/>
+      <location filename="../dbtree/dbtree.cpp" line="153"/>
       <source>Add a database</source>
       <translation>添加一个数据库</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="154"/>
+      <location filename="../dbtree/dbtree.cpp" line="155"/>
       <source>Rename the database</source>
       <translation>重命名数据库</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="158"/>
+      <location filename="../dbtree/dbtree.cpp" line="159"/>
       <source>&amp;Import</source>
       <translation>导入(&amp;I)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="159"/>
+      <location filename="../dbtree/dbtree.cpp" line="160"/>
       <source>&amp;Export</source>
       <translation>导出(&amp;E)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="164"/>
+      <location filename="../dbtree/dbtree.cpp" line="165"/>
       <source>Rename the table</source>
       <translation>重命名表</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="168"/>
+      <location filename="../dbtree/dbtree.cpp" line="169"/>
       <source>Export the view</source>
       <translation>导出视图</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="174"/>
+      <location filename="../dbtree/dbtree.cpp" line="175"/>
       <source>Rename the index</source>
       <translation>重命名索引</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="178"/>
+      <location filename="../dbtree/dbtree.cpp" line="179"/>
       <source>Rename the trigger</source>
       <translation>重命名触发器</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="182"/>
+      <location filename="../dbtree/dbtree.cpp" line="183"/>
       <source>Rename the view</source>
       <translation>重命名视图</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="186"/>
+      <location filename="../dbtree/dbtree.cpp" line="187"/>
       <source>Rename the column</source>
       <translation>重命名列</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="190"/>
+      <location filename="../dbtree/dbtree.cpp" line="191"/>
       <source>Re&amp;fresh selected database schema</source>
       <translation>刷新已选数据库结构(&amp;F)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="191"/>
-      <location filename="../dbtree/dbtree.cpp" line="1953"/>
+      <location filename="../dbtree/dbtree.cpp" line="192"/>
+      <location filename="../dbtree/dbtree.cpp" line="1973"/>
       <source>Erase table data</source>
       <translation>擦除表数据</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="193"/>
-      <location filename="../dbtree/dbtree.cpp" line="196"/>
-      <location filename="../dbtree/dbtree.cpp" line="199"/>
+      <location filename="../dbtree/dbtree.cpp" line="194"/>
+      <location filename="../dbtree/dbtree.cpp" line="197"/>
+      <location filename="../dbtree/dbtree.cpp" line="200"/>
       <source>Drag</source>
       <comment>dbtree table action shortcut</comment>
       <translation>拖动</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="202"/>
+      <location filename="../dbtree/dbtree.cpp" line="203"/>
       <source>Open file&apos;s directory</source>
       <translation>打开文件所在目录</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="203"/>
+      <location filename="../dbtree/dbtree.cpp" line="204"/>
       <source>Execute SQL from file</source>
       <translation>从文件执行 SQL</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="204"/>
+      <location filename="../dbtree/dbtree.cpp" line="205"/>
       <source>Increase font size</source>
       <comment>database list</comment>
       <translation>增大字号</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="205"/>
+      <location filename="../dbtree/dbtree.cpp" line="206"/>
       <source>Decrease font size</source>
       <comment>database list</comment>
       <translation>减小字号</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="418"/>
-      <location filename="../dbtree/dbtree.cpp" line="425"/>
+      <location filename="../dbtree/dbtree.cpp" line="419"/>
+      <location filename="../dbtree/dbtree.cpp" line="426"/>
       <source>Database</source>
       <translation>数据库</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="437"/>
+      <location filename="../dbtree/dbtree.cpp" line="438"/>
       <source>Grouping</source>
       <translation>分组</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="442"/>
+      <location filename="../dbtree/dbtree.cpp" line="443"/>
       <source>Generate query for table</source>
       <translation>生成对表的查询</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="448"/>
+      <location filename="../dbtree/dbtree.cpp" line="449"/>
       <source>Generate query for view</source>
       <translation>生成视图查询</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1335"/>
-      <location filename="../dbtree/dbtree.cpp" line="1338"/>
+      <location filename="../dbtree/dbtree.cpp" line="822"/>
+      <source>Sort databases</source>
+      <translation type="unfinished">Sort databases</translation>
+    </message>
+    <message>
+      <location filename="../dbtree/dbtree.cpp" line="832"/>
+      <source>Manual order</source>
+      <translation type="unfinished">Manual order</translation>
+    </message>
+    <message>
+      <location filename="../dbtree/dbtree.cpp" line="833"/>
+      <source>Alphabetical</source>
+      <translation type="unfinished">Alphabetical</translation>
+    </message>
+    <message>
+      <location filename="../dbtree/dbtree.cpp" line="834"/>
+      <source>Recently used</source>
+      <translation type="unfinished">Recently used</translation>
+    </message>
+    <message>
+      <location filename="../dbtree/dbtree.cpp" line="1354"/>
+      <location filename="../dbtree/dbtree.cpp" line="1357"/>
       <source>Create group</source>
       <translation>创建分组</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1335"/>
+      <location filename="../dbtree/dbtree.cpp" line="1354"/>
       <source>Group name</source>
       <translation>分组名</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1338"/>
+      <location filename="../dbtree/dbtree.cpp" line="1357"/>
       <source>Entry with name %1 already exists in group %2.</source>
       <translation>名称 %1 在分组 %2 中已存在。</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1380"/>
+      <location filename="../dbtree/dbtree.cpp" line="1399"/>
       <source>Delete group</source>
       <translation>删除分组</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1381"/>
+      <location filename="../dbtree/dbtree.cpp" line="1400"/>
       <source>Are you sure you want to delete groups: %1?
 All objects from these groups will be moved to respective parent groups.</source>
       <translation>您确定要删除组：%1 吗？
 这些组中的所有对象都将被移动到各自的父组。</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1513"/>
+      <location filename="../dbtree/dbtree.cpp" line="1532"/>
       <source>Are you sure you want to remove database &apos;%1&apos; from the list?</source>
       <translation>确定要移除数据库 %1 吗？</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1521"/>
+      <location filename="../dbtree/dbtree.cpp" line="1540"/>
       <source>Are you sure you want to remove following databases from the list:
 %1</source>
       <translation>确定要从列表中移除下列数据库吗：
 %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1523"/>
+      <location filename="../dbtree/dbtree.cpp" line="1542"/>
       <source>Remove database</source>
       <translation>移除数据库</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1578"/>
-      <location filename="../dbtree/dbtree.cpp" line="1783"/>
+      <location filename="../dbtree/dbtree.cpp" line="1598"/>
+      <location filename="../dbtree/dbtree.cpp" line="1803"/>
       <source>Cannot import, because no import plugin is loaded.</source>
       <translation>无法导入，没有加载导入插件。</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1598"/>
-      <location filename="../dbtree/dbtree.cpp" line="1758"/>
-      <location filename="../dbtree/dbtree.cpp" line="1828"/>
+      <location filename="../dbtree/dbtree.cpp" line="1618"/>
+      <location filename="../dbtree/dbtree.cpp" line="1778"/>
+      <location filename="../dbtree/dbtree.cpp" line="1848"/>
       <source>Cannot export, because no export plugin is loaded.</source>
       <translation>无法导出，没有加载导出插件。</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1874"/>
+      <location filename="../dbtree/dbtree.cpp" line="1894"/>
       <source>Vacuum (%1)</source>
       <translation>释放空闲占用（VACUUM）(%1)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1888"/>
+      <location filename="../dbtree/dbtree.cpp" line="1908"/>
       <source>Integrity check (%1)</source>
       <translation>完整性检查（%1）</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1924"/>
+      <location filename="../dbtree/dbtree.cpp" line="1944"/>
       <source>Reset autoincrement</source>
       <translation>重置自动递增</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1924"/>
+      <location filename="../dbtree/dbtree.cpp" line="1944"/>
       <source>Are you sure you want to reset autoincrement value for table &apos;%1&apos;?</source>
       <translation>您确定要重置表“%1”的自动递增值吗？</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1931"/>
+      <location filename="../dbtree/dbtree.cpp" line="1951"/>
       <source>An error occurred while trying to reset autoincrement value for table &apos;%1&apos;: %2</source>
       <translation>重置表“%1”的自动递增值时出错：%2</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1933"/>
+      <location filename="../dbtree/dbtree.cpp" line="1953"/>
       <source>Autoincrement value for table &apos;%1&apos; has been reset successfully.</source>
       <translation>成功重置表“%1”的自动递增值。</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1953"/>
+      <location filename="../dbtree/dbtree.cpp" line="1973"/>
       <source>Are you sure you want to delete all data from table(s): %1?</source>
       <translation>您确定要删除表 %1 的所有数据吗？</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1965"/>
+      <location filename="../dbtree/dbtree.cpp" line="1985"/>
       <source>An error occurred while trying to delete data from table &apos;%1&apos;: %2</source>
       <translation>删除表“%1”中的数据时出错：%2</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1969"/>
+      <location filename="../dbtree/dbtree.cpp" line="1989"/>
       <source>All data has been deleted for table &apos;%1&apos;.</source>
       <translation>表“%1”中的全部数据已被删除。</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2108"/>
+      <location filename="../dbtree/dbtree.cpp" line="2128"/>
       <source>Following objects will be deleted: %1.</source>
       <translation>下列对象将被删除：%1。</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2111"/>
+      <location filename="../dbtree/dbtree.cpp" line="2131"/>
       <source>Following databases will be removed from list: %1.</source>
       <translation>下列数据库将从列表中移除：%1。</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2114"/>
+      <location filename="../dbtree/dbtree.cpp" line="2134"/>
       <source>Remainig objects from deleted group will be moved in place where the group used to be.</source>
       <translation>已删除分组中的剩余对象将被移开。</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2116"/>
+      <location filename="../dbtree/dbtree.cpp" line="2136"/>
       <source>%1&lt;br&gt;&lt;br&gt;Are you sure you want to continue?</source>
       <translation>%1&lt;br&gt;&lt;br&gt;确定继续？</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2118"/>
+      <location filename="../dbtree/dbtree.cpp" line="2138"/>
       <source>Delete objects</source>
       <translation>删除对象</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2299"/>
+      <location filename="../dbtree/dbtree.cpp" line="2319"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;List sync enabled.&lt;/p&gt;&lt;p&gt;Click to disable.&lt;/p&gt;&lt;p&gt;The list follows the active window and automatically selects and reveals the corresponding database object.&lt;/p&gt;&lt;/body&gt;&lt;/html</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;列表同步已启用。&lt;/p&gt;&lt;p&gt;单击以禁用。&lt;/p&gt;&lt;p&gt;该列表会跟随活动窗口，并自动选择和显示对应的数据库对象。&lt;/p&gt;&lt;/body&gt;&lt;/html</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2314"/>
+      <location filename="../dbtree/dbtree.cpp" line="2334"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;List sync disabled.&lt;/p&gt;&lt;p&gt;Click to enable.&lt;/p&gt;&lt;p&gt;When enabled, the object tree will follow the active editor and automatically select the corresponding database object.&lt;/p&gt;&lt;/body&gt;&lt;/html</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;列表同步已禁用。&lt;/p&gt;&lt;p&gt;单击以启用。&lt;/p&gt;&lt;p&gt;启用后，对象树将跟随活动编辑器，并自动选择对应的数据库对象。&lt;/p&gt;&lt;/body&gt;&lt;/html</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2597"/>
+      <location filename="../dbtree/dbtree.cpp" line="2617"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;Connected.&lt;/p&gt;&lt;p&gt;Click here to disconnect, or middle-click on the database.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;已连接。.&lt;/p&gt;&lt;p&gt;点击此处断开连接，或单击数据库的鼠标中键。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2605"/>
+      <location filename="../dbtree/dbtree.cpp" line="2625"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;Disconnected.&lt;/p&gt;&lt;p&gt;Click here to connect, or double-click on the database.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;已断开连接。.&lt;/p&gt;&lt;p&gt;点击此处连接，或双击数据库。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -3185,148 +3205,148 @@ All objects from these groups will be moved to respective parent groups.</source
   <context>
     <name>DbTreeModel</name>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="500"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="718"/>
       <source>Database: %1</source>
       <comment>dbtree tooltip</comment>
       <translation>数据库：%1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="501"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="719"/>
       <source>URI:</source>
       <comment>dbtree tooltip</comment>
       <translation>URI：</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="505"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="723"/>
       <source>Format:</source>
       <comment>dbtree tooltip</comment>
       <translation>格式：</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="508"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="726"/>
       <source>File size:</source>
       <comment>dbtree tooltip</comment>
       <translation>文件大小：</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="511"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="729"/>
       <source>Encoding:</source>
       <comment>dbtree tooltip</comment>
       <translation>编码：</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="516"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="734"/>
       <source>Error:</source>
       <comment>dbtree tooltip</comment>
       <translation>错误：</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="520"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="738"/>
       <source>Double-click to edit this database</source>
       <comment>dbtree tooltip</comment>
       <translation>双击编辑此数据库</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="522"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="740"/>
       <source>Double-click to connect to this database</source>
       <comment>dbtree tooltip</comment>
       <translation>双击以连接到此数据库</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="532"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="750"/>
       <source>Table : %1</source>
       <comment>dbtree tooltip</comment>
       <translation>表：%1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="555"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="773"/>
       <source>Columns (%1):</source>
       <comment>dbtree tooltip</comment>
       <translation>列（%1）</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="558"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="776"/>
       <source>Indexes (%1):</source>
       <comment>dbtree tooltip</comment>
       <translation>索引（%1）</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="561"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="779"/>
       <source>Triggers (%1):</source>
       <comment>dbtree tooltip</comment>
       <translation>触发器（%1）</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1349"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1612"/>
       <source>Copy</source>
       <translation>复制</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1350"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1613"/>
       <source>Move</source>
       <translation>移动</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1352"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1615"/>
       <source>Include data</source>
       <translation>包含数据</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1353"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1616"/>
       <source>Include indexes</source>
       <translation>包含索引</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1354"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1617"/>
       <source>Include triggers</source>
       <translation>包含触发器</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1356"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1619"/>
       <source>Abort</source>
       <translation>中止</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1415"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1678"/>
       <source>Could not add dropped database file &apos;%1&apos; automatically. Manual setup is necessary.</source>
       <translation>无法自动添加拖放的数据库文件 &apos;%1&apos;。需要手动设置。</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1494"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1757"/>
       <source>Referenced tables</source>
       <translation>引用的表</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1495"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1758"/>
       <source>Do you want to include following referenced tables as well:
 %1</source>
       <translation>是否要包含以下引用的表：
 %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1504"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1767"/>
       <source>Name conflict</source>
       <translation>名称冲突</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1505"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1768"/>
       <source>Following object already exists in the target database.
 Please enter new, unique name, or press &apos;%1&apos; to abort the operation:</source>
       <translation>下列对象已存在于目标数据库。
 请输入一个新的不重复的名称，或按下 &apos;%1&apos; 中止操作：</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1518"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1781"/>
       <source>SQL statements conversion</source>
       <translation>SQL 语句转换</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1526"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1789"/>
       <source>Following error occurred while converting SQL statements to the target SQLite version:</source>
       <translation>将 SQL 语句转换为目标 SQLite 版本时发生以下错误：</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1527"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1790"/>
       <source>Would you like to ignore those errors and proceed?</source>
       <translation>是否忽略错误并继续？</translation>
     </message>
@@ -3417,270 +3437,270 @@ Please enter new, unique name, or press &apos;%1&apos; to abort the operation:</
       <translation>历史</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="203"/>
-      <location filename="../windows/editorwindow.cpp" line="205"/>
+      <location filename="../windows/editorwindow.cpp" line="209"/>
+      <location filename="../windows/editorwindow.cpp" line="211"/>
       <source>SQL editor %1</source>
       <translation>SQL 编辑器 %1</translation>
     </message>
     <message>
       <location filename="../windows/editorwindow.ui" line="99"/>
-      <location filename="../windows/editorwindow.cpp" line="420"/>
+      <location filename="../windows/editorwindow.cpp" line="426"/>
       <source>Results</source>
       <translation>结果</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="471"/>
+      <location filename="../windows/editorwindow.cpp" line="477"/>
       <source>Execute query</source>
       <translation>执行语句</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="472"/>
+      <location filename="../windows/editorwindow.cpp" line="478"/>
       <source>Explain query</source>
       <translation>解释查询</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="493"/>
+      <location filename="../windows/editorwindow.cpp" line="499"/>
       <source>Clear execution history</source>
       <comment>sql editor</comment>
       <translation>清除执行历史</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="499"/>
+      <location filename="../windows/editorwindow.cpp" line="505"/>
       <source>Focus results on the same tab</source>
       <comment>sql editor</comment>
       <translation>将焦点切换到同一选项卡中的结果</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="500"/>
+      <location filename="../windows/editorwindow.cpp" line="506"/>
       <source>Focus SQL editor on the same tab</source>
       <comment>sql editor</comment>
       <translation>将焦点切换到同一选项卡中的 SQL 编辑器</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="505"/>
+      <location filename="../windows/editorwindow.cpp" line="511"/>
       <source>Export results</source>
       <comment>sql editor</comment>
       <translation>导出结果</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="487"/>
+      <location filename="../windows/editorwindow.cpp" line="493"/>
       <source>Create view from query</source>
       <comment>sql editor</comment>
       <translation>从查询创建视图</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="474"/>
+      <location filename="../windows/editorwindow.cpp" line="480"/>
       <source>Commit</source>
       <translation>提交</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="475"/>
+      <location filename="../windows/editorwindow.cpp" line="481"/>
       <source>Rollback</source>
       <translation>回滚</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="489"/>
+      <location filename="../windows/editorwindow.cpp" line="495"/>
       <source>Previous database</source>
       <translation>前一个数据库</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="490"/>
+      <location filename="../windows/editorwindow.cpp" line="496"/>
       <source>Next database</source>
       <translation>后一个数据库</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="494"/>
+      <location filename="../windows/editorwindow.cpp" line="500"/>
       <source>Export execution history</source>
       <comment>sql editor</comment>
       <translation>导出执行历史记录</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="497"/>
+      <location filename="../windows/editorwindow.cpp" line="503"/>
       <source>Show next tab</source>
       <comment>sql editor</comment>
       <translation>显示下一个标签</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="498"/>
+      <location filename="../windows/editorwindow.cpp" line="504"/>
       <source>Show previous tab</source>
       <comment>sql editor</comment>
       <translation>显示上一个标签</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="501"/>
+      <location filename="../windows/editorwindow.cpp" line="507"/>
       <source>Export selected SQL history entries</source>
       <comment>sql editor</comment>
       <translation>导出所选的 SQL 历史记录条目</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="502"/>
+      <location filename="../windows/editorwindow.cpp" line="508"/>
       <source>Delete selected SQL history entries</source>
       <comment>sql editor</comment>
       <translation>删除选中的 SQL 历史记录项</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="503"/>
+      <location filename="../windows/editorwindow.cpp" line="509"/>
       <source>Execute single query under cursor</source>
       <translation>执行光标位置的单个查询</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="504"/>
+      <location filename="../windows/editorwindow.cpp" line="510"/>
       <source>Execute all queries in editor</source>
       <translation>在编辑器中执行所有查询</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="525"/>
+      <location filename="../windows/editorwindow.cpp" line="531"/>
       <source>Results layout: Separate tab</source>
       <comment>sql editor</comment>
       <translation>结果布局：单独的选项卡</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="526"/>
+      <location filename="../windows/editorwindow.cpp" line="532"/>
       <source>Results layout: Below editor</source>
       <comment>sql editor</comment>
       <translation>结果布局：编辑器下方</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="527"/>
+      <location filename="../windows/editorwindow.cpp" line="533"/>
       <source>Results layout: Right of editor</source>
       <comment>sql editor</comment>
       <translation>结果布局：编辑器右侧</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="542"/>
-      <location filename="../windows/editorwindow.cpp" line="543"/>
+      <location filename="../windows/editorwindow.cpp" line="548"/>
+      <location filename="../windows/editorwindow.cpp" line="549"/>
       <source>Explain mode: %1</source>
       <comment>sql editor</comment>
       <translation>解释模式：%1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="563"/>
+      <location filename="../windows/editorwindow.cpp" line="569"/>
       <source>Auto-commit queries</source>
       <comment>sql editor</comment>
       <translation>自动提交查询</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="580"/>
+      <location filename="../windows/editorwindow.cpp" line="586"/>
       <source>Editor window settings</source>
       <comment>sql editor</comment>
       <translation>编辑器窗口设置</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="628"/>
+      <location filename="../windows/editorwindow.cpp" line="634"/>
       <source>Active database (%1/%2)</source>
       <translation>活动数据库 (%1/%2)</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="777"/>
+      <location filename="../windows/editorwindow.cpp" line="785"/>
       <source>Save to file</source>
       <translation>保存到文件</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="788"/>
+      <location filename="../windows/editorwindow.cpp" line="796"/>
       <source>Could not open file &apos;%1&apos; for writing: %2</source>
       <translation>无法以写模式打开文件 %1：%2</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="808"/>
+      <location filename="../windows/editorwindow.cpp" line="816"/>
       <source>Saved SQL contents to file: %1</source>
       <translation>保存 SQL 内容至文件：%1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="831"/>
+      <location filename="../windows/editorwindow.cpp" line="839"/>
       <source>Failed to switch journal_mode to WAL. Manual commit mode is unavailable. Error: %1</source>
       <translation>无法将日志模式切换为 WAL。手动提交模式不可用。错误：%1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="842"/>
+      <location filename="../windows/editorwindow.cpp" line="850"/>
       <source>Failed to open new database connection. Manual commit mode will not be enabled. Error: %1</source>
       <translation>无法打开新的数据库连接。手动提交模式将不会启用。错误：%1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="845"/>
+      <location filename="../windows/editorwindow.cpp" line="853"/>
       <source>The joirnal_mode will be switched back to %1.</source>
       <translation>joirnal_mode 将切换回 %1。</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="969"/>
+      <location filename="../windows/editorwindow.cpp" line="980"/>
       <source>Query finished in %1 second(s). Rows affected: %2</source>
       <translation>查询用时 %1 秒。影响行数：%2</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="973"/>
+      <location filename="../windows/editorwindow.cpp" line="984"/>
       <source>Query finished in %1 second(s).</source>
       <translation>查询用时 %1 秒。</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1104"/>
+      <location filename="../windows/editorwindow.cpp" line="1119"/>
       <source>Clear execution history</source>
       <translation>清除执行历史</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1104"/>
+      <location filename="../windows/editorwindow.cpp" line="1119"/>
       <source>Are you sure you want to erase the entire SQL execution history? This cannot be undone.</source>
       <translation>确定要删除全部的 SQL 执行历史吗？删除后不能恢复。</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1142"/>
+      <location filename="../windows/editorwindow.cpp" line="1157"/>
       <source>Cannot export, because no export plugin is loaded.</source>
       <translation>无法导出，没有加载导出插件。</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1170"/>
+      <location filename="../windows/editorwindow.cpp" line="1185"/>
       <source>Query auto-commit is now enabled in: %1</source>
       <comment>sql editor</comment>
       <translation>查询自动提交功能已在以下位置启用：%1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1172"/>
+      <location filename="../windows/editorwindow.cpp" line="1187"/>
       <source>Query auto-commit is now disabled in: %1</source>
       <comment>sql editor</comment>
       <translation>查询自动提交功能已在以下位置禁用：%1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1230"/>
-      <location filename="../windows/editorwindow.cpp" line="1234"/>
+      <location filename="../windows/editorwindow.cpp" line="1245"/>
+      <location filename="../windows/editorwindow.cpp" line="1249"/>
       <source>Apply changes to the transaction</source>
       <translation>对交易进行更改</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1231"/>
-      <location filename="../windows/editorwindow.cpp" line="1235"/>
+      <location filename="../windows/editorwindow.cpp" line="1246"/>
+      <location filename="../windows/editorwindow.cpp" line="1250"/>
       <source>Discard changes in data view</source>
       <translation>放弃数据视图中的更改</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1232"/>
+      <location filename="../windows/editorwindow.cpp" line="1247"/>
       <source>Apply selected changes to the transaction</source>
       <translation>将选定的更改应用于交易</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1233"/>
+      <location filename="../windows/editorwindow.cpp" line="1248"/>
       <source>Discard changes in selected cells</source>
       <translation>放弃对所选单元格的更改</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1274"/>
+      <location filename="../windows/editorwindow.cpp" line="1289"/>
       <source>Cannot change database while having pending manual transaction. Please commit or rollback the transaction before changing the database.</source>
       <translation>在等待手动交易时无法更改数据库。请在更改数据库之前提交或回滚交易。</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1314"/>
+      <location filename="../windows/editorwindow.cpp" line="1329"/>
       <source>Manual transaction committed successfully.</source>
       <translation>手动提交交易成功。</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1343"/>
+      <location filename="../windows/editorwindow.cpp" line="1358"/>
       <source>Manual transaction rolled back.</source>
       <translation>手动回滚交易。</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1386"/>
+      <location filename="../windows/editorwindow.cpp" line="1401"/>
       <source>No database selected in the SQL editor. Cannot create a view for unknown database.</source>
       <translation>没有在 SQL 编辑器中选中数据库。无法为未知的数据库创建视图。</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1436"/>
+      <location filename="../windows/editorwindow.cpp" line="1451"/>
       <source>Editor window &quot;%1&quot; has uncommitted data.</source>
       <translation>编辑器窗口“%1”内有未提交的数据。</translation>
     </message>
@@ -6321,7 +6341,7 @@ Please enter new, unique name, or press &apos;%1&apos; to abort the operation:</
       <translation>减小字号</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="779"/>
+      <location filename="../windows/editorwindow.cpp" line="787"/>
       <source>All files</source>
       <translation>所有文件</translation>
     </message>
@@ -6336,7 +6356,7 @@ Please enter new, unique name, or press &apos;%1&apos; to abort the operation:</
       <translation>选择新的数据库文件</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="778"/>
+      <location filename="../windows/editorwindow.cpp" line="786"/>
       <source>SQL files</source>
       <translation>SQL 文件</translation>
     </message>
@@ -6362,67 +6382,67 @@ Please enter new, unique name, or press &apos;%1&apos; to abort the operation:</
       <translation>文件类型</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="30"/>
+      <location filename="../windows/editorwindow.h" line="31"/>
       <source>SQL editor window</source>
       <translation>SQL 编辑器窗口</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="31"/>
+      <location filename="../windows/editorwindow.h" line="32"/>
       <source>Execute query</source>
       <translation>执行语句</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="32"/>
+      <location filename="../windows/editorwindow.h" line="33"/>
       <source>Execute single query under cursor</source>
       <translation>执行光标位置的单个查询</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="33"/>
+      <location filename="../windows/editorwindow.h" line="34"/>
       <source>Execute all queries in editor</source>
       <translation>在编辑器中执行所有查询</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="34"/>
+      <location filename="../windows/editorwindow.h" line="35"/>
       <source>Execute EXPLAIN query</source>
       <translation>执行 EXPLAIN 查询</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="35"/>
+      <location filename="../windows/editorwindow.h" line="36"/>
       <source>Export query results</source>
       <translation>导出查询结果</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="36"/>
+      <location filename="../windows/editorwindow.h" line="37"/>
       <source>Switch current working database to previous on the list</source>
       <translation>切换当前工作数据库到列表中的上一个</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="37"/>
+      <location filename="../windows/editorwindow.h" line="38"/>
       <source>Switch current working database to next on the list</source>
       <translation>切换当前工作数据库到列表中的下一个</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="38"/>
+      <location filename="../windows/editorwindow.h" line="39"/>
       <source>Go to next editor tab</source>
       <translation>前往下一编辑器选项卡</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="39"/>
+      <location filename="../windows/editorwindow.h" line="40"/>
       <source>Go to previous editor tab</source>
       <translation>前往上一编辑器选项卡</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="40"/>
+      <location filename="../windows/editorwindow.h" line="41"/>
       <source>Move keyboard input focus to the results view below</source>
       <translation>将键盘输入焦点移动到下面的结果视图</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="41"/>
+      <location filename="../windows/editorwindow.h" line="42"/>
       <source>Move keyboard input focus to the SQL editor above</source>
       <translation>将键盘输入焦点移到上面的 SQL 编辑器</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="42"/>
+      <location filename="../windows/editorwindow.h" line="43"/>
       <source>Delete selected SQL history entries</source>
       <translation>删除选中的 SQL 历史记录</translation>
     </message>
@@ -8450,7 +8470,7 @@ Do you want to commit the structure, or do you want to go back to the structure 
   <context>
     <name>TaskBar</name>
     <message>
-      <location filename="../taskbar.cpp" line="519"/>
+      <location filename="../taskbar.cpp" line="531"/>
       <source>Wrap window list into multiple rows</source>
       <translation type="unfinished">Wrap window list into multiple rows</translation>
     </message>

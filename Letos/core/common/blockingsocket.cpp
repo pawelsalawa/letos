@@ -15,7 +15,7 @@ BlockingSocket::BlockingSocket(QObject* parent) :
     connect(socketThread, &QThread::finished, socketThread, &QObject::deleteLater);
     connect(this, SIGNAL(callForSend(QByteArray,bool&)), socket, SLOT(handleSendCall(QByteArray,bool&)), Qt::BlockingQueuedConnection);
     connect(this, SIGNAL(callForRead(qint64,int,QByteArray&,bool&)), socket, SLOT(handleReadCall(qint64,int,QByteArray&,bool&)), Qt::BlockingQueuedConnection);
-    connect(this, SIGNAL(callForConnect(QString,int,bool&)), socket, SLOT(handleConnectCall(QString,int,bool&)), Qt::BlockingQueuedConnection);
+    connect(this, SIGNAL(callForConnect(QString,int,int,bool&)), socket, SLOT(handleConnectCall(QString,int,int,bool&)), Qt::BlockingQueuedConnection);
     connect(this, SIGNAL(callForDisconnect()), socket, SLOT(handleDisconnectCall()), Qt::BlockingQueuedConnection);
     connect(this, SIGNAL(callForIsConnected(bool&)), socket, SLOT(handleIsConnectedCall(bool&)), Qt::BlockingQueuedConnection);
     connect(socket, SIGNAL(disconnected()), this, SIGNAL(disconnected()));
@@ -44,9 +44,14 @@ QString BlockingSocket::getErrorText()
 
 bool BlockingSocket::connectToHost(const QString& host, int port)
 {
+    return connectToHost(host, port, 30000);
+}
+
+bool BlockingSocket::connectToHost(const QString& host, int port, int timeout)
+{
     QMutexLocker lock(&socketOperationMutex);
     bool res = false;
-    emit callForConnect(host, port, res);
+    emit callForConnect(host, port, timeout, res);
     return res;
 }
 

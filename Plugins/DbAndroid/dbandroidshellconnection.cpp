@@ -4,7 +4,14 @@
 #include "services/notifymanager.h"
 #include "common/utils_sql.h"
 #include "csvserializer.h"
+#include <QCryptographicHash>
+#include <QDir>
+#include <QFile>
 #include <QMutexLocker>
+#include <QRegularExpression>
+#include <QScopedValueRollback>
+#include <QTemporaryFile>
+#include <QUuid>
 
 const CsvFormat DbAndroidShellConnection::CSV_FORMAT = CsvFormat(",", "\r\n", true, true);
 
@@ -21,15 +28,267 @@ DbAndroidShellConnection::~DbAndroidShellConnection()
 
 }
 
-bool DbAndroidShellConnection::connectToAndroid(const DbAndroidUrl& url)
+bool DbAndroidShellConnection::resolveRuntimeConfig(const DbAndroidUrl& url, DbAndroidShellConnection::RuntimeConfig* config) const
 {
+    if (!config)
+    {
+        qCritical() << "Null config passed to DbAndroidShellConnection::resolveRuntimeConfig()";
+        return false;
+    }
+
+    const QString dbName = url.getDbName().trimmed();
+    const bool isAbsolutePath = QDir::isAbsolutePath(dbName);
+    const bool isPrivateAbsolutePath = isAbsolutePath && isPrivateAbsolutePathForApp(dbName, url.getApplication());
+
+    config->executionMode = (!isAbsolutePath || isPrivateAbsolutePath) ? ShellExecutionMode::RUN_AS : ShellExecutionMode::SHELL;
+    config->databasePathIsRelative = !isAbsolutePath;
+    if (isAbsolutePath)
+        config->databasePath = QDir::cleanPath(dbName);
+    else if (dbName == ":memory:")
+        config->databasePath = dbName;
+    else
+        config->databasePath = "databases/" + dbName;
+
+    if (config->executionMode == ShellExecutionMode::RUN_AS)
+    {
+        config->sqliteBinaryDirPath = "code_cache/letos";
+        config->sqliteBinaryPath = config->sqliteBinaryDirPath + "/sqlite3";
+    }
+    else
+    {
+        config->sqliteBinaryDirPath = "/data/local/tmp/letos";
+        config->sqliteBinaryPath = config->sqliteBinaryDirPath + "/sqlite3";
+    }
+
+    return true;
+}
+
+bool DbAndroidShellConnection::isPrivateAbsolutePathForApp(const QString& dbPath, const QString& packageName) const
+{
+    if (packageName.isEmpty())
+        return false;
+
+    static const QRegularExpression dataUserRe("^/data/user/\\d+/([^/]+)(/.*)?$");
+    static const QRegularExpression dataUserDeRe("^/data/user_de/\\d+/([^/]+)(/.*)?$");
+    static const QRegularExpression dataDataRe("^/data/data/([^/]+)(/.*)?$");
+
+    const QString cleanPath = QDir::cleanPath(dbPath);
+    QRegularExpressionMatch match = dataUserRe.match(cleanPath);
+    if (!match.hasMatch())
+        match = dataUserDeRe.match(cleanPath);
+    if (!match.hasMatch())
+        match = dataDataRe.match(cleanPath);
+
+    return match.hasMatch() && match.captured(1) == packageName;
+}
+
+QStringList DbAndroidShellConnection::buildShellPrefix(const QString& device, const QString& packageName, DbAndroidShellConnection::ShellExecutionMode mode) const
+{
+    QStringList args = QStringList({"-s", device, "shell"});
+    if (mode == ShellExecutionMode::RUN_AS)
+        args << "run-as" << packageName;
+
+    return args;
+}
+
+bool DbAndroidShellConnection::getDeviceAbi(const QString& device, QString* abi) const
+{
+    if (!abi)
+    {
+        qCritical() << "Null ABI output pointer passed to DbAndroidShellConnection::getDeviceAbi()";
+        return false;
+    }
+
+    QString stdOut;
+    if (!execAdb(QStringList({"-s", device, "shell", "getprop", "ro.product.cpu.abi"}), &stdOut))
+        return false;
+
+    *abi = stdOut.trimmed();
+    return !abi->isEmpty();
+}
+
+bool DbAndroidShellConnection::readSourceSqliteBinary(const QString& abi, QByteArray* sourceBytes, QByteArray* sourceSha256) const
+{
+    if (!sourceBytes || !sourceSha256)
+    {
+        qCritical() << "Null pointer passed to DbAndroidShellConnection::readSourceSqliteBinary()";
+        return false;
+    }
+
+    QFile sourceFile(QString(":/dbandroid/bin/%1/sqlite3").arg(abi));
+    if (!sourceFile.open(QIODevice::ReadOnly))
+        return false;
+
+    *sourceBytes = sourceFile.readAll();
+    *sourceSha256 = QCryptographicHash::hash(*sourceBytes, QCryptographicHash::Sha256).toHex();
+    return true;
+}
+
+bool DbAndroidShellConnection::getRemoteSha256(const DbAndroidUrl& url, const DbAndroidShellConnection::RuntimeConfig& config, QByteArray* sha256) const
+{
+    if (!sha256)
+    {
+        qCritical() << "Null output hash passed to DbAndroidShellConnection::getRemoteSha256()";
+        return false;
+    }
+
+    QStringList args = buildShellPrefix(url.getDevice(), url.getApplication(), config.executionMode);
+    args << "sha256sum" << config.sqliteBinaryPath;
+
+    QString stdOut;
+    if (!execAdb(args, &stdOut))
+        return false;
+
+    static const QRegularExpression hashRe("^([a-fA-F0-9]{64})\\b");
+    QRegularExpressionMatch match = hashRe.match(stdOut.trimmed());
+    if (!match.hasMatch())
+        return false;
+
+    *sha256 = match.captured(1).toLatin1().toLower();
+    return true;
+}
+
+bool DbAndroidShellConnection::deploySqliteBinary(const DbAndroidUrl& url, const DbAndroidShellConnection::RuntimeConfig& config, const QByteArray& sourceBinary)
+{
+    if (sourceBinary.isEmpty())
+    {
+        qCritical() << "Empty sqlite3 source binary passed to DbAndroidShellConnection::deploySqliteBinary()";
+        return false;
+    }
+
+    QTemporaryFile localCopy("Letos-sqlite3-XXXXXX");
+    if (!localCopy.open())
+    {
+        qCritical() << "Could not create temporary sqlite3 file:" << localCopy.errorString();
+        return false;
+    }
+
+    if (localCopy.write(sourceBinary) != sourceBinary.size())
+    {
+        qCritical() << "Could not write sqlite3 temporary file:" << localCopy.errorString();
+        return false;
+    }
+    localCopy.close();
+
+    if (config.executionMode == ShellExecutionMode::SHELL)
+    {
+        if (!execAdb(QStringList({"-s", url.getDevice(), "shell", "mkdir", "-p", config.sqliteBinaryDirPath})))
+            return false;
+
+        if (!execAdb(QStringList({"-s", url.getDevice(), "push", localCopy.fileName(), config.sqliteBinaryPath})))
+            return false;
+
+        return execAdb(QStringList({"-s", url.getDevice(), "shell", "chmod", "700", config.sqliteBinaryPath}));
+    }
+
+    static_qstring(stagingDir, "/data/local/tmp/letos");
+    QString stagingPath = stagingDir + "/sqlite3-" + QUuid::createUuid().toString(QUuid::WithoutBraces);
+    if (!execAdb(QStringList({"-s", url.getDevice(), "shell", "mkdir", "-p", stagingDir})))
+        return false;
+
+    if (!execAdb(QStringList({"-s", url.getDevice(), "push", localCopy.fileName(), stagingPath})))
+        return false;
+
+    if (!execAdb(QStringList({"-s", url.getDevice(), "shell", "chmod", "644", stagingPath})))
+        return false;
+
+    QStringList args = buildShellPrefix(url.getDevice(), url.getApplication(), ShellExecutionMode::RUN_AS);
+    args << "mkdir" << "-p" << config.sqliteBinaryDirPath;
+    if (!execAdb(args))
+        return false;
+
+    static_qstring(copyCmdTpl, "cp %1 %2");
+    args = buildShellPrefix(url.getDevice(), url.getApplication(), ShellExecutionMode::RUN_AS);
+    args << copyCmdTpl.arg(stagingPath, config.sqliteBinaryPath);
+    bool res = execAdb(args);
+
+    if (!execAdb(QStringList({"-s", url.getDevice(), "shell", "rm", "-f", stagingPath})))
+        qWarning() << "Could not remove staged sqlite3 binary from device:" << stagingPath;
+
+    args = buildShellPrefix(url.getDevice(), url.getApplication(), ShellExecutionMode::RUN_AS);
+    args << "chmod" << "700" << config.sqliteBinaryPath;
+    if (!execAdb(args))
+        return false;
+
+    return res;
+}
+
+bool DbAndroidShellConnection::verifySqliteBinary(const DbAndroidUrl& url, const DbAndroidShellConnection::RuntimeConfig& config)
+{
+    QStringList args = buildShellPrefix(url.getDevice(), url.getApplication(), config.executionMode);
+    args << config.sqliteBinaryPath << "--version";
+
+    QString stdOut;
+    if (!execAdb(args, &stdOut))
+        return false;
+
+    return stdOut.trimmed().startsWith("3.");
+}
+
+bool DbAndroidShellConnection::ensureSqliteBinaryAvailable(const DbAndroidUrl& url, const DbAndroidShellConnection::RuntimeConfig& config)
+{
+    QString abi;
+    if (!getDeviceAbi(url.getDevice(), &abi))
+    {
+        return reportConnectionFailure(tr("Cannot connect to device %1, because CPU architecture could not be read using getprop.")
+                   .arg(url.getDevice()));
+    }
+
+    QByteArray sourceBinary;
+    QByteArray sourceSha256;
+    if (!readSourceSqliteBinary(abi, &sourceBinary, &sourceSha256))
+    {
+        return reportConnectionFailure(tr("Cannot connect to device %1, because sqlite3 binary for architecture '%2' is unavailable in plugin resources.")
+                   .arg(url.getDevice(), abi));
+    }
+
+    QByteArray remoteSha256;
+    bool hashRead = getRemoteSha256(url, config, &remoteSha256);
+    if (!hashRead || remoteSha256 != sourceSha256)
+    {
+        if (!deploySqliteBinary(url, config, sourceBinary))
+        {
+            return reportConnectionFailure(tr("Cannot connect to device %1, because sqlite3 binary could not be deployed to '%2'.")
+                       .arg(url.getDevice(), config.sqliteBinaryPath));
+        }
+    }
+
+    if (!getRemoteSha256(url, config, &remoteSha256))
+    {
+        return reportConnectionFailure(tr("Cannot connect to device %1, because sha256sum could not verify sqlite3 binary at '%2'.")
+                   .arg(url.getDevice(), config.sqliteBinaryPath));
+    }
+
+    if (remoteSha256 != sourceSha256)
+    {
+        return reportConnectionFailure(tr("Cannot connect to device %1, because sqlite3 checksum mismatch was detected at '%2'.")
+                   .arg(url.getDevice(), config.sqliteBinaryPath));
+    }
+
+    return true;
+}
+
+bool DbAndroidShellConnection::reportConnectionFailure(const QString& message) const
+{
+    if (!adbDeadline.hasExpired())
+        notifyWarn(message);
+    return false;
+}
+
+bool DbAndroidShellConnection::execAdb(const QStringList& arguments, QString* stdOut, QString* stdErr, bool forceSafe) const
+{
+    return adbManager->exec(arguments, stdOut, stdErr, forceSafe, adbDeadline);
+}
+
+bool DbAndroidShellConnection::connectInternal(const DbAndroidUrl& url, const QDeadlineTimer& deadline)
+{
+    const QScopedValueRollback<QDeadlineTimer> scopedDeadline(adbDeadline, deadline);
     if (url.getMode() != DbAndroidMode::SHELL)
         return false;
 
-    if (!adbManager->getDevices().contains(url.getDevice()))
+    if (!adbManager->isDeviceAvailable(url.getDevice(), deadline))
     {
-        notifyWarn(tr("Cannot connect to device %1, because it's not visible from your computer.").arg(url.getDevice()));
-        return false;
+        return reportConnectionFailure(tr("Cannot connect to device %1, because it's not visible from your computer.").arg(url.getDevice()));
     }
 
     // Check if application is correct
@@ -39,47 +298,67 @@ bool DbAndroidShellConnection::connectToAndroid(const DbAndroidUrl& url)
         return false;
     }
 
+    RuntimeConfig config;
+    if (!resolveRuntimeConfig(url, &config))
+        return false;
+
     QString stdOut;
-    bool res = adbManager->exec(QStringList({"-s", url.getDevice(), "shell", "run-as", url.getApplication(), "ls"}), &stdOut);
-    if (!res)
+    QString error;
+    if (!execAdb({"-s", url.getDevice(), "shell", "pm", "path", url.getApplication()}, &stdOut, &error))
+        return reportConnectionFailure(tr("Could not check Android application %1 on %2. %3")
+                                       .arg(url.getApplication(), url.getDevice(), error.toHtmlEscaped()).trimmed());
+
+    if (!stdOut.contains("package:"))
     {
-        notifyWarn(tr("Cannot connect to device %1, because the application %2 doesn't seem to be installed on the device.").arg(url.getDevice(), url.getApplication()));
-        return false;
+        return reportConnectionFailure(tr("Cannot connect to device %1, because the application %2 doesn't seem to be installed on the device.").arg(url.getDevice(), url.getApplication()));
     }
 
-    QMutexLocker lock(&appOkMutex);
-    appOkay = true;
-    if (stdOut.startsWith("run-as:"))
     {
-        appOkay = false;
-        qWarning() << "Cannot connect to device" << url.getDevice() << "/" << url.getApplication() << "\nDetails:\n" << stdOut.trimmed();
-        notifyWarn(tr("Cannot connect to device %1, because the application %2 is not debuggable.")
-                   .arg(url.getDevice(), url.getApplication()));
-        return false;
+        QMutexLocker lock(&appOkMutex);
+        appOkay = true;
     }
 
-    // Check if sqlite3 is available
-    res = adbManager->exec(QStringList({"-s", url.getDevice(), "shell", "sqlite3", "--version"}), &stdOut);
-    if (!res || !stdOut.startsWith("3."))
+    if (config.executionMode == ShellExecutionMode::RUN_AS)
     {
-        notifyWarn(tr("Cannot connect to device %1, because '%2' command doesn't seem to be available on the device.").arg(url.getDevice(), "sqlite3"));
-        return false;
+        bool res = execAdb(QStringList({"-s", url.getDevice(), "shell", "run-as", url.getApplication(), "pwd"}), &stdOut);
+        if (!res || stdOut.startsWith("run-as:"))
+        {
+            QMutexLocker lock(&appOkMutex);
+            appOkay = false;
+            qWarning() << "Cannot connect to device" << url.getDevice() << "/" << url.getApplication() << "\nDetails:\n" << stdOut.trimmed();
+            return reportConnectionFailure(tr("Cannot connect to device %1, because the application %2 is not debuggable.")
+                       .arg(url.getDevice(), url.getApplication()));
+        }
     }
 
-    // Check if databases directory exists
-    res = adbManager->exec(QStringList({"-s", url.getDevice(), "shell", "run-as", url.getApplication(), "ls", "databases"}));
-    if (!res)
+    if (!ensureSqliteBinaryAvailable(url, config))
+        return false;
+
+    if (!verifySqliteBinary(url, config))
     {
-        // Doesn't exist. Create if possible.
-        res = adbManager->exec(QStringList({"-s", url.getDevice(), "shell", "run-as", url.getApplication(), "mkdir", "databases"}));
+        return reportConnectionFailure(tr("Cannot connect to device %1, because sqlite3 binary at '%2' cannot be executed.")
+                   .arg(url.getDevice(), config.sqliteBinaryPath));
+    }
+
+    if (config.databasePathIsRelative)
+    {
+        QStringList ensureDbDirArgs = buildShellPrefix(url.getDevice(), url.getApplication(), ShellExecutionMode::RUN_AS);
+        ensureDbDirArgs << "ls" << "databases";
+        bool res = execAdb(ensureDbDirArgs);
         if (!res)
         {
-            notifyWarn(tr("Cannot connect to device %1, because '%2' database cannot be accessed on the device.").arg(url.getDevice(), "sqlite3"));
-            return false;
+            ensureDbDirArgs = buildShellPrefix(url.getDevice(), url.getApplication(), ShellExecutionMode::RUN_AS);
+            ensureDbDirArgs << "mkdir" << "-p" << "databases";
+            res = execAdb(ensureDbDirArgs);
+            if (!res)
+            {
+                return reportConnectionFailure(tr("Cannot connect to device %1, because '%2' database cannot be accessed on the device.").arg(url.getDevice(), "sqlite3"));
+            }
         }
     }
 
     // Try to connect to target database.
+    runtimeConfig = config;
     connectionUrl = url;
     connected = true;
 
@@ -87,9 +366,8 @@ bool DbAndroidShellConnection::connectToAndroid(const DbAndroidUrl& url)
     if (response.wasError)
     {
         disconnectFromAndroid();
-        notifyWarn(tr("Cannot connect to device %1, because '%2' database cannot be accessed on the device. Details: %3")
+        return reportConnectionFailure(tr("Cannot connect to device %1, because '%2' database cannot be accessed on the device. Details: %3")
                    .arg(url.getDevice(), "sqlite3", response.errorMsg));
-        return false;
     }
 
     return true;
@@ -99,6 +377,7 @@ void DbAndroidShellConnection::disconnectFromAndroid()
 {
     connectionUrl = DbAndroidUrl();
     connected = false;
+    runtimeConfig = RuntimeConfig();
 }
 
 bool DbAndroidShellConnection::isConnected() const
@@ -111,14 +390,19 @@ QString DbAndroidShellConnection::getDbName() const
     return connectionUrl.getDbName();
 }
 
-QStringList DbAndroidShellConnection::getDbList()
+QStringList DbAndroidShellConnection::getDbList(const QDeadlineTimer& deadline)
 {
+    const QScopedValueRollback<QDeadlineTimer> scopedDeadline(adbDeadline, deadline);
     QMutexLocker lock(&appOkMutex);
     appOkay = true;
     QString out;
-    bool res = adbManager->exec(QStringList({"-s", connectionUrl.getDevice(), "shell", "run-as", connectionUrl.getApplication(), "ls", "databases"}), &out);
-    if (!res)
-        return QStringList();
+    QString error;
+    if (!execAdb({"-s", connectionUrl.getDevice(), "shell", "run-as", connectionUrl.getApplication(), "ls", "databases"}, &out, &error))
+    {
+        notifyError(tr("Could not list databases for Android application %1. %2")
+                    .arg(connectionUrl.getApplication(), error.toHtmlEscaped()).trimmed());
+        return {};
+    }
 
     if (out.startsWith("run-as:")) // means error
     {
@@ -143,9 +427,14 @@ QStringList DbAndroidShellConnection::getDbList()
 QStringList DbAndroidShellConnection::getAppList()
 {
     QString out;
-    bool res = adbManager->exec(QStringList({"-s", creationDeviceName, "shell", "pm list packages -3"}), &out);
-    if (!res)
-        return QStringList();
+    QString error;
+    const QDeadlineTimer deadline(AdbManager::CONNECTION_TIMEOUT_MS);
+    if (!adbManager->exec({"-s", creationDeviceName, "shell", "pm list packages -3"}, &out, &error, false, deadline))
+    {
+        notifyError(tr("Could not list applications on Android device %1. %2")
+                    .arg(creationDeviceName, error.toHtmlEscaped()).trimmed());
+        return {};
+    }
 
     QStringList appList;
     for (const QString& line : out.trimmed().split("\n", Qt::SkipEmptyParts))
@@ -167,17 +456,18 @@ bool DbAndroidShellConnection::isAppOkay() const
 
 bool DbAndroidShellConnection::deleteDatabase(const QString& dbName)
 {
-    return adbManager->exec(QStringList({"-s", connectionUrl.getDevice(), "shell", "run-as", connectionUrl.getApplication(), "rm", "-f", "databases/" + dbName, "databases/" + dbName + "-journal"}));
+    QString dbPath = QDir::isAbsolutePath(dbName) ? QDir::cleanPath(dbName) : ("databases/" + dbName);
+
+    QStringList args = buildShellPrefix(connectionUrl.getDevice(), connectionUrl.getApplication(), runtimeConfig.executionMode);
+    args << "rm" << "-f" << dbPath << dbPath + "-journal";
+    return execAdb(args);
 }
 
 DbAndroidConnection::ExecutionResult DbAndroidShellConnection::executeQuery(const QString& query)
 {
-    const static QStringList stdArguments = QStringList({"-s", connectionUrl.getDevice(), "shell", "run-as", "", "sqlite3", "-csv", "-separator", ",", "-batch", "-header"});
-
-    // Prepare usual arguments
-    QStringList args = stdArguments;
-    args.replace(4, connectionUrl.getApplication());
-    args << "databases/" + connectionUrl.getDbName();
+    QStringList args = buildShellPrefix(connectionUrl.getDevice(), connectionUrl.getApplication(), runtimeConfig.executionMode);
+    args << runtimeConfig.sqliteBinaryPath << "-csv" << "-separator" << "," << "-batch" << "-header";
+    args << runtimeConfig.databasePath;
     args << AdbManager::encode(query);
 
     // In case of SELECT we want to union typeof() for all columns first, then original query
@@ -200,7 +490,7 @@ DbAndroidConnection::ExecutionResult DbAndroidShellConnection::executeQuery(cons
     DbAndroidConnection::ExecutionResult results;
     QByteArray out;
     QByteArray err;
-    bool res = adbManager->execBytes(args, &out, &err, true);
+    bool res = adbManager->execBytes(args, &out, &err, true, adbDeadline);
     if (!res)
     {
         results.wasError = true;
@@ -240,7 +530,7 @@ QStringList DbAndroidShellConnection::findColumns(const QStringList& originalArg
 
     QString out;
     QString err;
-    bool res = adbManager->exec(tmpArgs, &out, &err, true);
+    bool res = execAdb(tmpArgs, &out, &err, true);
     if (!res)
     {
         qCritical() << "Error querying columns in DbAndroidShellConnection::findColumns(): " << out << "\n" << err;
@@ -366,4 +656,3 @@ void DbAndroidShellConnection::checkForDisconnection(const QStringList& devices)
         emit disconnected();
     }
 }
-

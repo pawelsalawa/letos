@@ -5,6 +5,7 @@
 #include <QObject>
 #include <QStringList>
 #include <QHash>
+#include <QDeadlineTimer>
 
 class DbAndroidConnection : public QObject
 {
@@ -24,17 +25,19 @@ class DbAndroidConnection : public QObject
         DbAndroidConnection(QObject* parent = 0) : QObject(parent) {}
         virtual ~DbAndroidConnection() {}
 
-        virtual bool connectToAndroid(const DbAndroidUrl& url) = 0;
+        bool connectToAndroid(const DbAndroidUrl& url);
+        bool connectToAndroid(const DbAndroidUrl& url, const QDeadlineTimer& deadline);
         virtual void disconnectFromAndroid() = 0;
         virtual bool isConnected() const = 0;
         virtual QString getDbName() const = 0;
-        virtual QStringList getDbList() = 0;
+        virtual QStringList getDbList(const QDeadlineTimer& deadline) = 0;
         virtual QStringList getAppList() = 0;
         virtual bool isAppOkay() const = 0;
         virtual bool deleteDatabase(const QString& dbName) = 0;
         virtual ExecutionResult executeQuery(const QString& query) = 0;
 
     protected:
+        virtual bool connectInternal(const DbAndroidUrl& url, const QDeadlineTimer& deadline) = 0;
         static QByteArray convertBlob(const QString& value);
 
     signals:

@@ -9,12 +9,27 @@
 #include "dbandroidconnection.h"
 #include "dbandroidconnectionfactory.h"
 #include "common/lazytrigger.h"
-#include "common/userinputfilter.h"
 #include "common/utils.h"
+#include <QAbstractItemView>
+#include <QCoreApplication>
 #include <QDebug>
-#include <QPushButton>
 #include <QInputDialog>
+#include <QKeyEvent>
 #include <QMessageBox>
+#include <QPushButton>
+#include <QSignalBlocker>
+#include <QSortFilterProxyModel>
+#include <QStringListModel>
+#include <QtConcurrent/QtConcurrentRun>
+
+namespace {
+    struct DatabaseListResult
+    {
+        QStringList names;
+        bool appOkay = false;
+        bool connected = false;
+    };
+}
 
 DbAndroidPathDialog::DbAndroidPathDialog(const DbAndroid* plugin, QWidget *parent) :
     QDialog(parent),
@@ -51,8 +66,46 @@ void DbAndroidPathDialog::init()
     ui->setupUi(this);
 
     dbListCover = new WidgetCover(ui->databaseCombo);
-    appListCover = new WidgetCover(ui->appCombo);
-    new UserInputFilter(ui->appFilterEdit, this, SLOT(applyAppFilter(QString)));
+    appListModel = new QStringListModel(ui->appCombo);
+    appFilterModel = new QSortFilterProxyModel(ui->appCombo);
+    appFilterModel->setSourceModel(appListModel);
+    appFilterModel->setFilterCaseSensitivity(Qt::CaseInsensitive);
+    ui->appCombo->setModel(appFilterModel);
+    ui->appCombo->setCompleter(nullptr);
+    ui->appCombo->view()->installEventFilter(this);
+    ui->appCombo->lineEdit()->setPlaceholderText(ui->appCombo->placeholderText());
+    ui->appCombo->lineEdit()->setClearButtonEnabled(true);
+    connect(ui->appCombo->lineEdit(), &QLineEdit::textEdited, this, [this](QString text)
+    {
+        if (!selectedApplication.isEmpty() && selectedApplication != text)
+        {
+            selectedApplication.clear();
+            ui->databaseCombo->clear();
+            scheduleDbListUpdate();
+        }
+
+        const int previousCount = ui->appCombo->count();
+        filterApplications(text);
+        if (text.isEmpty() || ui->appCombo->count() == 0)
+        {
+            ui->appCombo->hidePopup();
+        }
+        else if (!ui->appCombo->view()->isVisible() || previousCount != ui->appCombo->count())
+        {
+            const QSignalBlocker editorSignals(ui->appCombo->lineEdit());
+            ui->appCombo->showPopup();
+        }
+    });
+    connect(ui->appCombo, &QComboBox::textActivated, this, [this](const QString& application)
+    {
+        if (selectedApplication == application)
+            return;
+
+        selectedApplication = application;
+        filterApplications(application);
+        ui->databaseCombo->clear();
+        scheduleDbListUpdate();
+    });
 
     ui->createDatabaseButton->setIcon(ICONS.PLUS);
     ui->deleteDatabaseButton->setIcon(ICONS.DELETE);
@@ -61,7 +114,12 @@ void DbAndroidPathDialog::init()
     dbListUpdateTrigger = new LazyTrigger(500, this, SLOT(refreshDbList()));
     appListUpdateTrigger = new LazyTrigger(500, this, SLOT(refreshAppList()));
 
-    connect(ui->deviceCombo, SIGNAL(currentTextChanged(QString)), this, SLOT(scheduleAppListUpdate()));
+    connect(ui->deviceCombo, &QComboBox::currentIndexChanged, this, [this]
+    {
+        ui->databaseCombo->clear();
+        scheduleAppListUpdate();
+        scheduleDbListUpdate();
+    });
     connect(ui->databaseCombo, SIGNAL(currentIndexChanged(int)), this, SLOT(updateState()));
     connect(ui->portSpin, SIGNAL(valueChanged(int)), this, SLOT(scheduleDbListUpdate()));
     connect(ui->createDatabaseButton, SIGNAL(clicked()), this, SLOT(createNewDatabase()));
@@ -70,13 +128,12 @@ void DbAndroidPathDialog::init()
     connect(ui->passwordGroup, SIGNAL(toggled(bool)), this, SLOT(scheduleDbListUpdate()));
     connect(ui->passwordEdit, SIGNAL(textChanged(QString)), this, SLOT(scheduleDbListUpdate()));
 
-    connect(this, SIGNAL(asyncDbListUpdatingFinished(bool)), this, SLOT(handleFinishedAsyncDbListUpdate(bool)));
-    connect(this, SIGNAL(asyncAppListUpdatingFinished()), this, SLOT(handleFinishedAsyncAppListUpdate()));
-    connect(this, SIGNAL(callForDbListUpdate(QStringList)), this, SLOT(handleUpdateDbList(QStringList)));
-    connect(this, SIGNAL(callForAppListUpdate(QStringList)), this, SLOT(handleUpdateAppList(QStringList)));
-    connect(this, SIGNAL(callForValidations()), this, SLOT(updateValidations()));
-    connect(this, SIGNAL(callForDbCreationUpdate(bool)), this, SLOT(handleDbCreationUpdate(bool)));
-
+    connect(plugin->getAdbManager(), &AdbManager::deviceDetailsChanged, this, &DbAndroidPathDialog::updateDeviceList);
+    connect(plugin, &DbAndroid::adbReady, this, [this]
+    {
+        ui->usbRadio->setEnabled(true);
+        ui->shellRadio->setEnabled(true);
+    });
     if (!plugin->isAdbValid())
     {
         ui->ipRadio->setChecked(true);
@@ -86,14 +143,12 @@ void DbAndroidPathDialog::init()
     else
     {
         refreshDevices();
-        connect(plugin->getAdbManager(), SIGNAL(deviceDetailsChanged(QList<Device>)), this, SLOT(updateDeviceList()));
     }
 
     connect(ui->ipRadio, SIGNAL(toggled(bool)), this, SLOT(modeChanged(bool)));
     connect(ui->usbRadio, SIGNAL(toggled(bool)), this, SLOT(modeChanged(bool)));
     connect(ui->shellRadio, SIGNAL(toggled(bool)), this, SLOT(modeChanged(bool)));
     connect(ui->ipEdit, SIGNAL(textChanged(QString)), this, SLOT(scheduleDbListUpdate()));
-    setDbListUpdatesEnabled(true);
 
     handleDbCreationUpdate(false);
     updateState();
@@ -101,34 +156,83 @@ void DbAndroidPathDialog::init()
     scheduleDbListUpdate();
 }
 
+bool DbAndroidPathDialog::eventFilter(QObject* watched, QEvent* event)
+{
+    if (watched != ui->appCombo->view() || (event->type() != QEvent::KeyPress && event->type() != QEvent::ShortcutOverride))
+        return QDialog::eventFilter(watched, event);
+
+    // The native popup receives keys while it is open. Leave list navigation
+    // to Qt and send editing keys back to the combo box's built-in editor.
+    auto* key = static_cast<QKeyEvent*>(event);
+    const bool isText = !key->text().isEmpty() && key->text().front().isPrint();
+    const bool isEditing = key->matches(QKeySequence::SelectAll) || key->matches(QKeySequence::Copy) ||
+        key->matches(QKeySequence::Paste) || key->matches(QKeySequence::Cut) ||
+        key->matches(QKeySequence::Undo) || key->matches(QKeySequence::Redo);
+    switch (key->key())
+    {
+        case Qt::Key_Backspace:
+        case Qt::Key_Delete:
+        case Qt::Key_Left:
+        case Qt::Key_Right:
+        case Qt::Key_Home:
+        case Qt::Key_End:
+            break;
+        default:
+            if (!isText && !isEditing)
+                return QDialog::eventFilter(watched, event);
+    }
+
+    QCoreApplication::sendEvent(ui->appCombo->lineEdit(), event);
+    return true;
+}
+
+void DbAndroidPathDialog::filterApplications(const QString& text)
+{
+    auto* combo = ui->appCombo;
+    auto* editor = combo->lineEdit();
+    const int cursorPosition = editor->cursorPosition();
+    const QSignalBlocker comboSignals(combo);
+    const QSignalBlocker editorSignals(editor);
+
+    appFilterModel->setFilterFixedString(selectedApplication.isEmpty() ? text : QString());
+    const int selectedIndex = selectedApplication.isEmpty() ? -1 : combo->findText(selectedApplication);
+    if (combo->currentIndex() != selectedIndex)
+        combo->setCurrentIndex(selectedIndex);
+    if (editor->text() != text)
+    {
+        combo->setEditText(text);
+        editor->setCursorPosition(cursorPosition);
+    }
+}
+
 void DbAndroidPathDialog::updateUrl()
 {
     DbAndroidMode mode = getSelectedMode();
-    dbUrl.setEnforcedMode(mode);
+    DbAndroidUrl url(mode);
     switch (mode)
     {
         case DbAndroidMode::NETWORK:
-            dbUrl.setHost(ui->ipEdit->text());
-            dbUrl.setPort(ui->portSpin->value());
+            url.setHost(ui->ipEdit->text());
+            url.setPort(ui->portSpin->value());
             break;
         case DbAndroidMode::USB:
-            dbUrl.setDevice(ui->deviceCombo->currentData().toString());
-            dbUrl.setPort(ui->portSpin->value());
+            url.setDevice(ui->deviceCombo->currentData().toString());
+            url.setPort(ui->portSpin->value());
             break;
         case DbAndroidMode::SHELL:
-            dbUrl.setDevice(ui->deviceCombo->currentData().toString());
-            dbUrl.setApplication(ui->appCombo->currentText());
+            url.setDevice(ui->deviceCombo->currentData().toString());
+            url.setApplication(selectedApplication);
             break;
         case DbAndroidMode::null:
             qCritical() << "Unknown mode in DbAndroidPathDialog::updateUrl()";
             return;
     }
 
-    dbUrl.setDbName(ui->databaseCombo->currentText());
-    if (ui->passwordGroup->isChecked())
-        dbUrl.setPassword(ui->passwordEdit->text());
-    else
-        dbUrl.setPassword(QString());
+    url.setDbName(ui->databaseCombo->currentText());
+    if (mode != DbAndroidMode::SHELL && ui->passwordGroup->isChecked())
+        url.setPassword(ui->passwordEdit->text());
+
+    dbUrl = url;
 }
 
 void DbAndroidPathDialog::loadUrl()
@@ -136,6 +240,7 @@ void DbAndroidPathDialog::loadUrl()
     if (!dbUrl.isValid())
         return;
 
+    suspendDbListUpdates = true;
     switch (dbUrl.getMode())
     {
         case DbAndroidMode::NETWORK:
@@ -145,12 +250,8 @@ void DbAndroidPathDialog::loadUrl()
         case DbAndroidMode::SHELL:
             ui->shellRadio->setChecked(true);
             ui->deviceCombo->setCurrentIndex(ui->deviceCombo->findData(dbUrl.getDevice()));
-            setDbListUpdatesEnabled(false);
-            if (ui->appCombo->findText(dbUrl.getApplication()) == -1)
-                ui->appCombo->addItem(dbUrl.getApplication());
-
-            ui->appCombo->setCurrentText(dbUrl.getApplication());
-            setDbListUpdatesEnabled(true);
+            selectedApplication = dbUrl.getApplication();
+            ui->appCombo->setEditText(selectedApplication);
             break;
         case DbAndroidMode::USB:
             ui->usbRadio->setChecked(true);
@@ -158,10 +259,11 @@ void DbAndroidPathDialog::loadUrl()
             break;
         case DbAndroidMode::null:
             qCritical() << "Cannot load URL of mode 'null' in DbAndroidPathDialog::loadUrl().";
-            return;
+            break;
     }
 
-    ui->portSpin->setValue(dbUrl.getPort());
+    if (dbUrl.getPort() > 0)
+        ui->portSpin->setValue(dbUrl.getPort());
     if (ui->databaseCombo->findText(dbUrl.getDbName()) == -1)
         ui->databaseCombo->addItem(dbUrl.getDbName());
 
@@ -172,6 +274,10 @@ void DbAndroidPathDialog::loadUrl()
         ui->passwordGroup->setChecked(true);
         ui->passwordEdit->setText(dbUrl.getPassword());
     }
+
+    suspendDbListUpdates = false;
+    scheduleAppListUpdate();
+    scheduleDbListUpdate();
 }
 
 void DbAndroidPathDialog::scheduleDbListUpdate()
@@ -179,110 +285,131 @@ void DbAndroidPathDialog::scheduleDbListUpdate()
     if (suspendDbListUpdates)
         return;
 
-    dbListUpdateTrigger->schedule();
-    if (!dbListCover->isVisible())
-        dbListCover->show();
-
+    ++dbListRevision;
+    dbListPending = canLoadDatabases();
+    appOkay = true;
     handleDbCreationUpdate(false);
-    updateValidations();
+
+    if (dbListPending)
+    {
+        dbListUpdateTrigger->schedule();
+        dbListCover->show();
+    }
+    else
+    {
+        dbListUpdateTrigger->cancel();
+        dbListCover->hide();
+    }
+
+    updateState();
 }
 
 void DbAndroidPathDialog::scheduleAppListUpdate()
 {
-    if (getSelectedMode() != DbAndroidMode::SHELL)
+    ++appListRevision;
+    ui->appCombo->hidePopup();
+    handleUpdateAppList({});
+    const bool hasDevice = getSelectedMode() == DbAndroidMode::SHELL && !ui->deviceCombo->currentData().toString().isEmpty();
+    ui->appCombo->setEnabled(false);
+    if (!hasDevice)
+    {
+        appListUpdateTrigger->cancel();
         return;
-
-    if (suspendAppListUpdates)
-        return;
+    }
 
     appListUpdateTrigger->schedule();
-    if (!appListCover->isVisible())
-        appListCover->show();
-
-    updateValidations();
 }
 
 void DbAndroidPathDialog::refreshDbList()
 {
-    if (updatingDbList)
-    {
-        // Already busy, schedule next update afterwards.
-        scheduleDbListUpdate();
+    if (updatingDbList || !dbListPending)
         return;
-    }
 
     updateUrl();
+    const DbAndroidUrl url = dbUrl;
+    auto* factory = plugin->getConnectionFactory();
+    const quint64 revision = dbListRevision;
     ui->databaseCombo->clear();
-
-    if (!dbUrl.isValid(false))
-    {
-        dbListCover->hide();
-        return;
-    }
-
     updatingDbList = true;
-    runInThread([=, this]{ asyncDbUpdate(dbUrl.toUrlString(), dbUrl.getMode()); });
+
+    auto* watcher = new QFutureWatcher<DatabaseListResult>(this);
+    connect(watcher, &QFutureWatcher<DatabaseListResult>::finished, this, [this, watcher, revision]
+    {
+        const DatabaseListResult result = watcher->result();
+        watcher->deleteLater();
+        updatingDbList = false;
+
+        if (revision != dbListRevision)
+        {
+            if (dbListPending)
+                dbListUpdateTrigger->schedule();
+            return;
+        }
+
+        appOkay = result.appOkay;
+        handleUpdateDbList(result.names);
+        handleDbCreationUpdate(result.connected && result.appOkay);
+        dbListPending = false;
+        dbListCover->hide();
+        updateState();
+    });
+
+    watcher->setFuture(QtConcurrent::run(plugin->getDialogThreadPool(), [factory, url]
+    {
+        DatabaseListResult result;
+        DbAndroidUrl lookupUrl(url);
+        if (lookupUrl.getMode() == DbAndroidMode::SHELL && lookupUrl.getDbName().isEmpty())
+            lookupUrl.setDbName(":memory:");
+
+        QScopedPointer<DbAndroidConnection> connection(factory->create(lookupUrl));
+        const QDeadlineTimer deadline(AdbManager::CONNECTION_TIMEOUT_MS);
+        result.connected = connection->connectToAndroid(lookupUrl, deadline);
+        if (result.connected)
+        {
+            result.names = connection->getDbList(deadline);
+            connection->disconnectFromAndroid();
+        }
+
+        result.appOkay = connection->isAppOkay();
+        return result;
+    }));
 }
 
 void DbAndroidPathDialog::refreshAppList()
 {
-    if (updatingAppList)
-    {
-        // Already busy, schedule next update afterwards.
-        scheduleAppListUpdate();
+    const QString device = ui->deviceCombo->currentData().toString();
+    if (updatingAppList || getSelectedMode() != DbAndroidMode::SHELL || device.isEmpty())
         return;
-    }
 
-    updateUrl();
-    setDbListUpdatesEnabled(false);
-    ui->appCombo->clear();
-    setDbListUpdatesEnabled(true);
-
-    if (!dbUrl.isValid(false))
-    {
-        appListCover->hide();
-        return;
-    }
-
+    const quint64 revision = appListRevision;
+    auto* factory = plugin->getConnectionFactory();
     updatingAppList = true;
-    runInThread([=, this]{ asyncAppUpdate(dbUrl.toUrlString(), dbUrl.getMode()); });
-}
 
-void DbAndroidPathDialog::asyncDbUpdate(const QString& connectionUrl, DbAndroidMode enforcedMode)
-{
-    DbAndroidUrl url(connectionUrl);
-    url.setEnforcedMode(enforcedMode);
-
-    QScopedPointer<DbAndroidConnection> connection(plugin->getConnectionFactory()->create(url));
-    if (!connection->connectToAndroid(url))
+    auto* watcher = new QFutureWatcher<QStringList>(this);
+    connect(watcher, &QFutureWatcher<QStringList>::finished, this, [this, watcher, revision]
     {
-        qDebug() << "Could not open db connection" << connectionUrl;
-        emit asyncDbListUpdatingFinished(connection->isAppOkay());
-        emit callForValidations();
-        return;
-    }
+        const QStringList apps = watcher->result();
+        watcher->deleteLater();
+        updatingAppList = false;
 
-    QStringList dbList = connection->getDbList();
-    bool appOk = connection->isAppOkay();
+        if (revision != appListRevision)
+        {
+            if (getSelectedMode() == DbAndroidMode::SHELL && !ui->deviceCombo->currentData().toString().isEmpty())
+                appListUpdateTrigger->schedule();
+            return;
+        }
 
-    connection->disconnectFromAndroid();
+        handleUpdateAppList(apps);
+        ui->appCombo->setEnabled(true);
+    });
 
-    emit callForDbCreationUpdate(appOk);
-    emit callForDbListUpdate(dbList);
-    emit asyncDbListUpdatingFinished(appOk);
-    emit callForValidations();
-}
-
-void DbAndroidPathDialog::asyncAppUpdate(const QString& connectionUrl, DbAndroidMode enforcedMode)
-{
-    DbAndroidUrl url(connectionUrl);
-    url.setEnforcedMode(enforcedMode);
-
-    QScopedPointer<DbAndroidConnection> connection(plugin->getConnectionFactory()->create(url));
-    QStringList appList = connection->getAppList();
-    emit callForAppListUpdate(appList);
-    emit asyncAppListUpdatingFinished();
-    emit callForValidations();
+    watcher->setFuture(QtConcurrent::run(plugin->getDialogThreadPool(), [factory, device]
+    {
+        DbAndroidUrl url(DbAndroidMode::SHELL);
+        url.setDevice(device);
+        QScopedPointer<DbAndroidConnection> connection(factory->create(url));
+        return connection->getAppList();
+    }));
 }
 
 void DbAndroidPathDialog::refreshDevices()
@@ -314,46 +441,38 @@ DbAndroidMode DbAndroidPathDialog::getSelectedMode() const
     return DbAndroidMode::SHELL;
 }
 
-void DbAndroidPathDialog::setDbListUpdatesEnabled(bool enabled)
+bool DbAndroidPathDialog::canLoadDatabases() const
 {
-    suspendDbListUpdates = !enabled;
-    if (enabled)
-    {
-        connect(ui->deviceCombo, SIGNAL(currentTextChanged(QString)), this, SLOT(scheduleDbListUpdate()));
-        connect(ui->appCombo, SIGNAL(currentTextChanged(QString)), this, SLOT(scheduleDbListUpdate()));
-    }
-    else
-    {
-        disconnect(ui->deviceCombo, SIGNAL(currentTextChanged(QString)), this, SLOT(scheduleDbListUpdate()));
-        disconnect(ui->appCombo, SIGNAL(currentTextChanged(QString)), this, SLOT(scheduleDbListUpdate()));
-    }
+    const auto mode = getSelectedMode();
+    if (mode == DbAndroidMode::NETWORK)
+        return IpValidator::check(ui->ipEdit->text());
+
+    return !ui->deviceCombo->currentData().toString().isEmpty() &&
+        (mode != DbAndroidMode::SHELL || !selectedApplication.isEmpty());
 }
 
 void DbAndroidPathDialog::updateDeviceList()
 {
-    suspendDbListUpdates = true;
+    const QString oldDevice = ui->deviceCombo->currentData().toString();
+    {
+        const QSignalBlocker blocker(ui->deviceCombo);
+        refreshDevices();
+        const int index = ui->deviceCombo->findData(oldDevice);
+        if (index >= 0)
+            ui->deviceCombo->setCurrentIndex(index);
+    }
 
-    bool dbListNeedsUpdate = false;
-    QString oldValue = ui->deviceCombo->currentData().toString();
-
-    refreshDevices();
-    int idx = ui->deviceCombo->findData(oldValue);
-    if (idx > -1)
-        ui->deviceCombo->setCurrentIndex(idx);
-    else
-        dbListNeedsUpdate = true;
-
-    suspendDbListUpdates = false;
-
-    updateValidations();
-
-    if (dbListNeedsUpdate)
+    if (oldDevice != ui->deviceCombo->currentData().toString())
+    {
+        ui->databaseCombo->clear();
+        scheduleAppListUpdate();
         scheduleDbListUpdate();
+    }
+    updateValidations();
 }
 
 void DbAndroidPathDialog::updateValidations()
 {
-    // bool isUpdating = dbListCover->isVisible();
     bool ipOk = true;
     bool deviceOk = true;
     if (ui->ipRadio->isChecked())
@@ -370,7 +489,12 @@ void DbAndroidPathDialog::updateValidations()
     bool dbOk = !ui->databaseCombo->currentText().isEmpty();
     setValidState(ui->databaseCombo, dbOk, tr("Pick Android database."));
 
-    ui->buttonBox->button(QDialogButtonBox::Ok)->setEnabled(ipOk && deviceOk && dbOk && !updatingDbList);
+    const bool appSelected = getSelectedMode() != DbAndroidMode::SHELL || !selectedApplication.isEmpty();
+    if (getSelectedMode() == DbAndroidMode::SHELL)
+        setValidState(ui->appGroup, appSelected && appOkay,
+                      appSelected ? tr("Selected Android application is unknown, or not debuggable.") : tr("Pick Android application."));
+
+    ui->buttonBox->button(QDialogButtonBox::Ok)->setEnabled(ipOk && deviceOk && dbOk && appSelected && !dbListPending);
 }
 
 void DbAndroidPathDialog::handleUpdateDbList(const QStringList& dbList)
@@ -382,26 +506,11 @@ void DbAndroidPathDialog::handleUpdateDbList(const QStringList& dbList)
 
 void DbAndroidPathDialog::handleUpdateAppList(const QStringList& apps)
 {
-    fullAppList = apps;
-    QStringList filtered = apps.filter(ui->appFilterEdit->text(), Qt::CaseInsensitive);
-    ui->appCombo->addItems(filtered);
-    if (filtered.contains(dbUrl.getApplication()))
-        ui->appCombo->setCurrentText(dbUrl.getApplication());
-}
-
-void DbAndroidPathDialog::handleFinishedAsyncDbListUpdate(bool appOkay)
-{
-    if (getSelectedMode() == DbAndroidMode::SHELL)
-        setValidState(ui->appCombo, appOkay, tr("Selected Android application is unknown, or not debuggable."));
-
-    dbListCover->hide();
-    updatingDbList = false;
-}
-
-void DbAndroidPathDialog::handleFinishedAsyncAppListUpdate()
-{
-    appListCover->hide();
-    updatingAppList = false;
+    const QString text = ui->appCombo->currentText();
+    const QSignalBlocker comboSignals(ui->appCombo);
+    const QSignalBlocker editorSignals(ui->appCombo->lineEdit());
+    appListModel->setStringList(apps);
+    filterApplications(text);
 }
 
 void DbAndroidPathDialog::handleDbCreationUpdate(bool canCreateDatabases)
@@ -510,36 +619,19 @@ void DbAndroidPathDialog::modeChanged(bool checked)
     if (!checked)
         return;
 
+    ui->databaseCombo->clear();
     updateState();
     adjustSize();
     scheduleAppListUpdate();
 
-    if (getSelectedMode() != DbAndroidMode::SHELL)
-        scheduleDbListUpdate();
-}
-
-void DbAndroidPathDialog::applyAppFilter(const QString& value)
-{
-    QString selectedApp = ui->appCombo->currentText();
-    QStringList filtered = fullAppList.filter(value, Qt::CaseInsensitive);
-    bool callDbListUpdate = false;
-
-    setDbListUpdatesEnabled(false);
-    ui->appCombo->clear();
-    ui->appCombo->addItems(filtered);
-    if (filtered.contains(selectedApp))
-        ui->appCombo->setCurrentText(selectedApp);
-    else
-        callDbListUpdate = true;
-
-    setDbListUpdatesEnabled(true);
-
-    if (callDbListUpdate)
-        scheduleDbListUpdate();
+    scheduleDbListUpdate();
 }
 
 void DbAndroidPathDialog::accept()
 {
+    if (!ui->buttonBox->button(QDialogButtonBox::Ok)->isEnabled())
+        return;
+
     updateUrl();
     QDialog::accept();
 }
@@ -554,7 +646,7 @@ void DbAndroidPathDialog::updateState()
     ui->appGroup->setVisible(mode == DbAndroidMode::SHELL);
     ui->passwordGroup->setVisible(mode == DbAndroidMode::NETWORK || mode == DbAndroidMode::USB);
 
-    ui->deleteDatabaseButton->setEnabled(ui->databaseCombo->currentIndex() > -1);
+    ui->deleteDatabaseButton->setEnabled(canLoadDatabases() && !dbListPending && ui->databaseCombo->currentIndex() > -1);
     ui->passwordEdit->setEnabled(ui->passwordGroup->isChecked());
     updateValidations();
 }

@@ -10,8 +10,9 @@ namespace Ui {
 
 class DbAndroid;
 class LazyTrigger;
+class QSortFilterProxyModel;
+class QStringListModel;
 class WidgetCover;
-class DbAndroidInstance;
 
 class DbAndroidPathDialog : public QDialog
 {
@@ -24,15 +25,17 @@ class DbAndroidPathDialog : public QDialog
         void setUrl(const DbAndroidUrl& url);
         const DbAndroidUrl& getUrl() const;
 
+    protected:
+        bool eventFilter(QObject* watched, QEvent* event) override;
+
     private:
         void init();
         void updateUrl();
         void loadUrl();
-        void asyncDbUpdate(const QString& connectionUrl, DbAndroidMode enforcedMode);
-        void asyncAppUpdate(const QString& connectionUrl, DbAndroidMode enforcedMode);
         void refreshDevices();
         DbAndroidMode getSelectedMode() const;
-        void setDbListUpdatesEnabled(bool enabled);
+        bool canLoadDatabases() const;
+        void filterApplications(const QString& text);
 
         const DbAndroid* plugin = nullptr;
         DbAndroidUrl dbUrl;
@@ -40,12 +43,16 @@ class DbAndroidPathDialog : public QDialog
         LazyTrigger* dbListUpdateTrigger = nullptr;
         LazyTrigger* appListUpdateTrigger = nullptr;
         WidgetCover* dbListCover = nullptr;
-        WidgetCover* appListCover = nullptr;
+        QStringListModel* appListModel = nullptr;
+        QSortFilterProxyModel* appFilterModel = nullptr;
         bool updatingDbList = false;
         bool updatingAppList = false;
         bool suspendDbListUpdates = false;
-        bool suspendAppListUpdates = false;
-        QStringList fullAppList;
+        bool dbListPending = false;
+        bool appOkay = true;
+        quint64 dbListRevision = 0;
+        quint64 appListRevision = 0;
+        QString selectedApplication;
 
     private slots:
         void scheduleDbListUpdate();
@@ -57,24 +64,13 @@ class DbAndroidPathDialog : public QDialog
         void updateValidations();
         void handleUpdateDbList(const QStringList& dbList);
         void handleUpdateAppList(const QStringList& apps);
-        void handleFinishedAsyncDbListUpdate(bool appOkay);
-        void handleFinishedAsyncAppListUpdate();
         void handleDbCreationUpdate(bool canCreateDatabases);
         void createNewDatabase();
         void deleteSelectedDatabase();
         void modeChanged(bool checked);
-        void applyAppFilter(const QString& value);
 
     public slots:
         void accept();
-
-    signals:
-        void callForValidations();
-        void callForDbCreationUpdate(bool canCreateDatabases);
-        void asyncDbListUpdatingFinished(bool appOkay);
-        void asyncAppListUpdatingFinished();
-        void callForDbListUpdate(const QStringList& newList);
-        void callForAppListUpdate(const QStringList& newList);
 };
 
 #endif // DBANDROIDPATHDIALOG_H

@@ -27,7 +27,7 @@ class BlockingSocketPrivate : public QObject
     private slots:
         void handleSendCall(const QByteArray& bytes, bool& result);
         void handleReadCall(qint64 count, int timeout, QByteArray& resultBytes, bool& result);
-        void handleConnectCall(const QString& host, int port, bool& result);
+        void handleConnectCall(const QString& host, int port, int timeout, bool& result);
         void handleDisconnectCall();
         void handleIsConnectedCall(bool& connected);
 

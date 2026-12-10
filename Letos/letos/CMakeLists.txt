@@ -31,7 +31,8 @@ elseif(APPLE)
     set(CMAKE_BUILD_WITH_INSTALL_RPATH TRUE)
 endif()
 
-add_executable(letos ${PROJECT_HEADERS} ${PROJECT_SOURCES})
+add_executable(letos ${PROJECT_HEADERS} ${PROJECT_SOURCES}
+)
 letos_set_output_properties(letos)
 set_target_properties(letos PROPERTIES
     WIN32_EXECUTABLE ON

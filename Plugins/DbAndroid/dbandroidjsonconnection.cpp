@@ -21,7 +21,7 @@ DbAndroidJsonConnection::~DbAndroidJsonConnection()
     cleanUp();
 }
 
-bool DbAndroidJsonConnection::connectToAndroid(const DbAndroidUrl& url)
+bool DbAndroidJsonConnection::connectInternal(const DbAndroidUrl& url, const QDeadlineTimer& deadline)
 {
     if (isConnected())
     {
@@ -35,9 +35,9 @@ bool DbAndroidJsonConnection::connectToAndroid(const DbAndroidUrl& url)
     switch (mode)
     {
         case DbAndroidMode::NETWORK:
-            return connectToNetwork();
+            return dbUrl.isHostValid() && connectToTcp(dbUrl.getHost(), dbUrl.getPort(), deadline);
         case DbAndroidMode::USB:
-            return connectToDevice();
+            return connectToDevice(deadline);
         case DbAndroidMode::SHELL:
             qCritical() << "SHELL mode encountered in DbAndroidJsonConnection";
             break;
@@ -66,9 +66,14 @@ bool DbAndroidJsonConnection::isConnected() const
 
 QByteArray DbAndroidJsonConnection::send(const QByteArray& data)
 {
+    return send(data, QDeadlineTimer::Forever);
+}
+
+QByteArray DbAndroidJsonConnection::send(const QByteArray& data, const QDeadlineTimer& deadline)
+{
     QByteArray bytes = sizeToBytes(data.size());
     bytes.append(data);
-    return sendBytes(bytes);
+    return sendBytes(bytes, deadline);
 }
 
 QString DbAndroidJsonConnection::getDbName() const
@@ -76,9 +81,16 @@ QString DbAndroidJsonConnection::getDbName() const
     return dbUrl.getDbName();
 }
 
-QByteArray DbAndroidJsonConnection::sendBytes(const QByteArray& data)
+QByteArray DbAndroidJsonConnection::sendBytes(const QByteArray& data, const QDeadlineTimer& deadline)
 {
-    //qDebug() << "Sending" << data;
+    if (deadline.hasExpired())
+        return {};
+
+    auto readTimeout = [&deadline]
+    {
+        return deadline.isForever() ? 5000 : static_cast<int>(deadline.remainingTime());
+    };
+
     bool success = socket->send(data);
     if (!success)
     {
@@ -86,7 +98,7 @@ QByteArray DbAndroidJsonConnection::sendBytes(const QByteArray& data)
         return QByteArray();
     }
 
-    QByteArray sizeBytes = socket->read(4, 5000, &success);
+    QByteArray sizeBytes = socket->read(4, readTimeout(), &success);
     if (!success)
     {
         qCritical() << "Error reading response size from Android socket:" << socket->getErrorText();
@@ -94,7 +106,7 @@ QByteArray DbAndroidJsonConnection::sendBytes(const QByteArray& data)
     }
 
     qint32 size = bytesToSize(sizeBytes);
-    QByteArray responseBytes = socket->read(size, 5000, &success);
+    QByteArray responseBytes = socket->read(size, readTimeout(), &success);
     if (!success)
     {
         qCritical() << "Error reading response from Android socket:" << socket->getErrorText();
@@ -157,26 +169,18 @@ QVariant DbAndroidJsonConnection::convertJsonValue(const QJsonValue& value)
     return value.toVariant();
 }
 
-bool DbAndroidJsonConnection::connectToNetwork()
-{
-    if (!dbUrl.isHostValid())
-        return false;
-
-    return connectToTcp(dbUrl.getHost(), dbUrl.getPort());
-}
-
-bool DbAndroidJsonConnection::connectToDevice()
+bool DbAndroidJsonConnection::connectToDevice(const QDeadlineTimer& deadline)
 {
     if (!plugin->isAdbValid())
         return false;
 
-    if (!plugin->getAdbManager()->getDevices().contains(dbUrl.getDevice()))
+    if (!adbManager->isDeviceAvailable(dbUrl.getDevice(), deadline))
     {
         notifyWarn(tr("Cannot connect to device %1, because it's not visible from your computer.").arg(dbUrl.getDevice()));
         return false;
     }
 
-    int localPort = plugin->getAdbManager()->makeForwardFor(dbUrl.getDevice(), dbUrl.getPort());
+    int localPort = adbManager->makeForwardFor(dbUrl.getDevice(), dbUrl.getPort(), deadline);
     if (localPort < 0)
     {
         notifyError(tr("Failed to create port forwarding for device %1 for port %2.")
@@ -184,12 +188,15 @@ bool DbAndroidJsonConnection::connectToDevice()
         return false;
     }
 
-    return connectToTcp("127.0.0.1", localPort);
+    return connectToTcp("127.0.0.1", localPort, deadline);
 }
 
-bool DbAndroidJsonConnection::connectToTcp(const QString& ip, int port)
+bool DbAndroidJsonConnection::connectToTcp(const QString& ip, int port, const QDeadlineTimer& deadline)
 {
-    bool success = socket->connectToHost(ip, port);
+    if (deadline.hasExpired())
+        return false;
+
+    bool success = socket->connectToHost(ip, port, static_cast<int>(deadline.remainingTime()));
     if (!success)
     {
         qWarning() << "Could not connect to network host for Android DB:" << ip << ":" << port <<  ", details:" << socket->getErrorText();
@@ -204,10 +211,13 @@ bool DbAndroidJsonConnection::connectToTcp(const QString& ip, int port)
     if (!pass.isEmpty())
     {
         static_qstring(passPharse, "{auth:\"%1\"}");
-        QByteArray response = send(passPharse.arg(pass.replace("\"", "\\\"")).toUtf8());
+        QByteArray response = send(passPharse.arg(pass.replace("\"", "\\\"")).toUtf8(), deadline);
         if (response != PASS_RESPONSE_OK)
         {
-            notifyWarn(tr("Cannot connect to %1:%2, because password is invalid.").arg(ip, QString::number(port)));
+            if (response.isEmpty())
+                notifyError(tr("Could not receive an authentication response from Android at %1:%2.").arg(ip, QString::number(port)));
+            else
+                notifyWarn(tr("Cannot connect to %1:%2, because password is invalid.").arg(ip, QString::number(port)));
             handleConnectionFailed();
             return false;
         }
@@ -228,7 +238,7 @@ void DbAndroidJsonConnection::cleanUp()
     safe_delete(socket);
 }
 
-QStringList DbAndroidJsonConnection::getDbList()
+QStringList DbAndroidJsonConnection::getDbList(const QDeadlineTimer& deadline)
 {
     if (!isConnected())
     {
@@ -236,7 +246,14 @@ QStringList DbAndroidJsonConnection::getDbList()
         return QStringList();
     }
 
-    QByteArray result = send(LIST_CMD);
+    QByteArray result = send(LIST_CMD, deadline);
+    if (result.isEmpty())
+    {
+        notifyError(tr("Could not receive the database list from Android. %1")
+                    .arg(socket->getErrorText().toHtmlEscaped()).trimmed());
+        return {};
+    }
+
     return handleDbListResult(result);
 }
 
@@ -256,20 +273,20 @@ QStringList DbAndroidJsonConnection::handleDbListResult(const QByteArray& result
     QJsonDocument jsonResponse = QJsonDocument::fromJson(results, &jsonError);
     if (jsonError.error != QJsonParseError::NoError)
     {
-        qCritical() << "Error while parsing response from Android:" << jsonError.errorString();
+        notifyError(tr("Could not read the database list from Android. %1").arg(jsonError.errorString()));
         return QStringList();
     }
 
     QJsonObject responseObject = jsonResponse.object();
     if (responseObject.contains("generic_error"))
     {
-        qCritical() << "Generic error from Android:" << responseObject["generic_error"].toInt();
+        notifyError(tr("Android returned error %1 while listing databases.").arg(responseObject["generic_error"].toInt()));
         return QStringList();
     }
 
-    if (!responseObject.contains("list"))
+    if (!responseObject["list"].isArray())
     {
-        qCritical() << "Missing 'list' in response from Android.";
+        notifyError(tr("The response from Android did not contain a database list."));
         return QStringList();
     }
 

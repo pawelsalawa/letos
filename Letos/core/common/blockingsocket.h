@@ -20,6 +20,7 @@ class API_EXPORT BlockingSocket : public QObject
         QString getErrorText();
         QAbstractSocket::SocketError getErrorCode();
         bool connectToHost(const QString& host, int port);
+        bool connectToHost(const QString& host, int port, int timeout);
         void disconnectFromHost();
         bool isConnected();
         bool send(const QByteArray& bytes);
@@ -33,7 +34,7 @@ class API_EXPORT BlockingSocket : public QObject
         QMutex socketOperationMutex;
 
     signals:
-        void callForConnect(const QString& host, int port, bool& result);
+        void callForConnect(const QString& host, int port, int timeout, bool& result);
         void callForDisconnect();
         void callForIsConnected(bool& connected);
         void callForSend(const QByteArray& bytes, bool& result);

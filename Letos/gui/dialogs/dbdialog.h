@@ -13,6 +13,8 @@ class DbPlugin;
 class QGridLayout;
 struct DbPluginOption;
 class ImmediateTooltip;
+class QTimer;
+class WidgetCover;
 
 namespace Ui {
     class DbDialog;
@@ -63,6 +65,7 @@ class GUI_API_EXPORT DbDialog : public QDialog
         void updateNameLink();
         void setNameLabelText(const QString& value);
         DbPlugin* getCurrentPlugin() const;
+        void setBrowsePending(bool pending);
 
         Ui::DbDialog *ui = nullptr;
         Mode mode;
@@ -75,6 +78,9 @@ class GUI_API_EXPORT DbDialog : public QDialog
         QHash<QWidget*,QString> helperToKey;
         QWidget* lastWidgetInTabOrder = nullptr;
         DbPluginOption::CustomBrowseHandler customBrowseHandler = nullptr;
+        DbPluginOption::AsyncCustomBrowseHandler asyncCustomBrowseHandler = nullptr;
+        QTimer* browseCoverTimer = nullptr;
+        WidgetCover* browseCover = nullptr;
         bool disableTypeAutodetection = false;
         bool doAutoTest = false;
         bool nameManuallyEdited = false;

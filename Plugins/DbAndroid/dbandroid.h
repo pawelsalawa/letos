@@ -5,10 +5,14 @@
 #include "plugins/dbplugin.h"
 #include "plugins/genericplugin.h"
 #include "config_builder.h"
+#include <QThreadPool>
+#include <QMutex>
+#include <atomic>
 
 class AdbManager;
 class DbAndroidConnectionFactory;
 class QAction;
+template <typename T> class QFutureWatcher;
 
 CFG_CATEGORIES_EX(DbAndroidConfig, DBANDROIDSHARED_EXPORT,
     CFG_CATEGORY_EX(DbAndroid, DBANDROIDSHARED_EXPORT,
@@ -36,6 +40,7 @@ class DBANDROIDSHARED_EXPORT DbAndroid : public GenericPlugin, public DbPlugin
         AdbManager* getAdbManager() const;
         bool isAdbValid() const;
         DbAndroidConnectionFactory* getConnectionFactory() const;
+        QThreadPool* getDialogThreadPool() const;
 
         static_char* PASSWORD_OPT = "remote_access_password";
         static_char* CIPHER_OPT = "cipher";
@@ -43,14 +48,19 @@ class DBANDROIDSHARED_EXPORT DbAndroid : public GenericPlugin, public DbPlugin
 
     private:
         void initAdb();
+        void setCurrentAdb(const QString& path);
         QString askForAdbPath();
         void showAarMessage();
         void createAarAction();
 
         AdbManager* adbManager = nullptr;
         DbAndroidConnectionFactory* connectionFactory = nullptr;
-        bool adbValid = false;
+        std::atomic_bool adbValid = false;
         QAction* aarAction = nullptr;
+        mutable QThreadPool dialogThreadPool;
+        QFutureWatcher<QString>* adbInitWatcher = nullptr;
+        QMutex adbPathMutex;
+        QString adbPath;
 
         static_char* PLUGIN_MANUAL_URL = "https://github.com/pawelsalawa/letos/wiki/DbAndroid";
         static_char* SELECT_ADB_URL = "select_adb://";

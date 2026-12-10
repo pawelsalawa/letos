@@ -2,9 +2,13 @@
 #include "dbandroid.h"
 #include "common/utils.h"
 #include <QFileInfo>
+#include <QDir>
 #include <QDebug>
 #include <QTimer>
+#include <QTemporaryFile>
 #include <QRegularExpression>
+#include <QStandardPaths>
+#include <QtConcurrent/QtConcurrentRun>
 #if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
 #include <QtSystemDetection>
 #else
@@ -14,53 +18,45 @@
 AdbManager::AdbManager(DbAndroid* dbAndroidPlugin) :
     QObject(dbAndroidPlugin), plugin(dbAndroidPlugin)
 {
-    connect(this, SIGNAL(internalDeviceListUpdate(QStringList)), this, SLOT(handleNewDeviceList(QStringList)));
-    connect(this, SIGNAL(deviceDetailsChanged(QList<Device>)), this, SLOT(handleNewDetails(QList<Device>)));
+    connect(&deviceScanWatcher, &QFutureWatcher<DeviceScan>::finished, this, &AdbManager::handleDeviceScanFinished);
 
     adbRunMonitor = new QTimer(this);
-    connect(adbRunMonitor, SIGNAL(timeout()), this, SLOT(updateDeviceList()));
-    adbRunMonitor->setSingleShot(false);
+    connect(adbRunMonitor, &QTimer::timeout, this, &AdbManager::requestDeviceScan);
     adbRunMonitor->setInterval(1000);
     adbRunMonitor->start();
-    updateDeviceList();
 }
 
 AdbManager::~AdbManager()
 {
     adbRunMonitor->stop();
-    updateDevicesFuture.waitForFinished();
+    deviceScanWatcher.waitForFinished();
 }
 
-const QStringList& AdbManager::getDevices(bool forceSyncUpdate)
+QStringList AdbManager::getDevices() const
 {
-    if (forceSyncUpdate)
-        syncDeviceListUpdate();
-
+    QMutexLocker lock(&deviceListMutex);
     return currentDeviceList;
-}
-
-AdbManager::Device AdbManager::getDetails(const QString& deviceId)
-{
-    if (!currentDeviceDetails.contains(deviceId))
-    {
-        AdbManager::Device device;
-        device.id = deviceId;
-        return device;
-    }
-
-    return currentDeviceDetails[deviceId];
 }
 
 QList<AdbManager::Device> AdbManager::getDeviceDetails()
 {
-    return currentDeviceDetails.values();
+    return currentDeviceDetails;
 }
 
-QHash<QString, QPair<int, int>> AdbManager::getForwards()
+bool AdbManager::isDeviceAvailable(const QString& device, const QDeadlineTimer& deadline)
+{
+    if (getDevices().contains(device))
+        return true;
+
+    QString state;
+    return !device.isEmpty() && exec({"-s", device, "get-state"}, &state, nullptr, false, deadline) && state.trimmed() == "device";
+}
+
+QHash<QString, QPair<int, int>> AdbManager::getForwards(const QDeadlineTimer& deadline)
 {
     QHash<QString, QPair<int, int>> forwards;
     QString stdOut;
-    if (!exec(QStringList({"forward", "--list"}), &stdOut))
+    if (!exec(QStringList({"forward", "--list"}), &stdOut, nullptr, false, deadline))
         return forwards;
 
     QRegularExpression re("(.*)\\s+tcp:(\\d+)\\s+tcp:(\\d+)");
@@ -81,11 +77,11 @@ QHash<QString, QPair<int, int>> AdbManager::getForwards()
     return forwards;
 }
 
-int AdbManager::makeForwardFor(const QString& device, int targetPort)
+int AdbManager::makeForwardFor(const QString& device, int targetPort, const QDeadlineTimer& deadline)
 {
     static_qstring(portTpl, "tcp:%1");
 
-    QHash<QString, QPair<int, int>> forwards = getForwards();
+    QHash<QString, QPair<int, int>> forwards = getForwards(deadline);
     if (forwards.contains(device) && forwards[device].second == targetPort)
         return forwards[device].first;
 
@@ -97,7 +93,7 @@ int AdbManager::makeForwardFor(const QString& device, int targetPort)
     int tryCount = 0;
     QString stdOut;
     bool res;
-    while (!(res = exec(args, &stdOut)) && tryCount++ < 3)
+    while (!(res = exec(args, &stdOut, nullptr, false, deadline)) && !deadline.hasExpired() && tryCount++ < 3)
     {
         localPort = rand(1025, 65000);
         args.replace(3, portTpl.arg(localPort));
@@ -111,6 +107,7 @@ int AdbManager::makeForwardFor(const QString& device, int targetPort)
 
 QString AdbManager::findAdb()
 {
+    const QDeadlineTimer deadline(CONNECTION_TIMEOUT_MS);
     QStringList candidates;
 #ifdef Q_OS_WIN32
     candidates << "adb.exe";
@@ -125,7 +122,7 @@ QString AdbManager::findAdb()
 
     QProcess locate;
     locate.start("locate", QStringList({"adb"}));
-    if (waitForProc(locate, true))
+    if (waitForProc(locate, deadline, true))
     {
         QFileInfo fi;
         QStringList locateLines = decode(locate.readAllStandardOutput()).split("\n");
@@ -144,19 +141,19 @@ QString AdbManager::findAdb()
     for (const QString& path : candidates)
     {
         fullPath = QDir::cleanPath(path);
-        if (testAdb(fullPath, true))
+        if (testAdb(fullPath, true, deadline))
             return fullPath;
     }
 
 #ifdef Q_OS_WIN32
-    if (testAdb("adb.exe", true))
+    if (testAdb("adb.exe", true, deadline))
         return "adb.exe";
 
     static_qstring(winAdbPath, "/../Android/sdk/platform-tools/adb.exe");
     for (const QString& path : QStandardPaths::standardLocations(QStandardPaths::AppLocalDataLocation))
     {
         fullPath = QDir::cleanPath(path + winAdbPath);
-        if (testAdb(fullPath, true))
+        if (testAdb(fullPath, true, deadline))
             return fullPath;
     }
 #endif
@@ -171,12 +168,17 @@ bool AdbManager::testCurrentAdb()
 
 bool AdbManager::testAdb(const QString& adbPath, bool quiet)
 {
-    if (adbPath.isEmpty())
+    return testAdb(adbPath, quiet, QDeadlineTimer(CONNECTION_TIMEOUT_MS));
+}
+
+bool AdbManager::testAdb(const QString& adbPath, bool quiet, const QDeadlineTimer& deadline)
+{
+    if (adbPath.isEmpty() || deadline.hasExpired())
         return false;
 
     QProcess adbApp;
     adbApp.start(adbPath, QStringList({"version"}));
-    if (!waitForProc(adbApp, quiet))
+    if (!waitForProc(adbApp, deadline, quiet))
         return false;
 
     QString verStr = decode(adbApp.readAllStandardOutput());
@@ -187,21 +189,34 @@ bool AdbManager::testAdb(const QString& adbPath, bool quiet)
     return res;
 }
 
-bool AdbManager::execBytes(const QStringList& arguments, QByteArray* stdOut, QByteArray* stdErr, bool forceSafe)
+bool AdbManager::execBytes(const QStringList& arguments, QByteArray* stdOut, QByteArray* stdErr, bool forceSafe,
+                           const QDeadlineTimer& deadline)
 {
-    if (!ensureAdbRunning())
+    if (deadline.hasExpired())
+    {
+        if (stdErr)
+            *stdErr = encode(tr("Android Debug Bridge timed out after %1 seconds.").arg(CONNECTION_TIMEOUT_MS / 1000));
+        return false;
+    }
+
+    if (!plugin->isAdbValid())
+        return false;
+
+    QProcess adbApp;
+    adbApp.start(plugin->getCurrentAdb(), {"start-server"});
+    if (!waitForProc(adbApp, deadline, false, stdErr))
         return false;
 
     QProcess proc;
     if (forceSafe || arguments.join(" ").size() > 800)
     {
-        if (!execLongCommand(arguments, proc, stdErr))
+        if (!execLongCommand(arguments, proc, stdErr, deadline))
             return false;
     }
     else
     {
         proc.start(plugin->getCurrentAdb(), arguments);
-        if (!waitForProc(proc, false))
+        if (!waitForProc(proc, deadline, false, stdErr))
             return false;
     }
 
@@ -214,71 +229,49 @@ bool AdbManager::execBytes(const QStringList& arguments, QByteArray* stdOut, QBy
     return true;
 }
 
-bool AdbManager::waitForProc(QProcess& proc, bool quiet)
+bool AdbManager::waitForProc(QProcess& proc, const QDeadlineTimer& deadline, bool quiet, QByteArray* stdErr)
 {
-    if (!proc.waitForFinished(-1))
-    {
-        if (!quiet)
-            qDebug() << "DbAndroid QProcess timed out.";
+    bool finished = proc.waitForFinished(static_cast<int>(deadline.remainingTime()));
+    if (finished && proc.exitStatus() == QProcess::NormalExit && proc.exitCode() == 0)
+        return true;
 
-        return false;
+    QString error;
+    if (proc.error() == QProcess::Timedout)
+    {
+        proc.kill();
+        proc.waitForFinished();
+        error = tr("Android Debug Bridge timed out after %1 seconds.").arg(CONNECTION_TIMEOUT_MS / 1000);
     }
-
-    if (proc.exitStatus() == QProcess::CrashExit)
+    else if (!finished || proc.exitStatus() == QProcess::CrashExit)
     {
-        if (!quiet)
-        {
-            qDebug() << "DbAndroid QProcess finished by crashing.";
-            qDebug() << proc.readAllStandardOutput() << proc.readAllStandardError();
-        }
-
-        return false;
+        error = proc.errorString();
     }
-
-    if (proc.exitCode() != 0)
+    else
     {
-        if (!quiet)
-        {
-            qDebug() << "DbAndroid QProcess finished with code:" << proc.exitCode();
-            qDebug() << proc.readAllStandardOutput() << proc.readAllStandardError();
-        }
-
-        return false;
-    }
-
-    return true;
-}
-
-bool AdbManager::ensureAdbRunning()
-{
-    if (!plugin->isAdbValid())
-        return false;
-
-    QProcess adbApp;
-    adbApp.start(plugin->getCurrentAdb(), QStringList({"start-server"}));
-    if (!waitForProc(adbApp, false))
-        return false;
-
-    return true;
-}
-
-bool AdbManager::exec(const QStringList& arguments, QString* stdOut, QString* stdErr, bool forceSafe)
-{
-    QByteArray* out = stdOut ? new QByteArray() : nullptr;
-    QByteArray* err = stdErr ? new QByteArray() : nullptr;
-    bool res = execBytes(arguments, out, err, forceSafe);
-
-    if (stdOut)
-    {
-        *stdOut = decode(*out);
-        delete out;
+        error = decode(proc.readAllStandardError()).trimmed();
+        if (error.isEmpty())
+            error = tr("Android Debug Bridge exited with code %1.").arg(proc.exitCode());
     }
 
     if (stdErr)
-    {
-        *stdErr = decode(*err);
-        delete err;
-    }
+        *stdErr = encode(error);
+    if (!quiet)
+        qDebug() << error << proc.readAllStandardOutput();
+    return false;
+}
+
+bool AdbManager::exec(const QStringList& arguments, QString* stdOut, QString* stdErr, bool forceSafe,
+                      const QDeadlineTimer& deadline)
+{
+    QByteArray out;
+    QByteArray err;
+    bool res = execBytes(arguments, stdOut ? &out : nullptr, stdErr ? &err : nullptr, forceSafe, deadline);
+
+    if (stdOut)
+        *stdOut = decode(out);
+
+    if (stdErr)
+        *stdErr = decode(err);
 
     return res;
 }
@@ -293,7 +286,7 @@ QString AdbManager::decode(const QByteArray& input)
     return QString::fromUtf8(input);
 }
 
-bool AdbManager::execLongCommand(const QStringList& arguments, QProcess& proc, QByteArray* stdErr)
+bool AdbManager::execLongCommand(const QStringList& arguments, QProcess& proc, QByteArray* stdErr, const QDeadlineTimer& deadline)
 {
     // Take off initial arguments from ADB, store it to use with "push".
     QStringList primaryArguments;
@@ -324,7 +317,7 @@ bool AdbManager::execLongCommand(const QStringList& arguments, QProcess& proc, Q
     args = primaryArguments;
     args << "push" << tmpFile.fileName() << "/data/local/tmp";
     proc.start(plugin->getCurrentAdb(), args);
-    if (!waitForProc(proc, false))
+    if (!waitForProc(proc, deadline, false, stdErr))
         return false;
 
     QString remoteFile = ("/data/local/tmp/" + QFileInfo(tmpFile.fileName()).fileName());
@@ -333,7 +326,7 @@ bool AdbManager::execLongCommand(const QStringList& arguments, QProcess& proc, Q
     args = primaryArguments;
     args << "shell" << "sh" << remoteFile;
     proc.start(plugin->getCurrentAdb(), args);
-    if (!waitForProc(proc, false))
+    if (!waitForProc(proc, deadline, false, stdErr))
         return false;
 
     // Delete the file from device
@@ -341,7 +334,7 @@ bool AdbManager::execLongCommand(const QStringList& arguments, QProcess& proc, Q
     args << "shell" << "rm" << remoteFile;
     QProcess localProc;
     localProc.start(plugin->getCurrentAdb(), args);
-    if (!waitForProc(localProc, false))
+    if (!waitForProc(localProc, deadline))
     {
         // Not a critical issue...
         qWarning() << "Could not clean up execution script from the device: " << remoteFile << "\nDetails:\n"
@@ -351,89 +344,69 @@ bool AdbManager::execLongCommand(const QStringList& arguments, QProcess& proc, Q
     return true;
 }
 
-QStringList AdbManager::getDevicesInternal(bool emitSignal)
+AdbManager::DeviceScan AdbManager::scanDevices(const QString& adbPath)
 {
-    QStringList devices;
-    QString stdOut;
-    if (!exec(QStringList({"devices"}), &stdOut))
+    DeviceScan result;
+    QProcess adb;
+    QByteArray error;
+    adb.start(adbPath, {"devices", "-l"});
+    if (!waitForProc(adb, QDeadlineTimer(CONNECTION_TIMEOUT_MS), true, &error))
     {
-        if (emitSignal)
-            emit internalDeviceListUpdate(devices);
-
-        return devices;
+        result.error = tr("Could not detect Android devices. %1").arg(decode(error));
+        return result;
     }
 
-    QRegularExpression re("(.*)\\s+device$");
-    QRegularExpressionMatch match;
-    QStringList lines = stdOut.split("\n");
+    const QRegularExpression devicePattern(R"(^(\S+)\s+device(?:\s|$))");
+    const QRegularExpression modelPattern(R"(\bmodel:(\S+))");
+    const QStringList lines = decode(adb.readAllStandardOutput()).split('\n');
     for (const QString& line : lines)
     {
-        match = re.match(line.trimmed());
+        const auto match = devicePattern.match(line.trimmed());
         if (!match.hasMatch())
             continue;
 
-        devices << match.captured(1).trimmed();
+        Device device;
+        device.id = match.captured(1);
+        device.fullName = modelPattern.match(line).captured(1).replace('_', ' ');
+        result.ids << device.id;
+        result.devices << device;
     }
 
-    if (emitSignal)
-        emit internalDeviceListUpdate(devices);
-
-    return devices;
+    return result;
 }
 
-void AdbManager::syncDeviceListUpdate()
+void AdbManager::requestDeviceScan()
 {
-    currentDeviceList = getDevicesInternal(false);
-    updateDetails(currentDeviceList);
+    if (!plugin->isAdbValid() || deviceScanPending)
+        return;
+
+    deviceScanPending = true;
+    QString adbPath = plugin->getCurrentAdb();
+    deviceScanWatcher.setFuture(QtConcurrent::run(&deviceScanPool, &AdbManager::scanDevices, adbPath));
 }
 
-void AdbManager::updateDetails(const QStringList& devices)
+void AdbManager::handleDeviceScanFinished()
 {
-    QString stdOut;
-    QList<Device> detailList;
-    for (const QString& deviceId : devices)
+    const DeviceScan result = deviceScanWatcher.result();
+    deviceScanPending = false;
+    if (result.error.isEmpty())
     {
-        Device deviceDetails;
-        deviceDetails.id = deviceId;
-        if (exec(QStringList({"-s", deviceId, "shell", "getprop", "ro.product.manufacturer"}), &stdOut))
-            deviceDetails.fullName = stdOut.trimmed();
-        else
-            qWarning() << "Could not read brand for device" << deviceId;
+        bool idsChanged;
+        {
+            QMutexLocker lock(&deviceListMutex);
+            idsChanged = currentDeviceList != result.ids;
+            currentDeviceList = result.ids;
+        }
 
-        if (exec(QStringList({"-s", deviceId, "shell", "getprop", "ro.product.model"}), &stdOut))
-            deviceDetails.fullName += " " + stdOut.trimmed();
-        else
-            qWarning() << "Could not read brand for device" << deviceId;
+        if (currentDeviceDetails != result.devices)
+        {
+            currentDeviceDetails = result.devices;
+            emit deviceDetailsChanged(currentDeviceDetails);
+        }
 
-        deviceDetails.fullName = deviceDetails.fullName.trimmed();
-        detailList << deviceDetails;
+        if (idsChanged)
+            emit deviceListChanged(result.ids);
     }
 
-    emit deviceDetailsChanged(detailList);
-}
-
-void AdbManager::updateDeviceList()
-{
-    if (!plugin->isAdbValid())
-        return;
-
-    updateDevicesFuture = QtConcurrent::run(&AdbManager::getDevicesInternal, this, true);
-}
-
-void AdbManager::handleNewDeviceList(const QStringList& devices)
-{
-    if (currentDeviceList == devices)
-        return;
-
-    currentDeviceList = devices;
-    runInThread([=, this]{ updateDetails(devices); });
-
-    emit deviceListChanged(devices);
-}
-
-void AdbManager::handleNewDetails(const QList<AdbManager::Device>& devices)
-{
-    currentDeviceDetails.clear();
-    for (Device device : devices)
-        currentDeviceDetails[device.id] = device;
+    emit deviceScanFinished(result.error);
 }

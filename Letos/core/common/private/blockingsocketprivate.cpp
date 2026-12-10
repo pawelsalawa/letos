@@ -92,13 +92,15 @@ void BlockingSocketPrivate::handleReadCall(qint64 count, int timeout, QByteArray
             continue;
         }
 
-        resultBytes += socket->read(qMin(socket->bytesAvailable(), count));
+        resultBytes += socket->read(qMin(socket->bytesAvailable(), count - resultBytes.size()));
     }
 
     result = (resultBytes.size() >= count && timer.isActive());
+    if (!result)
+        setError(QAbstractSocket::SocketTimeoutError, tr("Socket read timed out."));
 }
 
-void BlockingSocketPrivate::handleConnectCall(const QString& host, int port, bool& result)
+void BlockingSocketPrivate::handleConnectCall(const QString& host, int port, int timeout, bool& result)
 {
     result = true;
     if (isConnected())
@@ -106,10 +108,11 @@ void BlockingSocketPrivate::handleConnectCall(const QString& host, int port, boo
 
     createSocketIfNecessary();
     socket->connectToHost(host, port);
-    if (!socket->waitForConnected())
+    if (!socket->waitForConnected(timeout))
     {
         result = false;
         setError(socket->error(), socket->errorString());
+        socket->abort();
     }
 }
 

@@ -78,16 +78,19 @@ QList<QString> NotifyManager::getRecentErrors() const
 void notifyError(const QString &msg)
 {
     qDebug() << "Error from notify manager:" << msg;
-    NotifyManager::getInstance()->error(msg);
+    auto* manager = NotifyManager::getInstance();
+    QMetaObject::invokeMethod(manager, [manager, msg] { manager->error(msg); });
 }
 
 void notifyWarn(const QString &msg)
 {
     qDebug() << "Warning from notify manager:" << msg;
-    NotifyManager::getInstance()->warn(msg);
+    auto* manager = NotifyManager::getInstance();
+    QMetaObject::invokeMethod(manager, [manager, msg] { manager->warn(msg); });
 }
 
 void notifyInfo(const QString &msg)
 {
-    NotifyManager::getInstance()->info(msg);
+    auto* manager = NotifyManager::getInstance();
+    QMetaObject::invokeMethod(manager, [manager, msg] { manager->info(msg); });
 }

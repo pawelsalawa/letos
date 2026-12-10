@@ -16,6 +16,7 @@
 #include <QMessageBox>
 #include <QPushButton>
 #include <QUrl>
+#include <QtConcurrent/QtConcurrentRun>
 
 DbAndroid::DbAndroid()
 {
@@ -62,18 +63,35 @@ QList<DbPluginOption> DbAndroid::getOptionsList() const
     QList<DbPluginOption> options;
 
     DbPluginOption customBrowseOpt;
-    customBrowseOpt.type = DbPluginOption::Type::CUSTOM_PATH_BROWSE;
+    customBrowseOpt.type = DbPluginOption::Type::ASYNC_CUSTOM_PATH_BROWSE;
     customBrowseOpt.label = tr("Android database URL");
     customBrowseOpt.toolTip = tr("Select Android database");
-    customBrowseOpt.customBrowseHandler = [this](const QString& initialPath) -> QString
+    DbPluginOption::AsyncCustomBrowseHandler browse = [this](const QString& initialPath, QDialog* owner, DbPluginOption::CustomBrowseReady ready)
     {
-        DbAndroidPathDialog dialog(this, MAINWINDOW);
-        dialog.setUrl(initialPath);
-        if (!dialog.exec())
-            return QString();
+        const DbAndroidUrl url(initialPath);
+        auto openBrowser = [this, owner, url, ready](const QString& error)
+        {
+            if (!error.isEmpty())
+                notifyError(error.toHtmlEscaped());
 
-        return dialog.getUrl().toUrlString();
+            if (!owner->isVisible())
+                return;
+
+            auto* dialog = new DbAndroidPathDialog(this, owner);
+            dialog->setUrl(url);
+            ready(dialog, [dialog] { return dialog->getUrl().toUrlString(); });
+        };
+
+        if (!isAdbValid() || (url.isValid() && url.getMode() == DbAndroidMode::NETWORK))
+        {
+            openBrowser(QString());
+            return;
+        }
+
+        connect(adbManager, &AdbManager::deviceScanFinished, owner, openBrowser, Qt::SingleShotConnection);
+        adbManager->requestDeviceScan();
     };
+    customBrowseOpt.defaultValue = QVariant::fromValue(browse);
     options << customBrowseOpt;
 
     DbPluginOption optPass;
@@ -118,8 +136,6 @@ bool DbAndroid::init()
 {
     SQLS_INIT_RESOURCE(dbandroid);
 
-    qRegisterMetaType<QList<AdbManager::Device>>("QList<Device>");
-
     connect(this, SIGNAL(adbReady(bool)), this, SLOT(handleValidAdb(bool)));
     connect(this, SIGNAL(invalidAdb()), this, SLOT(handleInvalidAdb()));
     connect(MAINWINDOW->getStatusField(), SIGNAL(linkActivated(QString)), this, SLOT(statusFieldLinkClicked(QString)));
@@ -127,19 +143,22 @@ bool DbAndroid::init()
     connect(ICONMANAGER, SIGNAL(rescannedFor(QString)), this, SLOT(createAarAction(QString)));
 
     connectionFactory = new DbAndroidConnectionFactory(this);
+    adbPath = cfg.DbAndroid.AdbPath.get();
 
     adbManager = new AdbManager(this);
     connect(adbManager, SIGNAL(deviceListChanged(QStringList)), this, SLOT(deviceListChanged()));
 
     if (adbManager->testCurrentAdb())
     {
-        qDebug() << "Using ADB binary:" << cfg.DbAndroid.AdbPath.get();
+        qDebug() << "Using ADB binary:" << getCurrentAdb();
         adbValid = true;
-        adbManager->getDevices(true);
+        adbManager->requestDeviceScan();
         showAarMessage();
     }
     else
-        runInThread([=, this]{ initAdb(); });
+    {
+        initAdb();
+    }
 
     return true;
 }
@@ -149,6 +168,9 @@ void DbAndroid::deinit()
     if (aarAction)
         MAINWINDOW->getToolsMenu()->removeAction(aarAction);
 
+    safe_delete(adbInitWatcher);
+    dialogThreadPool.waitForDone();
+    adbValid = false;
     safe_delete(aarAction);
     safe_delete(connectionFactory);
     safe_delete(adbManager);
@@ -157,21 +179,39 @@ void DbAndroid::deinit()
 
 QString DbAndroid::getCurrentAdb()
 {
-    return cfg.DbAndroid.AdbPath.get();
+    QMutexLocker lock(&adbPathMutex);
+    return adbPath;
+}
+
+void DbAndroid::setCurrentAdb(const QString& path)
+{
+    {
+        QMutexLocker lock(&adbPathMutex);
+        adbPath = path;
+    }
+    cfg.DbAndroid.AdbPath.set(path);
 }
 
 void DbAndroid::initAdb()
 {
-    QString adbPath = adbManager->findAdb();
-    if (!adbPath.isEmpty())
+    adbInitWatcher = new QFutureWatcher<QString>(this);
+    connect(adbInitWatcher, &QFutureWatcher<QString>::finished, this, [this]
     {
-        cfg.DbAndroid.AdbPath.set(adbPath);
-        qDebug() << "Found ADB binary:" << cfg.DbAndroid.AdbPath.get();
-        emit adbReady(true);
-        return;
-    }
+        const QString path = adbInitWatcher->result();
+        adbInitWatcher->deleteLater();
+        adbInitWatcher = nullptr;
 
-    emit invalidAdb();
+        if (path.isEmpty())
+        {
+            emit invalidAdb();
+            return;
+        }
+
+        setCurrentAdb(path);
+        qDebug() << "Found ADB binary:" << path;
+        emit adbReady(true);
+    });
+    adbInitWatcher->setFuture(QtConcurrent::run(&dialogThreadPool, &AdbManager::findAdb, adbManager));
 }
 
 QString DbAndroid::askForAdbPath()
@@ -202,9 +242,15 @@ DbAndroidConnectionFactory*DbAndroid::getConnectionFactory() const
     return connectionFactory;
 }
 
+QThreadPool* DbAndroid::getDialogThreadPool() const
+{
+    return &dialogThreadPool;
+}
+
 void DbAndroid::handleValidAdb(bool showMessage)
 {
     adbValid = true;
+    adbManager->requestDeviceScan();
     if (showMessage)
         notifyInfo(tr("Using Android Debug Bridge: %1").arg(cfg.DbAndroid.AdbPath.get()));
 
@@ -244,7 +290,7 @@ void DbAndroid::statusFieldLinkClicked(const QString& link)
         {
             if (adbManager->testAdb(file))
             {
-                cfg.DbAndroid.AdbPath.set(file);
+                setCurrentAdb(file);
                 emit adbReady(true);
                 return;
             }

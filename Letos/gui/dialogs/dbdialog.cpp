@@ -13,6 +13,7 @@
 #include "sqleditor.h"
 #include "db/sqlquery.h"
 #include "common/passwordtogglehelper.h"
+#include "common/widgetcover.h"
 #include <QDateTimeEdit>
 #include <QSpinBox>
 #include <QDebug>
@@ -21,6 +22,7 @@
 #include <QComboBox>
 #include <QTimer>
 #include <QMimeData>
+#include <QPointer>
 #include <QDir>
 
 DbDialog::DbDialog(Mode mode, QWidget *parent) :
@@ -55,7 +57,7 @@ void DbDialog::dragEnterEvent(QDragEnterEvent* e)
 
 void DbDialog::dropEvent(QDropEvent* e)
 {
-    if (!e->isAccepted() && e->mimeData()->hasUrls())
+    if (!browseCoverTimer && !e->isAccepted() && e->mimeData()->hasUrls())
     {
         setPath(e->mimeData()->urls().first().toLocalFile());
         e->accept();
@@ -193,6 +195,7 @@ void DbDialog::updateOptions()
     }
 
     customBrowseHandler = nullptr;
+    asyncCustomBrowseHandler = nullptr;
     ui->pathGroup->setTitle(tr("File"));
     ui->existingDatabaseRadio->setVisible(true);
     ui->existingDatabaseRadio->setChecked(!createMode);
@@ -231,7 +234,7 @@ void DbDialog::updateOptions()
 
 void DbDialog::addOption(const DbPluginOption& option, int& row)
 {
-    if (option.type == DbPluginOption::CUSTOM_PATH_BROWSE)
+    if (option.type == DbPluginOption::CUSTOM_PATH_BROWSE || option.type == DbPluginOption::ASYNC_CUSTOM_PATH_BROWSE)
     {
         // This option does not add any editor, but has it's own label for path edit.
         row--;
@@ -244,7 +247,10 @@ void DbDialog::addOption(const DbPluginOption& option, int& row)
         if (!option.toolTip.isEmpty())
             ui->browseOpenButton->setToolTip(option.toolTip);
 
-        customBrowseHandler = option.customBrowseHandler;
+        if (option.type == DbPluginOption::CUSTOM_PATH_BROWSE)
+            customBrowseHandler = option.customBrowseHandler;
+        else
+            asyncCustomBrowseHandler = option.defaultValue.value<DbPluginOption::AsyncCustomBrowseHandler>();
         return;
     }
 
@@ -386,6 +392,7 @@ QWidget *DbDialog::getEditor(const DbPluginOption& opt, QWidget*& editorHelper)
             break;
         }
         case DbPluginOption::CUSTOM_PATH_BROWSE:
+        case DbPluginOption::ASYNC_CUSTOM_PATH_BROWSE:
             return nullptr; // should not happen ever, asserted one stack level before
         default:
             // TODO plugin based handling of custom editors
@@ -440,6 +447,7 @@ QVariant DbDialog::getValueFrom(DbPluginOption::Type type, QWidget *editor)
             break;
         }
         case DbPluginOption::CUSTOM_PATH_BROWSE:
+        case DbPluginOption::ASYNC_CUSTOM_PATH_BROWSE:
             break; // should not happen ever
         default:
             // TODO plugin based handling of custom editors
@@ -486,6 +494,7 @@ void DbDialog::setValueFor(DbPluginOption::Type type, QWidget *editor, const QVa
             break;
         }
         case DbPluginOption::CUSTOM_PATH_BROWSE:
+        case DbPluginOption::ASYNC_CUSTOM_PATH_BROWSE:
             break; // should not happen ever
         default:
             qWarning() << "Unhandled DbDialog option to set value.";
@@ -651,7 +660,7 @@ bool DbDialog::validate()
 
 void DbDialog::updateState()
 {
-    ui->buttonBox->button(QDialogButtonBox::Ok)->setEnabled(validate());
+    ui->buttonBox->button(QDialogButtonBox::Ok)->setEnabled(!browseCoverTimer && validate());
 }
 
 void DbDialog::updateNameLink()
@@ -761,7 +770,7 @@ void DbDialog::fileChanged(const QString &arg1)
     updateType();
     propertyChanged();
 
-    if (!customBrowseHandler)
+    if (!customBrowseHandler && !asyncCustomBrowseHandler)
     {
         QString path = getPath();
         if (!path.isEmpty())
@@ -775,12 +784,81 @@ void DbDialog::fileChanged(const QString &arg1)
     }
 }
 
+void DbDialog::setBrowsePending(bool pending)
+{
+    if (!pending)
+    {
+        delete browseCoverTimer;
+        browseCoverTimer = nullptr;
+        browseCover->hide();
+    }
+
+    ui->typeGroup->setEnabled(!pending);
+    ui->pathGroup->setEnabled(!pending);
+    ui->nameGroup->setEnabled(!pending);
+    ui->optionsGroup->setEnabled(!pending);
+    ui->testConnButton->setEnabled(!pending);
+    updateState();
+}
+
 void DbDialog::browseClicked()
 {
+    if (browseCoverTimer)
+        return;
+
+    if (asyncCustomBrowseHandler)
+    {
+        if (!browseCover)
+        {
+            browseCover = new WidgetCover(this);
+            browseCover->initWithInterruptContainer(ui->buttonBox->button(QDialogButtonBox::Cancel)->text());
+            connect(browseCover, &WidgetCover::cancelClicked, this, &QDialog::reject);
+            connect(this, &QDialog::finished, this, [this]
+            {
+                if (browseCoverTimer)
+                    setBrowsePending(false);
+            });
+        }
+
+        browseCoverTimer = new QTimer(this);
+        browseCoverTimer->setSingleShot(true);
+        browseCoverTimer->setTimerType(Qt::PreciseTimer);
+        connect(browseCoverTimer, &QTimer::timeout, browseCover, &WidgetCover::show);
+        browseCoverTimer->start(50);
+        setBrowsePending(true);
+
+        QPointer<QTimer> request(browseCoverTimer);
+        auto handler = asyncCustomBrowseHandler;
+        handler(getPath(), this, [this, request](QDialog* browser, std::function<QString()> selectedPath)
+        {
+            if (!request || !isVisible())
+            {
+                if (browser)
+                    browser->deleteLater();
+                return;
+            }
+
+            setBrowsePending(false);
+            if (!browser)
+                return;
+
+            browser->setAttribute(Qt::WA_DeleteOnClose);
+            connect(browser, &QDialog::accepted, this, [this, selectedPath]
+            {
+                setPath(selectedPath());
+                updateState();
+            });
+            browser->open();
+        });
+        return;
+    }
+
     if (customBrowseHandler)
     {
-        QString newUrl = customBrowseHandler(getPath());
-        if (!newUrl.isNull())
+        auto handler = customBrowseHandler;
+        const QPointer<DbDialog> guard(this);
+        const QString newUrl = handler(getPath());
+        if (guard && !newUrl.isNull())
         {
             setPath(newUrl);
             updateState();
@@ -868,6 +946,9 @@ void DbDialog::toggleNameEdit()
 
 void DbDialog::accept()
 {
+    if (browseCoverTimer)
+        return;
+
     QString name = getName();
     QString path = getPath();
     QHash<QString, QVariant> options = collectOptions();

@@ -141,21 +141,18 @@
      </property>
      <layout class="QHBoxLayout" name="horizontalLayout_2">
       <item>
-       <widget class="QComboBox" name="appCombo"/>
-      </item>
-      <item>
-       <widget class="QLineEdit" name="appFilterEdit">
-        <property name="maximumSize">
-         <size>
-          <width>100</width>
-          <height>16777215</height>
-         </size>
+       <widget class="QComboBox" name="appCombo">
+        <property name="editable">
+         <bool>true</bool>
         </property>
         <property name="placeholderText">
          <string>Filter</string>
         </property>
-        <property name="clearButtonEnabled">
-         <bool>true</bool>
+        <property name="insertPolicy">
+         <enum>QComboBox::NoInsert</enum>
+        </property>
+        <property name="sizeAdjustPolicy">
+         <enum>QComboBox::AdjustToMinimumContentsLengthWithIcon</enum>
         </property>
        </widget>
       </item>

@@ -3,6 +3,9 @@
 
 #include <QString>
 #include <QVariant>
+#include <functional>
+
+class QDialog;
 
 /**
  * @brief Database plugin connection options.
@@ -26,10 +29,12 @@
  */
 struct DbPluginOption
 {
-    /**
-     * @brief Handler for custom path browser implemented by the plugin.
-     */
-    typedef std::function<QString(const QString&)> CustomBrowseHandler;
+    using CustomBrowseHandler = std::function<QString(const QString&)>;
+
+    // The handler calls ready on the GUI thread with a dialog parented to the
+    // owner and a getter for its accepted path. A null dialog ends the request.
+    using CustomBrowseReady = std::function<void(QDialog*, std::function<QString()>)>;
+    using AsyncCustomBrowseHandler = std::function<void(const QString&, QDialog*, CustomBrowseReady)>;
 
     /**
      * @brief Option data type
@@ -47,6 +52,7 @@ struct DbPluginOption
         CHOICE = 6, /**< QComboBox will be added */
         CUSTOM_PATH_BROWSE = 7, /**< File path browse button will be handled by the plugin. No additional editor will be added. */
         SQL = 8, /**< SqlEditor will be added. */
+        ASYNC_CUSTOM_PATH_BROWSE = 9, /**< The async browse handler is stored in defaultValue. */
     };
 
     /**
@@ -81,7 +87,7 @@ struct DbPluginOption
     QMap<QString, QVariant> choiceDataValues;
 
     /**
-     * @brief Default value to be set in the editor widget.
+     * @brief Default editor value, or AsyncCustomBrowseHandler for ASYNC_CUSTOM_PATH_BROWSE.
      */
     QVariant defaultValue;
 

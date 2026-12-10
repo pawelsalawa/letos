@@ -19,12 +19,11 @@ class DbAndroidJsonConnection : public DbAndroidConnection
         DbAndroidJsonConnection(DbAndroid* plugin, QObject *parent = 0);
         ~DbAndroidJsonConnection();
 
-        bool connectToAndroid(const DbAndroidUrl& url);
         void disconnectFromAndroid();
         bool isConnected() const;
         QByteArray send(const QByteArray& data);
         QString getDbName() const;
-        QStringList getDbList();
+        QStringList getDbList(const QDeadlineTimer& deadline);
         QStringList getAppList();
         bool isAppOkay() const;
         bool deleteDatabase(const QString& dbName);
@@ -32,11 +31,12 @@ class DbAndroidJsonConnection : public DbAndroidConnection
 
     private:
         QJsonDocument wrapQueryInJson(const QString& query);
-        bool connectToNetwork();
-        bool connectToDevice();
-        bool connectToTcp(const QString& ip, int port);
+        bool connectInternal(const DbAndroidUrl& url, const QDeadlineTimer& deadline) override;
+        bool connectToDevice(const QDeadlineTimer& deadline);
+        bool connectToTcp(const QString& ip, int port, const QDeadlineTimer& deadline);
         void cleanUp();
-        QByteArray sendBytes(const QByteArray& data);
+        QByteArray send(const QByteArray& data, const QDeadlineTimer& deadline);
+        QByteArray sendBytes(const QByteArray& data, const QDeadlineTimer& deadline = QDeadlineTimer::Forever);
         void handleSocketError();
         void handleConnectionFailed();
         QStringList handleDbListResult(const QByteArray& results);

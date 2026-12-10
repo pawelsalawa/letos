@@ -1,6 +1,7 @@
 find_package(Qt6 REQUIRED COMPONENTS Core Test)
 
 add_subdirectory(TestUtils)
+add_subdirectory(DbListModelTest)
 add_subdirectory(CompletionHelperTest)
 add_subdirectory(SelectResolverTest)
 add_subdirectory(ParserTest)

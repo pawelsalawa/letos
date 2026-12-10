@@ -1067,7 +1067,7 @@
     <name>ConfigDialog</name>
     <message>
       <location filename="../dialogs/configdialog.ui" line="14"/>
-      <location filename="../dialogs/configdialog.ui" line="3257"/>
+      <location filename="../dialogs/configdialog.ui" line="3279"/>
       <source>Configuration</source>
       <translation>配置</translation>
     </message>
@@ -1815,7 +1815,7 @@
     </message>
     <message>
       <location filename="../dialogs/configdialog.ui" line="2562"/>
-      <location filename="../dialogs/configdialog.ui" line="3247"/>
+      <location filename="../dialogs/configdialog.ui" line="3269"/>
       <source>Language</source>
       <translation>语言</translation>
     </message>
@@ -1907,18 +1907,18 @@
       <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;以默认大小的百分比表示。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="2971"/>
+      <location filename="../dialogs/configdialog.ui" line="2993"/>
       <source>Hide built-in plugins</source>
       <translation>隐藏内置插件</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3000"/>
+      <location filename="../dialogs/configdialog.ui" line="3022"/>
       <source>Current style:</source>
       <translation>当前风格：</translation>
     </message>
     <message>
       <location filename="../dialogs/configdialog.ui" line="2755"/>
-      <location filename="../dialogs/configdialog.ui" line="3017"/>
+      <location filename="../dialogs/configdialog.ui" line="3039"/>
       <source>Preview</source>
       <translation>预览</translation>
     </message>
@@ -1938,47 +1938,62 @@
       <translation>&quot;窗口列表&quot; 在 &quot;视图&quot;</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3027"/>
+      <location filename="../dialogs/configdialog.ui" line="2869"/>
+      <source>Window list</source>
+      <translation type="unfinished">Window list</translation>
+    </message>
+    <message>
+      <location filename="../dialogs/configdialog.ui" line="2875"/>
+      <source>&lt;p&gt;When there are more windows open than fit in a single row of the window list, buttons of remaining windows are placed in additional rows (or columns, if the window list is placed vertically), instead of being hidden behind the overflow arrow.&lt;/p&gt;</source>
+      <translation type="unfinished">&lt;p&gt;When there are more windows open than fit in a single row of the window list, buttons of remaining windows are placed in additional rows (or columns, if the window list is placed vertically), instead of being hidden behind the overflow arrow.&lt;/p&gt;</translation>
+    </message>
+    <message>
+      <location filename="../dialogs/configdialog.ui" line="2878"/>
+      <source>Wrap window list into multiple rows</source>
+      <translation type="unfinished">Wrap window list into multiple rows</translation>
+    </message>
+    <message>
+      <location filename="../dialogs/configdialog.ui" line="3049"/>
       <source>Enabled</source>
       <translation>已启用</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3203"/>
+      <location filename="../dialogs/configdialog.ui" line="3225"/>
       <source>Disabled</source>
       <translation>已禁用</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3252"/>
+      <location filename="../dialogs/configdialog.ui" line="3274"/>
       <source>Active formatter plugin</source>
       <translation>启用格式化插件</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3290"/>
+      <location filename="../dialogs/configdialog.ui" line="3312"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Tip:&lt;/span&gt; In addition to the settings available here, font sizes can also be adjusted dynamically in most interface elements by holding &lt;span style=&quot; font-weight:700;&quot;&gt;Ctrl&lt;/span&gt; and scrolling the &lt;span style=&quot; font-weight:700;&quot;&gt;mouse wheel&lt;/span&gt; over the element whose font size you want to change.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
       <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;提示：&lt;/span&gt; 除了此处提供的设置外，您还可以通过按住 &lt;span style=&quot; font-weight:700;&quot;&gt;Ctrl&lt;/span&gt; 并滚动 &lt;span style=&quot; font-weight:700;&quot;&gt;鼠标滚轮&lt;/span&gt; 在要更改字体大小的元素上，动态调整大多数界面元素的字体大小。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3309"/>
+      <location filename="../dialogs/configdialog.ui" line="3331"/>
       <source>SQL editor font</source>
       <translation>SQL 编辑器字体</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3325"/>
+      <location filename="../dialogs/configdialog.ui" line="3347"/>
       <source>Database list font</source>
       <translation>数据库列表字体</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3341"/>
+      <location filename="../dialogs/configdialog.ui" line="3363"/>
       <source>Database list additional label font</source>
       <translation>数据库列表额外信息字体</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3357"/>
+      <location filename="../dialogs/configdialog.ui" line="3379"/>
       <source>Data view font</source>
       <translation>数据视图字体</translation>
     </message>
     <message>
-      <location filename="../dialogs/configdialog.ui" line="3373"/>
+      <location filename="../dialogs/configdialog.ui" line="3395"/>
       <source>Status field font</source>
       <translation>状态栏字体</translation>
     </message>
@@ -2685,7 +2700,7 @@ Browsing other pages will be possible after the row counting is done.</source>
       <translation>数据库</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2566"/>
+      <location filename="../dbtree/dbtree.cpp" line="2571"/>
       <source>Filter by name</source>
       <translation>按名称过滤</translation>
     </message>
@@ -2936,7 +2951,7 @@ Browsing other pages will be possible after the row counting is done.</source>
     </message>
     <message>
       <location filename="../dbtree/dbtree.cpp" line="191"/>
-      <location filename="../dbtree/dbtree.cpp" line="1948"/>
+      <location filename="../dbtree/dbtree.cpp" line="1953"/>
       <source>Erase table data</source>
       <translation>擦除表数据</translation>
     </message>
@@ -3008,134 +3023,134 @@ Browsing other pages will be possible after the row counting is done.</source>
       <translation>名称 %1 在分组 %2 中已存在。</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1375"/>
+      <location filename="../dbtree/dbtree.cpp" line="1380"/>
       <source>Delete group</source>
       <translation>删除分组</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1376"/>
+      <location filename="../dbtree/dbtree.cpp" line="1381"/>
       <source>Are you sure you want to delete groups: %1?
 All objects from these groups will be moved to respective parent groups.</source>
       <translation>您确定要删除组：%1 吗？
 这些组中的所有对象都将被移动到各自的父组。</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1508"/>
+      <location filename="../dbtree/dbtree.cpp" line="1513"/>
       <source>Are you sure you want to remove database &apos;%1&apos; from the list?</source>
       <translation>确定要移除数据库 %1 吗？</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1516"/>
+      <location filename="../dbtree/dbtree.cpp" line="1521"/>
       <source>Are you sure you want to remove following databases from the list:
 %1</source>
       <translation>确定要从列表中移除下列数据库吗：
 %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1518"/>
+      <location filename="../dbtree/dbtree.cpp" line="1523"/>
       <source>Remove database</source>
       <translation>移除数据库</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1573"/>
-      <location filename="../dbtree/dbtree.cpp" line="1778"/>
+      <location filename="../dbtree/dbtree.cpp" line="1578"/>
+      <location filename="../dbtree/dbtree.cpp" line="1783"/>
       <source>Cannot import, because no import plugin is loaded.</source>
       <translation>无法导入，没有加载导入插件。</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1593"/>
-      <location filename="../dbtree/dbtree.cpp" line="1753"/>
-      <location filename="../dbtree/dbtree.cpp" line="1823"/>
+      <location filename="../dbtree/dbtree.cpp" line="1598"/>
+      <location filename="../dbtree/dbtree.cpp" line="1758"/>
+      <location filename="../dbtree/dbtree.cpp" line="1828"/>
       <source>Cannot export, because no export plugin is loaded.</source>
       <translation>无法导出，没有加载导出插件。</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1869"/>
+      <location filename="../dbtree/dbtree.cpp" line="1874"/>
       <source>Vacuum (%1)</source>
       <translation>释放空闲占用（VACUUM）(%1)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1883"/>
+      <location filename="../dbtree/dbtree.cpp" line="1888"/>
       <source>Integrity check (%1)</source>
       <translation>完整性检查（%1）</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1919"/>
+      <location filename="../dbtree/dbtree.cpp" line="1924"/>
       <source>Reset autoincrement</source>
       <translation>重置自动递增</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1919"/>
+      <location filename="../dbtree/dbtree.cpp" line="1924"/>
       <source>Are you sure you want to reset autoincrement value for table &apos;%1&apos;?</source>
       <translation>您确定要重置表“%1”的自动递增值吗？</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1926"/>
+      <location filename="../dbtree/dbtree.cpp" line="1931"/>
       <source>An error occurred while trying to reset autoincrement value for table &apos;%1&apos;: %2</source>
       <translation>重置表“%1”的自动递增值时出错：%2</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1928"/>
+      <location filename="../dbtree/dbtree.cpp" line="1933"/>
       <source>Autoincrement value for table &apos;%1&apos; has been reset successfully.</source>
       <translation>成功重置表“%1”的自动递增值。</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1948"/>
+      <location filename="../dbtree/dbtree.cpp" line="1953"/>
       <source>Are you sure you want to delete all data from table(s): %1?</source>
       <translation>您确定要删除表 %1 的所有数据吗？</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1960"/>
+      <location filename="../dbtree/dbtree.cpp" line="1965"/>
       <source>An error occurred while trying to delete data from table &apos;%1&apos;: %2</source>
       <translation>删除表“%1”中的数据时出错：%2</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1964"/>
+      <location filename="../dbtree/dbtree.cpp" line="1969"/>
       <source>All data has been deleted for table &apos;%1&apos;.</source>
       <translation>表“%1”中的全部数据已被删除。</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2103"/>
+      <location filename="../dbtree/dbtree.cpp" line="2108"/>
       <source>Following objects will be deleted: %1.</source>
       <translation>下列对象将被删除：%1。</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2106"/>
+      <location filename="../dbtree/dbtree.cpp" line="2111"/>
       <source>Following databases will be removed from list: %1.</source>
       <translation>下列数据库将从列表中移除：%1。</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2109"/>
+      <location filename="../dbtree/dbtree.cpp" line="2114"/>
       <source>Remainig objects from deleted group will be moved in place where the group used to be.</source>
       <translation>已删除分组中的剩余对象将被移开。</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2111"/>
+      <location filename="../dbtree/dbtree.cpp" line="2116"/>
       <source>%1&lt;br&gt;&lt;br&gt;Are you sure you want to continue?</source>
       <translation>%1&lt;br&gt;&lt;br&gt;确定继续？</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2113"/>
+      <location filename="../dbtree/dbtree.cpp" line="2118"/>
       <source>Delete objects</source>
       <translation>删除对象</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2294"/>
+      <location filename="../dbtree/dbtree.cpp" line="2299"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;List sync enabled.&lt;/p&gt;&lt;p&gt;Click to disable.&lt;/p&gt;&lt;p&gt;The list follows the active window and automatically selects and reveals the corresponding database object.&lt;/p&gt;&lt;/body&gt;&lt;/html</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;列表同步已启用。&lt;/p&gt;&lt;p&gt;单击以禁用。&lt;/p&gt;&lt;p&gt;该列表会跟随活动窗口，并自动选择和显示对应的数据库对象。&lt;/p&gt;&lt;/body&gt;&lt;/html</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2309"/>
+      <location filename="../dbtree/dbtree.cpp" line="2314"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;List sync disabled.&lt;/p&gt;&lt;p&gt;Click to enable.&lt;/p&gt;&lt;p&gt;When enabled, the object tree will follow the active editor and automatically select the corresponding database object.&lt;/p&gt;&lt;/body&gt;&lt;/html</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;列表同步已禁用。&lt;/p&gt;&lt;p&gt;单击以启用。&lt;/p&gt;&lt;p&gt;启用后，对象树将跟随活动编辑器，并自动选择对应的数据库对象。&lt;/p&gt;&lt;/body&gt;&lt;/html</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2592"/>
+      <location filename="../dbtree/dbtree.cpp" line="2597"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;Connected.&lt;/p&gt;&lt;p&gt;Click here to disconnect, or middle-click on the database.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;已连接。.&lt;/p&gt;&lt;p&gt;点击此处断开连接，或单击数据库的鼠标中键。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2600"/>
+      <location filename="../dbtree/dbtree.cpp" line="2605"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;Disconnected.&lt;/p&gt;&lt;p&gt;Click here to connect, or double-click on the database.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;已断开连接。.&lt;/p&gt;&lt;p&gt;点击此处连接，或双击数据库。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -3170,148 +3185,148 @@ All objects from these groups will be moved to respective parent groups.</source
   <context>
     <name>DbTreeModel</name>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="494"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="500"/>
       <source>Database: %1</source>
       <comment>dbtree tooltip</comment>
       <translation>数据库：%1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="495"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="501"/>
       <source>URI:</source>
       <comment>dbtree tooltip</comment>
       <translation>URI：</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="499"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="505"/>
       <source>Format:</source>
       <comment>dbtree tooltip</comment>
       <translation>格式：</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="502"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="508"/>
       <source>File size:</source>
       <comment>dbtree tooltip</comment>
       <translation>文件大小：</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="505"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="511"/>
       <source>Encoding:</source>
       <comment>dbtree tooltip</comment>
       <translation>编码：</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="510"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="516"/>
       <source>Error:</source>
       <comment>dbtree tooltip</comment>
       <translation>错误：</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="514"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="520"/>
       <source>Double-click to edit this database</source>
       <comment>dbtree tooltip</comment>
       <translation>双击编辑此数据库</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="516"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="522"/>
       <source>Double-click to connect to this database</source>
       <comment>dbtree tooltip</comment>
       <translation>双击以连接到此数据库</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="526"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="532"/>
       <source>Table : %1</source>
       <comment>dbtree tooltip</comment>
       <translation>表：%1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="549"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="555"/>
       <source>Columns (%1):</source>
       <comment>dbtree tooltip</comment>
       <translation>列（%1）</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="552"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="558"/>
       <source>Indexes (%1):</source>
       <comment>dbtree tooltip</comment>
       <translation>索引（%1）</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="555"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="561"/>
       <source>Triggers (%1):</source>
       <comment>dbtree tooltip</comment>
       <translation>触发器（%1）</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1343"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1349"/>
       <source>Copy</source>
       <translation>复制</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1344"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1350"/>
       <source>Move</source>
       <translation>移动</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1346"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1352"/>
       <source>Include data</source>
       <translation>包含数据</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1347"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1353"/>
       <source>Include indexes</source>
       <translation>包含索引</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1348"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1354"/>
       <source>Include triggers</source>
       <translation>包含触发器</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1350"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1356"/>
       <source>Abort</source>
       <translation>中止</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1409"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1415"/>
       <source>Could not add dropped database file &apos;%1&apos; automatically. Manual setup is necessary.</source>
       <translation>无法自动添加拖放的数据库文件 &apos;%1&apos;。需要手动设置。</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1488"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1494"/>
       <source>Referenced tables</source>
       <translation>引用的表</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1489"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1495"/>
       <source>Do you want to include following referenced tables as well:
 %1</source>
       <translation>是否要包含以下引用的表：
 %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1498"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1504"/>
       <source>Name conflict</source>
       <translation>名称冲突</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1499"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1505"/>
       <source>Following object already exists in the target database.
 Please enter new, unique name, or press &apos;%1&apos; to abort the operation:</source>
       <translation>下列对象已存在于目标数据库。
 请输入一个新的不重复的名称，或按下 &apos;%1&apos; 中止操作：</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1512"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1518"/>
       <source>SQL statements conversion</source>
       <translation>SQL 语句转换</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1520"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1526"/>
       <source>Following error occurred while converting SQL statements to the target SQLite version:</source>
       <translation>将 SQL 语句转换为目标 SQLite 版本时发生以下错误：</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1521"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1527"/>
       <source>Would you like to ignore those errors and proceed?</source>
       <translation>是否忽略错误并继续？</translation>
     </message>
@@ -6706,7 +6721,7 @@ find next</source>
     <message>
       <location filename="../dialogs/settingsexportdialog.ui" line="20"/>
       <location filename="../dialogs/settingsexportdialog.ui" line="32"/>
-      <location filename="../dialogs/settingsexportdialog.cpp" line="24"/>
+      <location filename="../dialogs/settingsexportdialog.cpp" line="29"/>
       <source>Output JSON file</source>
       <translation>输出 JSON 文件</translation>
     </message>
@@ -7182,117 +7197,117 @@ find next</source>
   <context>
     <name>SqlQueryModel</name>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="93"/>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="724"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="97"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="728"/>
       <source>Only one query can be executed simultaneously.</source>
       <translation>只允许同时执行一条查询。</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="111"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="115"/>
       <source>Cannot execute query on undefined or invalid database.</source>
       <translation>无法执行语句，因为数据库无效或未定义。</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="118"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="122"/>
       <source>Cannot execute empty query.</source>
       <translation>无法执行空的查询。</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="126"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="130"/>
       <source>Uncommitted data</source>
       <translation>未提交的数据</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="127"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="131"/>
       <source>There are uncommitted data changes. Do you want to proceed anyway? All uncommitted changes will be lost.</source>
       <translation>存在未提交的数据更改。是否仍要继续？所有未提交的更改都将丢失。</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="599"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="603"/>
       <source>Cannot commit the data for a cell that refers to the already closed database.</source>
       <translation>无法从单元格中加载数据，因为它引用了已经被关闭的数据库。</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="619"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="623"/>
       <source>Could not begin transaction on the database. Details: %1</source>
       <translation>无法在此数据库上开始事务。详细信息：%1</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="652"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="656"/>
       <source>An error occurred while committing the transaction: %1</source>
       <translation>在提交事务时发生错误：%1</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="685"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="689"/>
       <source>An error occurred while rolling back the transaction: %1</source>
       <translation>在回滚事务时发生错误：%1</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="897"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="901"/>
       <source>Tried to commit a cell which is not editable (yet modified and waiting for commit)! This is a bug. Please report it.</source>
       <translation>尝试提交不可编辑的单元格！（本应该无法编辑）这是一个错误，请报告。</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="923"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="927"/>
       <source>An error occurred while committing the data: %1</source>
       <translation>在提交数据时发生错误：%1</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="1057"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="1061"/>
       <source>Number of rows per page was decreased to %1 due to number of columns (%2) in the data view.</source>
       <translation>数据视图中，已因列数（%2）将每页行数减小（%1）。</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="1466"/>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="1482"/>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="1531"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="1470"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="1486"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="1535"/>
       <source>Error while executing SQL query on database &apos;%1&apos;: %2</source>
       <translation>在数据库“%1”执行 SQL 查询时发生错误：%2</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="1528"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="1532"/>
       <source>Error while loading query results: %1</source>
       <translation>在加载查询结果时出错：%1</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2022"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2024"/>
       <source>Insert multiple rows</source>
       <translation>插入多行</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2022"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2024"/>
       <source>Number of rows to insert:</source>
       <translation>要插入的行数：</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2079"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2081"/>
       <source>Delete rows</source>
       <translation>删除行</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2080"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2082"/>
       <source>You&apos;re about to delete newly inserted rows that are not committed yet. Row numbers: %1
 Such deletion will be permanent. Are you sure you want to delete them?</source>
       <translation>您即将删除未提交的新插入的行。行数：%1
 删除不能撤销，确定删除吗？</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2207"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2209"/>
       <source>Single-click sorts by the column.&lt;br&gt;Alt+click selects data in the column.</source>
       <translation>单击按列排序。&lt;br&gt;按住 Alt 键并单击选择列中的数据。</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2209"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2211"/>
       <source>Single-click selects data in the column.&lt;br&gt;Double-click sorts by the column.</source>
       <translation>单击选中该列中的数据。&lt;br&gt;双击按该列排序。</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2214"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2216"/>
       <source>Middle-click resets sorting.</source>
       <translation>单击鼠标中键可重置排序。</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2215"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2217"/>
       <source>More options are available in the context menu.</source>
       <translation>上下文菜单中提供了更多选项。</translation>
     </message>
@@ -8430,6 +8445,14 @@ Do you want to commit the structure, or do you want to go back to the structure 
       <location filename="../windows/tablewindow.cpp" line="1824"/>
       <source>Table window &quot;%1&quot; has uncommitted structure modifications.</source>
       <translation>表窗口“%1”有未提交的结构更改。</translation>
+    </message>
+  </context>
+  <context>
+    <name>TaskBar</name>
+    <message>
+      <location filename="../taskbar.cpp" line="519"/>
+      <source>Wrap window list into multiple rows</source>
+      <translation type="unfinished">Wrap window list into multiple rows</translation>
     </message>
   </context>
   <context>

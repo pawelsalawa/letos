@@ -18,43 +18,43 @@
 <context>
     <name>ChainExecutor</name>
     <message>
-        <location filename="../db/chainexecutor.cpp" line="38"/>
+        <location filename="../db/chainexecutor.cpp" line="44"/>
         <source>The database for executing queries was not defined.</source>
         <comment>chain executor</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../db/chainexecutor.cpp" line="45"/>
+        <location filename="../db/chainexecutor.cpp" line="51"/>
         <source>The database for executing queries was not open.</source>
         <comment>chain executor</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../db/chainexecutor.cpp" line="58"/>
+        <location filename="../db/chainexecutor.cpp" line="64"/>
         <source>Could not disable foreign keys in the database. Details: %1</source>
         <comment>chain executor</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../db/chainexecutor.cpp" line="73"/>
+        <location filename="../db/chainexecutor.cpp" line="79"/>
         <source>Could not switch to legacy ALTER RENAME behavior in the database. Details: %1</source>
         <comment>chain executor</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../db/chainexecutor.cpp" line="82"/>
+        <location filename="../db/chainexecutor.cpp" line="88"/>
         <source>Could not start a database transaction. Details: %1</source>
         <comment>chain executor</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../db/chainexecutor.cpp" line="112"/>
+        <location filename="../db/chainexecutor.cpp" line="118"/>
         <source>Interrupted</source>
         <comment>chain executor</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../db/chainexecutor.cpp" line="180"/>
+        <location filename="../db/chainexecutor.cpp" line="186"/>
         <source>Could not commit a database transaction. Details: %1</source>
         <comment>chain executor</comment>
         <translation type="unfinished"></translation>
@@ -890,23 +890,23 @@ Tables, indexes, triggers and views copied to database %3 will remain.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../db/abstractdb3.h" line="480"/>
+        <location filename="../db/abstractdb3.h" line="482"/>
         <source>Could not open database: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../db/abstractdb3.h" line="1388"/>
+        <location filename="../db/abstractdb3.h" line="1408"/>
         <source>Result set expired or no row available.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../db/abstractdb3.h" line="372"/>
-        <location filename="../db/abstractdb3.h" line="376"/>
+        <location filename="../db/abstractdb3.h" line="374"/>
+        <location filename="../db/abstractdb3.h" line="378"/>
         <source>Could not load extension %1: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../db/abstractdb3.h" line="504"/>
+        <location filename="../db/abstractdb3.h" line="506"/>
         <source>Could not close database: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1110,28 +1110,28 @@ The view will remain as it is.</source>
 <context>
     <name>QueryExecutor</name>
     <message>
-        <location filename="../db/queryexecutor.cpp" line="207"/>
+        <location filename="../db/queryexecutor.cpp" line="206"/>
         <source>Execution interrupted.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../db/queryexecutor.cpp" line="249"/>
+        <location filename="../db/queryexecutor.cpp" line="256"/>
         <source>Database is not open.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../db/queryexecutor.cpp" line="258"/>
+        <location filename="../db/queryexecutor.cpp" line="265"/>
         <source>Only one query can be executed simultaneously.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../db/queryexecutor.cpp" line="367"/>
-        <location filename="../db/queryexecutor.cpp" line="612"/>
+        <location filename="../db/queryexecutor.cpp" line="374"/>
+        <location filename="../db/queryexecutor.cpp" line="577"/>
         <source>An error occurred while executing the count(*) query, thus data paging will be disabled. Error details from the database: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../db/queryexecutor.cpp" line="529"/>
+        <location filename="../db/queryexecutor.cpp" line="537"/>
         <source>Letos was unable to extract metadata from the query. Results won&apos;t be editable.</source>
         <translation type="unfinished"></translation>
     </message>

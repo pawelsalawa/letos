@@ -34,6 +34,7 @@ private:
         void testTsv1();
         void testTsv2();
         void testTsvSerializeCrLf();
+        void testTsvDeserializeCrLf();
         void testCsv1();
         void testCsv2Unix();
         void testCsv2Win();
@@ -124,6 +125,16 @@ void DsvFormatsTestTest::testTsvSerializeCrLf()
     };
     QString serialized = TsvSerializer::serialize(rows);
     QCOMPARE(serialized, QString("\"a\rb\"\t\"c\"\"d\re\""));
+}
+
+void DsvFormatsTestTest::testTsvDeserializeCrLf()
+{
+    QString excelData = "a\tb\r\nc\td\r\n";
+    QList<QStringList> expected = {
+        {"a", "b"},
+        {"c", "d"}
+    };
+    QCOMPARE(TsvSerializer::deserialize(excelData), expected);
 }
 
 void DsvFormatsTestTest::testCsv1()

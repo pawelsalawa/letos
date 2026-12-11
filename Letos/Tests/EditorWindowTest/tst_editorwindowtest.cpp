@@ -5,6 +5,7 @@
 #include "dataview.h"
 #include "datagrid/sqlquerymodel.h"
 #include "datagrid/sqlquerymodelcolumn.h"
+#include "datagrid/sqlqueryview.h"
 #include "dbtree/dbtree.h"
 #include "dbtree/dbtreeitem.h"
 #include "common/colorpickerpopup.h"
@@ -35,6 +36,7 @@
 #include <QDialog>
 #include <QDir>
 #include <QElapsedTimer>
+#include <QHeaderView>
 #include <QPointer>
 #include <QScopeGuard>
 #include <QSignalSpy>
@@ -120,6 +122,36 @@ class EditorWindowTest : public QObject
         void toggleMode(EditorWindow* editor)
         {
             editor->getAction(EditorWindow::AUTO_COMMIT)->trigger();
+        }
+
+        QList<int> columnWidths(SqlQueryView* view)
+        {
+            QList<int> widths;
+            for (int column = 0; column < view->horizontalHeader()->count(); ++column)
+                widths << view->columnWidth(column);
+            return widths;
+        }
+
+        QString widthsText(const QList<int>& widths)
+        {
+            QStringList parts;
+            for (int width : widths)
+                parts << QString::number(width);
+            return parts.join(',');
+        }
+
+        void dragColumnToMinimum(SqlQueryView* view, int column)
+        {
+            QHeaderView* header = view->horizontalHeader();
+            const int y = header->height() / 2;
+            const int boundaryX = header->sectionPosition(column) + header->sectionSize(column) - 1;
+            QWidget* mouseWidget = header->viewport();
+            QTest::mousePress(mouseWidget, Qt::LeftButton, Qt::NoModifier, QPoint(boundaryX, y));
+            const int targetX = column == 0 ? 1 : header->sectionPosition(column) + 1;
+            QMouseEvent moveEvent(QEvent::MouseMove, QPointF(targetX, y), mouseWidget->mapToGlobal(QPoint(targetX, y)),
+                                  Qt::NoButton, Qt::LeftButton, Qt::NoModifier);
+            QApplication::sendEvent(mouseWidget, &moveEvent);
+            QTest::mouseRelease(mouseWidget, Qt::LeftButton, Qt::NoModifier, QPoint(targetX, y));
         }
 
     private slots:
@@ -224,6 +256,54 @@ class EditorWindowTest : public QObject
         void cleanupTestCase()
         {
             LETOS->cleanUp();
+        }
+
+        void manuallyResizedColumnsSurviveIdenticalQueryRerun()
+        {
+            auto* editor = openEditor();
+            QVERIFY(editor);
+            const QString constantQuery = "select 123456 as abcdef, 1 as x";
+            QVERIFY2(execute(editor, constantQuery), qPrintable(executionError));
+            auto* dataView = editor->findChild<DataView*>();
+            QVERIFY(dataView);
+            SqlQueryView* gridView = dataView->getGridView();
+            QVERIFY(gridView);
+            QCOMPARE(gridView->horizontalHeader()->count(), 2);
+
+            const QList<int> initialWidths = columnWidths(gridView);
+            QVERIFY2(initialWidths[0] >= initialWidths[1], qPrintable(QString("unexpected initial autosizing: %1").arg(widthsText(initialWidths))));
+            QVERIFY2(execute(editor, constantQuery), qPrintable(executionError));
+            const QList<int> automaticRerunWidths = columnWidths(gridView);
+            QVERIFY2(automaticRerunWidths == initialWidths,
+                     qPrintable(QString("automatic widths changed after identical query: initial %1, rerun %2")
+                                .arg(widthsText(initialWidths)).arg(widthsText(automaticRerunWidths))));
+            dragColumnToMinimum(gridView, 0);
+            dragColumnToMinimum(gridView, 1);
+            const QList<int> manualWidths = columnWidths(gridView);
+            QVERIFY2(manualWidths[0] < initialWidths[0] && manualWidths[1] < initialWidths[1],
+                     qPrintable(QString("manual drag did not narrow columns: initial %1, manual %2").arg(widthsText(initialWidths)).arg(widthsText(manualWidths))));
+            QVERIFY2(execute(editor, constantQuery), qPrintable(executionError));
+            const QList<int> rerunWidths = columnWidths(gridView);
+            QVERIFY2(rerunWidths == manualWidths,
+                     qPrintable(QString("widths changed after identical constant query: manual %1, rerun %2")
+                                .arg(widthsText(manualWidths)).arg(widthsText(rerunWidths))));
+
+            QVERIFY2(execute(editor, "CREATE TABLE width_fixture(abcdef INTEGER, x INTEGER)"), qPrintable(executionError));
+            QVERIFY2(execute(editor, "INSERT INTO width_fixture VALUES(123456, 1)"), qPrintable(executionError));
+            const QString tableQuery = "select abcdef, x from width_fixture";
+            QVERIFY2(execute(editor, tableQuery), qPrintable(executionError));
+            QCOMPARE(gridView->horizontalHeader()->count(), 2);
+            const QList<int> tableInitialWidths = columnWidths(gridView);
+            dragColumnToMinimum(gridView, 0);
+            dragColumnToMinimum(gridView, 1);
+            const QList<int> tableManualWidths = columnWidths(gridView);
+            QVERIFY2(tableManualWidths[0] < tableInitialWidths[0] && tableManualWidths[1] < tableInitialWidths[1],
+                     qPrintable(QString("manual drag did not narrow table columns: initial %1, manual %2").arg(widthsText(tableInitialWidths)).arg(widthsText(tableManualWidths))));
+            QVERIFY2(execute(editor, tableQuery), qPrintable(executionError));
+            const QList<int> tableRerunWidths = columnWidths(gridView);
+            QVERIFY2(tableRerunWidths == tableManualWidths,
+                     qPrintable(QString("widths changed after identical table query: manual %1, rerun %2")
+                                .arg(widthsText(tableManualWidths)).arg(widthsText(tableRerunWidths))));
         }
 
         void autoCommitPublishesEveryStatement()

@@ -343,9 +343,10 @@ void DataView::resizeColumnsInitiallyToContents()
         desiredWidth = model->getDesiredColumnWidth(i);
         wd = gridView->columnWidth(i);
 
-        if (desiredWidth > -1 && wd != desiredWidth)
+        if (desiredWidth > -1)
         {
-            gridView->setColumnWidth(i, desiredWidth);
+            if (wd != desiredWidth)
+                gridView->setColumnWidth(i, desiredWidth);
             continue;
         }
 

@@ -1313,6 +1313,22 @@ void SqlQueryView::executionEnded()
         emit scrolledBy(beforeExecutionHorizontalPosition > -1 ? beforeExecutionHorizontalPosition : 0, beforeExecutionVerticalPosition > -1 ? beforeExecutionVerticalPosition : 0);
     }
 
+    if (QAbstractItemModel* m = model())
+    {
+        QFontMetrics fm(CFG_UI.Fonts.DataView.get());
+        int minWd = fm.horizontalAdvance("99999");
+        int rows = m->rowCount();
+        for (int r = 0; r < rows; ++r)
+        {
+            QString label = m->headerData(r, Qt::Vertical, Qt::DisplayRole).toString();
+            int w = fm.horizontalAdvance(label) + 12;
+            if (w > minWd)
+                minWd = w;
+        }
+        verticalHeader()->setMinimumWidth(minWd);
+        updateGeometries();
+    }
+
     widgetCover->hide();
 }
 

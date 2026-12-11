@@ -58,6 +58,8 @@
 #include <QApplication>
 #include <QToolTip>
 #include <QTimer>
+#include <QCollator>
+#include <algorithm>
 #if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
 #include <QtSystemDetection>
 #else
@@ -914,18 +916,16 @@ void MainWindow::refreshMdiWindows()
 {
     mdiMenu->clear();
 
-    QStringList actionNames;
-    QHash<QString, QAction*> nameToAction;
-    for (QAction* action : getMdiArea()->getTaskBar()->getTasks())
-    {
-        actionNames << action->text();
-        nameToAction[action->text()] = action;
-    }
+    QList<QAction*> tasks = getMdiArea()->getTaskBar()->getTasks();
+    QCollator collator;
+    collator.setNumericMode(true);
+    collator.setCaseSensitivity(Qt::CaseInsensitive);
+    std::sort(tasks.begin(), tasks.end(), [&collator](QAction* a, QAction* b) {
+        return collator.compare(a->text(), b->text()) < 0;
+    });
 
-    sSort(actionNames);
-
-    for (QString& name : actionNames)
-        mdiMenu->addAction(nameToAction[name]);
+    for (QAction* action : tasks)
+        mdiMenu->addAction(action);
 
     fixToolbarTooltips(ui->viewToolbar);
 

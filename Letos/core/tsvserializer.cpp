@@ -32,7 +32,7 @@ QString TsvSerializer::serialize(const QStringList& data)
         value = rowValue;
 
         hasQuote = value.contains("\"");
-        if (value.contains(columnSeparator) || value.contains(rowSeparator))
+        if (value.contains(columnSeparator) || value.contains(rowSeparator) || value.contains('\r') || value.contains('\n'))
         {
             if (hasQuote)
                 value.replace("\"", "\"\"");

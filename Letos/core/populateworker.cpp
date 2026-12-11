@@ -4,6 +4,7 @@
 #include "db/sqlquery.h"
 #include "plugins/populateplugin.h"
 #include "services/notifymanager.h"
+#include <QElapsedTimer>
 
 PopulateWorker::PopulateWorker(Db* db, const QString& table, const QStringList& columns, const QList<PopulateEngine*>& engines, qint64 rows, QObject* parent) :
     QObject(parent), db(db), table(table), columns(columns), engines(engines), rows(rows)
@@ -40,6 +41,8 @@ void PopulateWorker::run()
 
     QList<QVariant> args;
     bool nextValueError = false;
+    QElapsedTimer progressTimer;
+    progressTimer.start();
     for (qint64 i = 0; i < rows; i++)
     {
         if (i == 0 && !beforePopulating())
@@ -72,7 +75,11 @@ void PopulateWorker::run()
             return;
         }
 
-        emit finishedStep(i + 1);
+        if (progressTimer.elapsed() >= 50 || i == rows - 1)
+        {
+            emit finishedStep(i + 1);
+            progressTimer.restart();
+        }
     }
 
     if (!db->commit())

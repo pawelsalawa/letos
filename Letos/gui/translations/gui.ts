@@ -4119,7 +4119,7 @@ Please enter new, unique name, or press &apos;%1&apos; to abort the operation:</
 <context>
     <name>FkComboBox</name>
     <message>
-        <location filename="../datagrid/fkcombobox.cpp" line="375"/>
+        <location filename="../datagrid/fkcombobox.cpp" line="385"/>
         <source>Cannot edit this cell. Details: %1</source>
         <translation type="unfinished"></translation>
     </message>

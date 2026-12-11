@@ -234,6 +234,11 @@ QVariant FkComboBox::getValue(bool* manualValueUsed, bool* ok) const
 void FkComboBox::init()
 {
     setEditable(true);
+    connect(lineEdit(), &QLineEdit::textEdited, this, [this](const QString& text)
+    {
+        valueEditedAfterLoadStart = true;
+        editedTextAfterLoadStart = text;
+    });
 
     // Prepare combo dropdown view.
     comboView = new SqlQueryView();
@@ -330,6 +335,8 @@ int FkComboBox::getFkViewHeaderWidth(bool includeScrollBar) const
 void FkComboBox::fkDataAboutToLoad()
 {
     beforeLoadValue = currentText();
+    valueEditedAfterLoadStart = false;
+    editedTextAfterLoadStart.clear();
 
     // Not editable combo needs to keep track of initially pre-loading value by using source value
     if (!isEditable() && beforeLoadValue.isNull() && !isNull(sourceValue))
@@ -346,11 +353,12 @@ void FkComboBox::fkDataReady()
 
     updateComboViewGeometry(true);
 
+    const QString valueToRestore = valueEditedAfterLoadStart ? editedTextAfterLoadStart : beforeLoadValue;
     if (comboModel->rowCount() > 0)
     {
         QModelIndex startIdx = comboModel->index(0, modelColumn());
         QModelIndex endIdx = comboModel->index(comboModel->rowCount() - 1, modelColumn());
-        QModelIndexList idxList = comboModel->findIndexes(startIdx, endIdx, SqlQueryItem::DataRole::VALUE, beforeLoadValue, 1, true);
+        QModelIndexList idxList = comboModel->findIndexes(startIdx, endIdx, SqlQueryItem::DataRole::VALUE, valueToRestore, 1, true);
 
         if (idxList.size() > 0)
         {
@@ -359,14 +367,16 @@ void FkComboBox::fkDataReady()
         else
         {
             setCurrentIndex(-1);
-            setEditText(beforeLoadValue);
+            setEditText(valueToRestore);
         }
     }
     else
     {
-        setEditText(beforeLoadValue);
+        setEditText(valueToRestore);
     }
 
+    valueEditedAfterLoadStart = false;
+    editedTextAfterLoadStart.clear();
     disableValueChangeNotifications = false;
 }
 

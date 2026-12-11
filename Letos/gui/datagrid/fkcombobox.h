@@ -49,6 +49,8 @@ class GUI_API_EXPORT FkComboBox : public QComboBox
         QString beforeLoadValue;
         QVariant sourceValue;
         bool disableValueChangeNotifications = false;
+        bool valueEditedAfterLoadStart = false;
+        QString editedTextAfterLoadStart;
         QString oldValue;
 
     private slots:

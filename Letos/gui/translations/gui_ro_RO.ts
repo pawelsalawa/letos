@@ -2294,59 +2294,59 @@
   <context>
     <name>DataView</name>
     <message>
-      <location filename="../dataview.cpp" line="125"/>
+      <location filename="../dataview.cpp" line="126"/>
       <source>Filter data</source>
       <comment>data view</comment>
       <translation>Filtrează datele</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="126"/>
+      <location filename="../dataview.cpp" line="127"/>
       <source>Filter by value in any column</source>
       <comment>data view</comment>
       <translation>Filtrează după valoare în orice coloană</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="135"/>
+      <location filename="../dataview.cpp" line="136"/>
       <source>Grid view</source>
       <translation>Vizualizare grilă</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="136"/>
+      <location filename="../dataview.cpp" line="137"/>
       <source>Form view</source>
       <translation>Vizualizare formular</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="239"/>
+      <location filename="../dataview.cpp" line="240"/>
       <source>Find in data</source>
       <comment>data view</comment>
       <translation>Caută în date</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="240"/>
+      <location filename="../dataview.cpp" line="241"/>
       <source>Refresh table data</source>
       <comment>data view</comment>
       <translation>Reîmprospătează datele tabelului</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="256"/>
+      <location filename="../dataview.cpp" line="259"/>
       <source>First page</source>
       <comment>data view</comment>
       <translation>Prima pagină</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="257"/>
+      <location filename="../dataview.cpp" line="260"/>
       <source>Previous page</source>
       <comment>data view</comment>
       <translation>Pagina anterioară</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="259"/>
+      <location filename="../dataview.cpp" line="262"/>
       <source>Next page</source>
       <comment>data view</comment>
       <translation>Pagina următoare</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="260"/>
+      <location filename="../dataview.cpp" line="263"/>
       <source>Last page</source>
       <comment>data view</comment>
       <translation>Ultima pagină</translation>
@@ -2370,28 +2370,28 @@
       <translation>Rânduri disponibile pe pagina curentă: %1 - %2</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="811"/>
+      <location filename="../dataview.cpp" line="894"/>
       <source>Sum: %1</source>
       <translation>Sumă: %1</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="964"/>
+      <location filename="../dataview.cpp" line="1046"/>
       <source>Total pages available: %1</source>
       <translation>Total pagini disponibile: %1</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="974"/>
+      <location filename="../dataview.cpp" line="1056"/>
       <source>Total rows loaded: %1</source>
       <translation>Total rânduri încărcate: %1</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1370"/>
+      <location filename="../dataview.cpp" line="1488"/>
       <source>Filter by text (if contains)</source>
       <comment>data view</comment>
       <translation>Filtrează după text (dacă conține)</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1371"/>
+      <location filename="../dataview.cpp" line="1489"/>
       <source>Filter strictly by text (if equals)</source>
       <comment>data view</comment>
       <translation>Filtrează strict după text (dacă este egal)</translation>
@@ -2403,13 +2403,13 @@
       <translation>File sus</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="54"/>
+      <location filename="../dataview.cpp" line="55"/>
       <source>Sum of values in selected cells</source>
       <comment>data view</comment>
       <translation>Suma valorilor din celulele selectate</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="105"/>
+      <location filename="../dataview.cpp" line="106"/>
       <source>Row:</source>
       <translation>Rând:</translation>
     </message>
@@ -2438,42 +2438,42 @@
       <translation>Plasează rândurile noi la sfârșitul vizualizării de date</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="987"/>
+      <location filename="../dataview.cpp" line="1069"/>
       <source>Total number of rows is being counted.
 Browsing other pages will be possible after the row counting is done.</source>
       <translation>Numărul total de rânduri este în curs de numărare.
 Navigarea pe alte pagini va fi posibilă după finalizarea numărării rândurilor.</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1337"/>
+      <location filename="../dataview.cpp" line="1439"/>
       <source>Filter</source>
       <translation>Filtru</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1340"/>
+      <location filename="../dataview.cpp" line="1442"/>
       <source>Hit Enter key or press &quot;Apply filter&quot; button on toolbar to apply new value.</source>
       <translation>Apăsați tasta Enter sau apăsați butonul &quot;Aplică filtrul&quot; de pe bara de instrumente pentru a aplica noua valoare.</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1372"/>
+      <location filename="../dataview.cpp" line="1490"/>
       <source>Filter by the Regular Expression</source>
       <comment>data view</comment>
       <translation>Filtrează după expresie regulată</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1373"/>
+      <location filename="../dataview.cpp" line="1491"/>
       <source>Filter by SQL expression</source>
       <comment>data view</comment>
       <translation>Filtrează după expresie SQL</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1392"/>
+      <location filename="../dataview.cpp" line="1510"/>
       <source>Show filter inputs per column</source>
       <comment>data view</comment>
       <translation>Afișează intrări de filtru pe coloană</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1396"/>
+      <location filename="../dataview.cpp" line="1514"/>
       <source>Apply filter</source>
       <comment>data view</comment>
       <translation>Aplică filtrul</translation>
@@ -2624,70 +2624,70 @@ Navigarea pe alte pagini va fi posibilă după finalizarea numărării rânduril
   <context>
     <name>DbObjectDialogs</name>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="176"/>
+      <location filename="../dbobjectdialogs.cpp" line="179"/>
       <source>Delete table</source>
       <translation>Șterge tabelul</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="177"/>
+      <location filename="../dbobjectdialogs.cpp" line="180"/>
       <source>Are you sure you want to delete table %1?</source>
       <translation>Sigur doriți să ștergeți tabelul %1?</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="181"/>
+      <location filename="../dbobjectdialogs.cpp" line="184"/>
       <source>Delete index</source>
       <translation>Șterge indicele</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="182"/>
+      <location filename="../dbobjectdialogs.cpp" line="185"/>
       <source>Are you sure you want to delete index %1?</source>
       <translation>Sigur doriți să ștergeți indicele %1?</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="186"/>
+      <location filename="../dbobjectdialogs.cpp" line="189"/>
       <source>Delete trigger</source>
       <translation>Șterge declanșatorul</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="187"/>
+      <location filename="../dbobjectdialogs.cpp" line="190"/>
       <source>Are you sure you want to delete trigger %1?</source>
       <translation>Sigur doriți să ștergeți declanșatorul %1?</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="191"/>
+      <location filename="../dbobjectdialogs.cpp" line="194"/>
       <source>Delete view</source>
       <translation>Șterge vizualizarea</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="192"/>
+      <location filename="../dbobjectdialogs.cpp" line="195"/>
       <source>Are you sure you want to delete view %1?</source>
       <translation>Sigur doriți să ștergeți vizualizarea %1?</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="214"/>
-      <location filename="../dbobjectdialogs.cpp" line="346"/>
+      <location filename="../dbobjectdialogs.cpp" line="217"/>
+      <location filename="../dbobjectdialogs.cpp" line="349"/>
       <source>Error while dropping %1: %2</source>
       <translation>Eroare la eliminarea %1: %2</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="322"/>
+      <location filename="../dbobjectdialogs.cpp" line="325"/>
       <source>Delete objects</source>
       <translation>Șterge obiecte</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="323"/>
+      <location filename="../dbobjectdialogs.cpp" line="326"/>
       <source>Are you sure you want to delete following objects:
 %1</source>
       <translation>Sigur doriți să ștergeți următoarele obiecte:
 %1</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="330"/>
+      <location filename="../dbobjectdialogs.cpp" line="333"/>
       <source>Cannot start transaction. Details: %1</source>
       <translation>Nu se poate porni tranzacția. Detalii: %1</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="357"/>
+      <location filename="../dbobjectdialogs.cpp" line="360"/>
       <source>Cannot commit transaction. Details: %1</source>
       <translation>Nu se poate confirma tranzacția. Detalii: %1</translation>
     </message>
@@ -2700,457 +2700,477 @@ Navigarea pe alte pagini va fi posibilă după finalizarea numărării rânduril
       <translation>Baze de date</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2571"/>
+      <location filename="../dbtree/dbtree.cpp" line="2591"/>
       <source>Filter by name</source>
       <translation>Filtrează după nume</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="143"/>
+      <location filename="../dbtree/dbtree.cpp" line="144"/>
       <source>Copy</source>
       <translation>Copiază</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="144"/>
+      <location filename="../dbtree/dbtree.cpp" line="145"/>
       <source>Paste</source>
       <translation>Lipește</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="145"/>
+      <location filename="../dbtree/dbtree.cpp" line="146"/>
       <source>Select all</source>
       <translation>Selectează tot</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="146"/>
+      <location filename="../dbtree/dbtree.cpp" line="147"/>
       <source>Create a group</source>
       <translation>Creează un grup</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="147"/>
+      <location filename="../dbtree/dbtree.cpp" line="148"/>
       <source>Delete the group</source>
       <translation>Șterge grupul</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="148"/>
+      <location filename="../dbtree/dbtree.cpp" line="149"/>
       <source>Rename the group</source>
       <translation>Redenumește grupul</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="153"/>
+      <location filename="../dbtree/dbtree.cpp" line="154"/>
       <source>&amp;Edit the database</source>
       <translation>&amp;Editează baza de date</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="155"/>
+      <location filename="../dbtree/dbtree.cpp" line="156"/>
       <source>&amp;Remove the database</source>
       <translation>&amp;Elimină baza de date</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="156"/>
+      <location filename="../dbtree/dbtree.cpp" line="157"/>
       <source>&amp;Connect to the database</source>
       <translation>&amp;Conectează la baza de date</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="157"/>
+      <location filename="../dbtree/dbtree.cpp" line="158"/>
       <source>&amp;Disconnect from the database</source>
       <translation>&amp;Deconectează de la baza de date</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="160"/>
+      <location filename="../dbtree/dbtree.cpp" line="161"/>
       <source>Vac&amp;uum</source>
       <translation>Compact&amp;are</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="161"/>
+      <location filename="../dbtree/dbtree.cpp" line="162"/>
       <source>&amp;Integrity check</source>
       <translation>Verificare &amp;integritate</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="162"/>
+      <location filename="../dbtree/dbtree.cpp" line="163"/>
       <source>Create a &amp;table</source>
       <translation>Creează un &amp;tabel</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="163"/>
+      <location filename="../dbtree/dbtree.cpp" line="164"/>
       <source>Edit the t&amp;able</source>
       <translation>Editează t&amp;abelul</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="165"/>
+      <location filename="../dbtree/dbtree.cpp" line="166"/>
       <source>Delete the ta&amp;ble</source>
       <translation>Șterge ta&amp;belul</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="166"/>
+      <location filename="../dbtree/dbtree.cpp" line="167"/>
       <source>Export the table</source>
       <translation>Exportă tabelul</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="167"/>
+      <location filename="../dbtree/dbtree.cpp" line="168"/>
       <source>Import into the table</source>
       <translation>Importă în tabel</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="169"/>
+      <location filename="../dbtree/dbtree.cpp" line="170"/>
       <source>Populate table</source>
       <translation>Populează tabelul</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="170"/>
+      <location filename="../dbtree/dbtree.cpp" line="171"/>
       <source>Create similar table</source>
       <translation>Creează tabel similar</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="171"/>
+      <location filename="../dbtree/dbtree.cpp" line="172"/>
       <source>Reset autoincrement sequence</source>
       <translation>Resetează secvența autoincrement</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="172"/>
+      <location filename="../dbtree/dbtree.cpp" line="173"/>
       <source>Create an &amp;index</source>
       <translation>Creează un &amp;indice</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="173"/>
+      <location filename="../dbtree/dbtree.cpp" line="174"/>
       <source>Edit the i&amp;ndex</source>
       <translation>Editează i&amp;ndicele</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="175"/>
+      <location filename="../dbtree/dbtree.cpp" line="176"/>
       <source>Delete the in&amp;dex</source>
       <translation>Șterge in&amp;dicele</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="176"/>
+      <location filename="../dbtree/dbtree.cpp" line="177"/>
       <source>Create a trig&amp;ger</source>
       <translation>Creează un de&amp;clanșator</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="177"/>
+      <location filename="../dbtree/dbtree.cpp" line="178"/>
       <source>Edit the trigg&amp;er</source>
       <translation>Editează declanș&amp;atorul</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="179"/>
+      <location filename="../dbtree/dbtree.cpp" line="180"/>
       <source>Delete the trigge&amp;r</source>
       <translation>Șterge declanșato&amp;rul</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="180"/>
+      <location filename="../dbtree/dbtree.cpp" line="181"/>
       <source>Create a &amp;view</source>
       <translation>Creează o &amp;vizualizare</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="181"/>
+      <location filename="../dbtree/dbtree.cpp" line="182"/>
       <source>Edit the v&amp;iew</source>
       <translation>Editează v&amp;izualizarea</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="183"/>
+      <location filename="../dbtree/dbtree.cpp" line="184"/>
       <source>Delete the vi&amp;ew</source>
       <translation>Șterge viz&amp;ualizarea</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="184"/>
+      <location filename="../dbtree/dbtree.cpp" line="185"/>
       <source>Add a column</source>
       <translation>Adaugă o coloană</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="185"/>
+      <location filename="../dbtree/dbtree.cpp" line="186"/>
       <source>Edit the column</source>
       <translation>Editează coloana</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="187"/>
+      <location filename="../dbtree/dbtree.cpp" line="188"/>
       <source>Delete the column</source>
       <translation>Șterge coloana</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="188"/>
+      <location filename="../dbtree/dbtree.cpp" line="189"/>
       <source>Delete selected items</source>
       <translation>Șterge elementele selectate</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="208"/>
+      <location filename="../dbtree/dbtree.cpp" line="209"/>
       <source>Clear filter</source>
       <translation>Șterge filtrul</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="189"/>
+      <location filename="../dbtree/dbtree.cpp" line="190"/>
       <source>&amp;Refresh all database schemas</source>
       <translation>&amp;Reîmprospătează toate schemele bazelor de date</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="149"/>
+      <location filename="../dbtree/dbtree.cpp" line="150"/>
       <source>&amp;Create new database</source>
       <translation>&amp;Creează bază de date nouă</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="150"/>
+      <location filename="../dbtree/dbtree.cpp" line="151"/>
       <source>&amp;Open existing database</source>
       <translation>&amp;Deschide bază de date existentă</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="151"/>
+      <location filename="../dbtree/dbtree.cpp" line="152"/>
       <source>&amp;Open existing database or SQL file</source>
       <translation>&amp;Deschide bază de date sau fișier SQL existent</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="152"/>
+      <location filename="../dbtree/dbtree.cpp" line="153"/>
       <source>Add a database</source>
       <translation>Adaugă o bază de date</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="154"/>
+      <location filename="../dbtree/dbtree.cpp" line="155"/>
       <source>Rename the database</source>
       <translation>Redenumește baza de date</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="158"/>
+      <location filename="../dbtree/dbtree.cpp" line="159"/>
       <source>&amp;Import</source>
       <translation>&amp;Importă</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="159"/>
+      <location filename="../dbtree/dbtree.cpp" line="160"/>
       <source>&amp;Export</source>
       <translation>&amp;Exportă</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="164"/>
+      <location filename="../dbtree/dbtree.cpp" line="165"/>
       <source>Rename the table</source>
       <translation>Redenumește tabelul</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="168"/>
+      <location filename="../dbtree/dbtree.cpp" line="169"/>
       <source>Export the view</source>
       <translation>Exportă vizualizarea</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="174"/>
+      <location filename="../dbtree/dbtree.cpp" line="175"/>
       <source>Rename the index</source>
       <translation>Redenumește indicele</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="178"/>
+      <location filename="../dbtree/dbtree.cpp" line="179"/>
       <source>Rename the trigger</source>
       <translation>Redenumește declanșatorul</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="182"/>
+      <location filename="../dbtree/dbtree.cpp" line="183"/>
       <source>Rename the view</source>
       <translation>Redenumește vizualizarea</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="186"/>
+      <location filename="../dbtree/dbtree.cpp" line="187"/>
       <source>Rename the column</source>
       <translation>Redenumește coloana</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="190"/>
+      <location filename="../dbtree/dbtree.cpp" line="191"/>
       <source>Re&amp;fresh selected database schema</source>
       <translation>Reîm&amp;prospătează schema bazei de date selectate</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="191"/>
-      <location filename="../dbtree/dbtree.cpp" line="1953"/>
+      <location filename="../dbtree/dbtree.cpp" line="192"/>
+      <location filename="../dbtree/dbtree.cpp" line="1973"/>
       <source>Erase table data</source>
       <translation>Șterge datele tabelului</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="193"/>
-      <location filename="../dbtree/dbtree.cpp" line="196"/>
-      <location filename="../dbtree/dbtree.cpp" line="199"/>
+      <location filename="../dbtree/dbtree.cpp" line="194"/>
+      <location filename="../dbtree/dbtree.cpp" line="197"/>
+      <location filename="../dbtree/dbtree.cpp" line="200"/>
       <source>Drag</source>
       <comment>dbtree table action shortcut</comment>
       <translation>Trage</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="202"/>
+      <location filename="../dbtree/dbtree.cpp" line="203"/>
       <source>Open file&apos;s directory</source>
       <translation>Deschide directorul fișierului</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="203"/>
+      <location filename="../dbtree/dbtree.cpp" line="204"/>
       <source>Execute SQL from file</source>
       <translation>Execută SQL din fișier</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="204"/>
+      <location filename="../dbtree/dbtree.cpp" line="205"/>
       <source>Increase font size</source>
       <comment>database list</comment>
       <translation>Mărește dimensiunea fontului</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="205"/>
+      <location filename="../dbtree/dbtree.cpp" line="206"/>
       <source>Decrease font size</source>
       <comment>database list</comment>
       <translation>Micșorează dimensiunea fontului</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="418"/>
-      <location filename="../dbtree/dbtree.cpp" line="425"/>
+      <location filename="../dbtree/dbtree.cpp" line="419"/>
+      <location filename="../dbtree/dbtree.cpp" line="426"/>
       <source>Database</source>
       <translation>Bază de date</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="437"/>
+      <location filename="../dbtree/dbtree.cpp" line="438"/>
       <source>Grouping</source>
       <translation>Grupare</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="442"/>
+      <location filename="../dbtree/dbtree.cpp" line="443"/>
       <source>Generate query for table</source>
       <translation>Generează interogare pentru tabel</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="448"/>
+      <location filename="../dbtree/dbtree.cpp" line="449"/>
       <source>Generate query for view</source>
       <translation>Generează interogare pentru vizualizare</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1335"/>
-      <location filename="../dbtree/dbtree.cpp" line="1338"/>
+      <location filename="../dbtree/dbtree.cpp" line="822"/>
+      <source>Sort databases</source>
+      <translation type="unfinished">Sort databases</translation>
+    </message>
+    <message>
+      <location filename="../dbtree/dbtree.cpp" line="832"/>
+      <source>Manual order</source>
+      <translation type="unfinished">Manual order</translation>
+    </message>
+    <message>
+      <location filename="../dbtree/dbtree.cpp" line="833"/>
+      <source>Alphabetical</source>
+      <translation type="unfinished">Alphabetical</translation>
+    </message>
+    <message>
+      <location filename="../dbtree/dbtree.cpp" line="834"/>
+      <source>Recently used</source>
+      <translation type="unfinished">Recently used</translation>
+    </message>
+    <message>
+      <location filename="../dbtree/dbtree.cpp" line="1354"/>
+      <location filename="../dbtree/dbtree.cpp" line="1357"/>
       <source>Create group</source>
       <translation>Creează grup</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1335"/>
+      <location filename="../dbtree/dbtree.cpp" line="1354"/>
       <source>Group name</source>
       <translation>Nume grup</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1338"/>
+      <location filename="../dbtree/dbtree.cpp" line="1357"/>
       <source>Entry with name %1 already exists in group %2.</source>
       <translation>Intrarea cu numele %1 există deja în grupul %2.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1380"/>
+      <location filename="../dbtree/dbtree.cpp" line="1399"/>
       <source>Delete group</source>
       <translation>Șterge grupul</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1381"/>
+      <location filename="../dbtree/dbtree.cpp" line="1400"/>
       <source>Are you sure you want to delete groups: %1?
 All objects from these groups will be moved to respective parent groups.</source>
       <translation>Sigur doriți să ștergeți grupurile: %1?
 Toate obiectele din aceste grupuri vor fi mutate în grupurile părinte corespunzătoare.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1513"/>
+      <location filename="../dbtree/dbtree.cpp" line="1532"/>
       <source>Are you sure you want to remove database &apos;%1&apos; from the list?</source>
       <translation>Sigur doriți să eliminați baza de date &apos;%1&apos; din listă?</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1521"/>
+      <location filename="../dbtree/dbtree.cpp" line="1540"/>
       <source>Are you sure you want to remove following databases from the list:
 %1</source>
       <translation>Sigur doriți să eliminați următoarele baze de date din listă:
 %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1523"/>
+      <location filename="../dbtree/dbtree.cpp" line="1542"/>
       <source>Remove database</source>
       <translation>Elimină baza de date</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1578"/>
-      <location filename="../dbtree/dbtree.cpp" line="1783"/>
+      <location filename="../dbtree/dbtree.cpp" line="1598"/>
+      <location filename="../dbtree/dbtree.cpp" line="1803"/>
       <source>Cannot import, because no import plugin is loaded.</source>
       <translation>Nu se poate importa, deoarece nu este încărcat niciun plugin de import.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1598"/>
-      <location filename="../dbtree/dbtree.cpp" line="1758"/>
-      <location filename="../dbtree/dbtree.cpp" line="1828"/>
+      <location filename="../dbtree/dbtree.cpp" line="1618"/>
+      <location filename="../dbtree/dbtree.cpp" line="1778"/>
+      <location filename="../dbtree/dbtree.cpp" line="1848"/>
       <source>Cannot export, because no export plugin is loaded.</source>
       <translation>Nu se poate exporta, deoarece nu este încărcat niciun plugin de export.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1874"/>
+      <location filename="../dbtree/dbtree.cpp" line="1894"/>
       <source>Vacuum (%1)</source>
       <translation>Compactare (%1)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1888"/>
+      <location filename="../dbtree/dbtree.cpp" line="1908"/>
       <source>Integrity check (%1)</source>
       <translation>Verificare integritate (%1)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1924"/>
+      <location filename="../dbtree/dbtree.cpp" line="1944"/>
       <source>Reset autoincrement</source>
       <translation>Resetează autoincrement</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1924"/>
+      <location filename="../dbtree/dbtree.cpp" line="1944"/>
       <source>Are you sure you want to reset autoincrement value for table &apos;%1&apos;?</source>
       <translation>Sigur doriți să resetați valoarea autoincrement pentru tabelul &apos;%1&apos;?</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1931"/>
+      <location filename="../dbtree/dbtree.cpp" line="1951"/>
       <source>An error occurred while trying to reset autoincrement value for table &apos;%1&apos;: %2</source>
       <translation>A apărut o eroare la încercarea de resetare a valorii autoincrement pentru tabelul &apos;%1&apos;: %2</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1933"/>
+      <location filename="../dbtree/dbtree.cpp" line="1953"/>
       <source>Autoincrement value for table &apos;%1&apos; has been reset successfully.</source>
       <translation>Valoarea autoincrement pentru tabelul &apos;%1&apos; a fost resetată cu succes.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1953"/>
+      <location filename="../dbtree/dbtree.cpp" line="1973"/>
       <source>Are you sure you want to delete all data from table(s): %1?</source>
       <translation>Sigur doriți să ștergeți toate datele din tabel(e): %1?</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1965"/>
+      <location filename="../dbtree/dbtree.cpp" line="1985"/>
       <source>An error occurred while trying to delete data from table &apos;%1&apos;: %2</source>
       <translation>A apărut o eroare la încercarea de ștergere a datelor din tabelul &apos;%1&apos;: %2</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1969"/>
+      <location filename="../dbtree/dbtree.cpp" line="1989"/>
       <source>All data has been deleted for table &apos;%1&apos;.</source>
       <translation>Toate datele au fost șterse pentru tabelul &apos;%1&apos;.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2108"/>
+      <location filename="../dbtree/dbtree.cpp" line="2128"/>
       <source>Following objects will be deleted: %1.</source>
       <translation>Următoarele obiecte vor fi șterse: %1.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2111"/>
+      <location filename="../dbtree/dbtree.cpp" line="2131"/>
       <source>Following databases will be removed from list: %1.</source>
       <translation>Următoarele baze de date vor fi eliminate din listă: %1.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2114"/>
+      <location filename="../dbtree/dbtree.cpp" line="2134"/>
       <source>Remainig objects from deleted group will be moved in place where the group used to be.</source>
       <translation>Obiectele rămase din grupul șters vor fi mutate în locul în care se afla grupul.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2116"/>
+      <location filename="../dbtree/dbtree.cpp" line="2136"/>
       <source>%1&lt;br&gt;&lt;br&gt;Are you sure you want to continue?</source>
       <translation>%1&lt;br&gt;&lt;br&gt;Sigur doriți să continuați?</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2118"/>
+      <location filename="../dbtree/dbtree.cpp" line="2138"/>
       <source>Delete objects</source>
       <translation>Șterge obiecte</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2299"/>
+      <location filename="../dbtree/dbtree.cpp" line="2319"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;List sync enabled.&lt;/p&gt;&lt;p&gt;Click to disable.&lt;/p&gt;&lt;p&gt;The list follows the active window and automatically selects and reveals the corresponding database object.&lt;/p&gt;&lt;/body&gt;&lt;/html</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;Sincronizarea listei este activată.&lt;/p&gt;&lt;p&gt;Faceți clic pentru a o dezactiva.&lt;/p&gt;&lt;p&gt;Lista urmează fereastra activă și selectează și afișează automat obiectul de bază de date corespunzător.&lt;/p&gt;&lt;/body&gt;&lt;/html</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2314"/>
+      <location filename="../dbtree/dbtree.cpp" line="2334"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;List sync disabled.&lt;/p&gt;&lt;p&gt;Click to enable.&lt;/p&gt;&lt;p&gt;When enabled, the object tree will follow the active editor and automatically select the corresponding database object.&lt;/p&gt;&lt;/body&gt;&lt;/html</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;Sincronizarea listei este dezactivată.&lt;/p&gt;&lt;p&gt;Faceți clic pentru a o activa.&lt;/p&gt;&lt;p&gt;Când este activat, arborele de obiecte va urma editorul activ și va selecta automat obiectul de bază de date corespunzător.&lt;/p&gt;&lt;/body&gt;&lt;/html</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2597"/>
+      <location filename="../dbtree/dbtree.cpp" line="2617"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;Connected.&lt;/p&gt;&lt;p&gt;Click here to disconnect, or middle-click on the database.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;Conectat.&lt;/p&gt;&lt;p&gt;Faceți clic aici pentru deconectare sau clic cu butonul din mijloc pe baza de date.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2605"/>
+      <location filename="../dbtree/dbtree.cpp" line="2625"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;Disconnected.&lt;/p&gt;&lt;p&gt;Click here to connect, or double-click on the database.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;Deconectat.&lt;/p&gt;&lt;p&gt;Faceți clic aici pentru conectare sau dublu clic pe baza de date.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -3185,148 +3205,148 @@ Toate obiectele din aceste grupuri vor fi mutate în grupurile părinte corespun
   <context>
     <name>DbTreeModel</name>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="500"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="718"/>
       <source>Database: %1</source>
       <comment>dbtree tooltip</comment>
       <translation>Bază de date: %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="501"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="719"/>
       <source>URI:</source>
       <comment>dbtree tooltip</comment>
       <translation>URI:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="505"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="723"/>
       <source>Format:</source>
       <comment>dbtree tooltip</comment>
       <translation>Format:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="508"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="726"/>
       <source>File size:</source>
       <comment>dbtree tooltip</comment>
       <translation>Dimensiune fișier:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="511"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="729"/>
       <source>Encoding:</source>
       <comment>dbtree tooltip</comment>
       <translation>Codificare:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="516"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="734"/>
       <source>Error:</source>
       <comment>dbtree tooltip</comment>
       <translation>Eroare:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="520"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="738"/>
       <source>Double-click to edit this database</source>
       <comment>dbtree tooltip</comment>
       <translation>Dublu clic pentru a edita această bază de date</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="522"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="740"/>
       <source>Double-click to connect to this database</source>
       <comment>dbtree tooltip</comment>
       <translation>Dublu clic pentru a vă conecta la această bază de date</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="532"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="750"/>
       <source>Table : %1</source>
       <comment>dbtree tooltip</comment>
       <translation>Tabel: %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="555"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="773"/>
       <source>Columns (%1):</source>
       <comment>dbtree tooltip</comment>
       <translation>Coloane (%1):</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="558"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="776"/>
       <source>Indexes (%1):</source>
       <comment>dbtree tooltip</comment>
       <translation>Indici (%1):</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="561"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="779"/>
       <source>Triggers (%1):</source>
       <comment>dbtree tooltip</comment>
       <translation>Declanșatoare (%1):</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1349"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1612"/>
       <source>Copy</source>
       <translation>Copiază</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1350"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1613"/>
       <source>Move</source>
       <translation>Mută</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1352"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1615"/>
       <source>Include data</source>
       <translation>Include datele</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1353"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1616"/>
       <source>Include indexes</source>
       <translation>Include indicii</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1354"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1617"/>
       <source>Include triggers</source>
       <translation>Include declanșatoarele</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1356"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1619"/>
       <source>Abort</source>
       <translation>Abandonează</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1415"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1678"/>
       <source>Could not add dropped database file &apos;%1&apos; automatically. Manual setup is necessary.</source>
       <translation>Nu s-a putut adăuga automat fișierul de bază de date plasat &apos;%1&apos;. Este necesară configurarea manuală.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1494"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1757"/>
       <source>Referenced tables</source>
       <translation>Tabele referențiate</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1495"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1758"/>
       <source>Do you want to include following referenced tables as well:
 %1</source>
       <translation>Doriți să includeți și următoarele tabele referențiate:
 %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1504"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1767"/>
       <source>Name conflict</source>
       <translation>Conflict de nume</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1505"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1768"/>
       <source>Following object already exists in the target database.
 Please enter new, unique name, or press &apos;%1&apos; to abort the operation:</source>
       <translation>Următorul obiect există deja în baza de date țintă.
 Introduceți un nume nou, unic, sau apăsați &apos;%1&apos; pentru a abandona operația:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1518"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1781"/>
       <source>SQL statements conversion</source>
       <translation>Conversie instrucțiuni SQL</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1526"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1789"/>
       <source>Following error occurred while converting SQL statements to the target SQLite version:</source>
       <translation>Următoarea eroare a apărut la conversia instrucțiunilor SQL la versiunea SQLite țintă:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1527"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1790"/>
       <source>Would you like to ignore those errors and proceed?</source>
       <translation>Doriți să ignorați aceste erori și să continuați?</translation>
     </message>
@@ -3417,270 +3437,270 @@ Introduceți un nume nou, unic, sau apăsați &apos;%1&apos; pentru a abandona o
       <translation>Istoric</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="203"/>
-      <location filename="../windows/editorwindow.cpp" line="205"/>
+      <location filename="../windows/editorwindow.cpp" line="209"/>
+      <location filename="../windows/editorwindow.cpp" line="211"/>
       <source>SQL editor %1</source>
       <translation>Editor SQL %1</translation>
     </message>
     <message>
       <location filename="../windows/editorwindow.ui" line="99"/>
-      <location filename="../windows/editorwindow.cpp" line="420"/>
+      <location filename="../windows/editorwindow.cpp" line="426"/>
       <source>Results</source>
       <translation>Rezultate</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="471"/>
+      <location filename="../windows/editorwindow.cpp" line="477"/>
       <source>Execute query</source>
       <translation>Execută interogarea</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="472"/>
+      <location filename="../windows/editorwindow.cpp" line="478"/>
       <source>Explain query</source>
       <translation>Explică interogarea</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="493"/>
+      <location filename="../windows/editorwindow.cpp" line="499"/>
       <source>Clear execution history</source>
       <comment>sql editor</comment>
       <translation>Șterge istoricul de execuție</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="499"/>
+      <location filename="../windows/editorwindow.cpp" line="505"/>
       <source>Focus results on the same tab</source>
       <comment>sql editor</comment>
       <translation>Focalizează rezultatele în aceeași filă</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="500"/>
+      <location filename="../windows/editorwindow.cpp" line="506"/>
       <source>Focus SQL editor on the same tab</source>
       <comment>sql editor</comment>
       <translation>Focalizează editorul SQL în aceeași filă</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="505"/>
+      <location filename="../windows/editorwindow.cpp" line="511"/>
       <source>Export results</source>
       <comment>sql editor</comment>
       <translation>Exportă rezultatele</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="487"/>
+      <location filename="../windows/editorwindow.cpp" line="493"/>
       <source>Create view from query</source>
       <comment>sql editor</comment>
       <translation>Creează vizualizare din interogare</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="474"/>
+      <location filename="../windows/editorwindow.cpp" line="480"/>
       <source>Commit</source>
       <translation>Confirmă</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="475"/>
+      <location filename="../windows/editorwindow.cpp" line="481"/>
       <source>Rollback</source>
       <translation>Revino</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="489"/>
+      <location filename="../windows/editorwindow.cpp" line="495"/>
       <source>Previous database</source>
       <translation>Baza de date anterioară</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="490"/>
+      <location filename="../windows/editorwindow.cpp" line="496"/>
       <source>Next database</source>
       <translation>Baza de date următoare</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="494"/>
+      <location filename="../windows/editorwindow.cpp" line="500"/>
       <source>Export execution history</source>
       <comment>sql editor</comment>
       <translation>Exportă istoricul de execuție</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="497"/>
+      <location filename="../windows/editorwindow.cpp" line="503"/>
       <source>Show next tab</source>
       <comment>sql editor</comment>
       <translation>Afișează fila următoare</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="498"/>
+      <location filename="../windows/editorwindow.cpp" line="504"/>
       <source>Show previous tab</source>
       <comment>sql editor</comment>
       <translation>Afișează fila anterioară</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="501"/>
+      <location filename="../windows/editorwindow.cpp" line="507"/>
       <source>Export selected SQL history entries</source>
       <comment>sql editor</comment>
       <translation>Exportă intrările selectate din istoricul SQL</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="502"/>
+      <location filename="../windows/editorwindow.cpp" line="508"/>
       <source>Delete selected SQL history entries</source>
       <comment>sql editor</comment>
       <translation>Șterge intrările selectate din istoricul SQL</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="503"/>
+      <location filename="../windows/editorwindow.cpp" line="509"/>
       <source>Execute single query under cursor</source>
       <translation>Execută o singură interogare de sub cursor</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="504"/>
+      <location filename="../windows/editorwindow.cpp" line="510"/>
       <source>Execute all queries in editor</source>
       <translation>Execută toate interogările din editor</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="525"/>
+      <location filename="../windows/editorwindow.cpp" line="531"/>
       <source>Results layout: Separate tab</source>
       <comment>sql editor</comment>
       <translation>Aspect rezultate: filă separată</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="526"/>
+      <location filename="../windows/editorwindow.cpp" line="532"/>
       <source>Results layout: Below editor</source>
       <comment>sql editor</comment>
       <translation>Aspect rezultate: sub editor</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="527"/>
+      <location filename="../windows/editorwindow.cpp" line="533"/>
       <source>Results layout: Right of editor</source>
       <comment>sql editor</comment>
       <translation>Aspect rezultate: în dreapta editorului</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="542"/>
-      <location filename="../windows/editorwindow.cpp" line="543"/>
+      <location filename="../windows/editorwindow.cpp" line="548"/>
+      <location filename="../windows/editorwindow.cpp" line="549"/>
       <source>Explain mode: %1</source>
       <comment>sql editor</comment>
       <translation>Mod explicare: %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="563"/>
+      <location filename="../windows/editorwindow.cpp" line="569"/>
       <source>Auto-commit queries</source>
       <comment>sql editor</comment>
       <translation>Confirmă automat interogările</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="580"/>
+      <location filename="../windows/editorwindow.cpp" line="586"/>
       <source>Editor window settings</source>
       <comment>sql editor</comment>
       <translation>Setări fereastră editor</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="628"/>
+      <location filename="../windows/editorwindow.cpp" line="634"/>
       <source>Active database (%1/%2)</source>
       <translation>Bază de date activă (%1/%2)</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="777"/>
+      <location filename="../windows/editorwindow.cpp" line="785"/>
       <source>Save to file</source>
       <translation>Salvează în fișier</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="788"/>
+      <location filename="../windows/editorwindow.cpp" line="796"/>
       <source>Could not open file &apos;%1&apos; for writing: %2</source>
       <translation>Nu s-a putut deschide fișierul &apos;%1&apos; pentru scriere: %2</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="808"/>
+      <location filename="../windows/editorwindow.cpp" line="816"/>
       <source>Saved SQL contents to file: %1</source>
       <translation>Conținutul SQL a fost salvat în fișier: %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="831"/>
+      <location filename="../windows/editorwindow.cpp" line="839"/>
       <source>Failed to switch journal_mode to WAL. Manual commit mode is unavailable. Error: %1</source>
       <translation>Comutarea journal_mode la WAL a eșuat. Modul de confirmare manuală nu este disponibil. Eroare: %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="842"/>
+      <location filename="../windows/editorwindow.cpp" line="850"/>
       <source>Failed to open new database connection. Manual commit mode will not be enabled. Error: %1</source>
       <translation>Deschiderea unei noi conexiuni la baza de date a eșuat. Modul de confirmare manuală nu va fi activat. Eroare: %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="845"/>
+      <location filename="../windows/editorwindow.cpp" line="853"/>
       <source>The joirnal_mode will be switched back to %1.</source>
       <translation>Modul joirnal_mode va fi comutat înapoi la %1.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="969"/>
+      <location filename="../windows/editorwindow.cpp" line="980"/>
       <source>Query finished in %1 second(s). Rows affected: %2</source>
       <translation>Interogarea s-a terminat în %1 secundă(e). Rânduri afectate: %2</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="973"/>
+      <location filename="../windows/editorwindow.cpp" line="984"/>
       <source>Query finished in %1 second(s).</source>
       <translation>Interogarea s-a terminat în %1 secundă(e).</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1104"/>
+      <location filename="../windows/editorwindow.cpp" line="1119"/>
       <source>Clear execution history</source>
       <translation>Șterge istoricul de execuție</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1104"/>
+      <location filename="../windows/editorwindow.cpp" line="1119"/>
       <source>Are you sure you want to erase the entire SQL execution history? This cannot be undone.</source>
       <translation>Sigur doriți să ștergeți întregul istoric de execuție SQL? Aceasta nu poate fi anulată.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1142"/>
+      <location filename="../windows/editorwindow.cpp" line="1157"/>
       <source>Cannot export, because no export plugin is loaded.</source>
       <translation>Nu se poate exporta, deoarece nu este încărcat niciun plugin de export.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1170"/>
+      <location filename="../windows/editorwindow.cpp" line="1185"/>
       <source>Query auto-commit is now enabled in: %1</source>
       <comment>sql editor</comment>
       <translation>Confirmarea automată a interogărilor este acum activată în: %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1172"/>
+      <location filename="../windows/editorwindow.cpp" line="1187"/>
       <source>Query auto-commit is now disabled in: %1</source>
       <comment>sql editor</comment>
       <translation>Confirmarea automată a interogărilor este acum dezactivată în: %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1230"/>
-      <location filename="../windows/editorwindow.cpp" line="1234"/>
+      <location filename="../windows/editorwindow.cpp" line="1245"/>
+      <location filename="../windows/editorwindow.cpp" line="1249"/>
       <source>Apply changes to the transaction</source>
       <translation>Aplică modificările tranzacției</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1231"/>
-      <location filename="../windows/editorwindow.cpp" line="1235"/>
+      <location filename="../windows/editorwindow.cpp" line="1246"/>
+      <location filename="../windows/editorwindow.cpp" line="1250"/>
       <source>Discard changes in data view</source>
       <translation>Renunță la modificările din vizualizarea datelor</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1232"/>
+      <location filename="../windows/editorwindow.cpp" line="1247"/>
       <source>Apply selected changes to the transaction</source>
       <translation>Aplică modificările selectate tranzacției</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1233"/>
+      <location filename="../windows/editorwindow.cpp" line="1248"/>
       <source>Discard changes in selected cells</source>
       <translation>Renunță la modificările din celulele selectate</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1274"/>
+      <location filename="../windows/editorwindow.cpp" line="1289"/>
       <source>Cannot change database while having pending manual transaction. Please commit or rollback the transaction before changing the database.</source>
       <translation>Nu se poate schimba baza de date cât timp există o tranzacție manuală în așteptare. Confirmați sau anulați tranzacția înainte de a schimba baza de date.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1314"/>
+      <location filename="../windows/editorwindow.cpp" line="1329"/>
       <source>Manual transaction committed successfully.</source>
       <translation>Tranzacția manuală a fost confirmată cu succes.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1343"/>
+      <location filename="../windows/editorwindow.cpp" line="1358"/>
       <source>Manual transaction rolled back.</source>
       <translation>Tranzacția manuală a fost anulată.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1386"/>
+      <location filename="../windows/editorwindow.cpp" line="1401"/>
       <source>No database selected in the SQL editor. Cannot create a view for unknown database.</source>
       <translation>Nu este selectată nicio bază de date în editorul SQL. Nu se poate crea o vizualizare pentru o bază de date necunoscută.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1436"/>
+      <location filename="../windows/editorwindow.cpp" line="1451"/>
       <source>Editor window &quot;%1&quot; has uncommitted data.</source>
       <translation>Fereastra editorului &quot;%1&quot; are date neconfirmate.</translation>
     </message>
@@ -6322,7 +6342,7 @@ Introduceți un nume nou, unic, sau apăsați &apos;%1&apos; pentru a abandona o
       <translation>Micșorează dimensiunea fontului</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="779"/>
+      <location filename="../windows/editorwindow.cpp" line="787"/>
       <source>All files</source>
       <translation>Toate fișierele</translation>
     </message>
@@ -6337,7 +6357,7 @@ Introduceți un nume nou, unic, sau apăsați &apos;%1&apos; pentru a abandona o
       <translation>Selectați fișierul bazei de date noi</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="778"/>
+      <location filename="../windows/editorwindow.cpp" line="786"/>
       <source>SQL files</source>
       <translation>Fișiere SQL</translation>
     </message>
@@ -6363,67 +6383,67 @@ Introduceți un nume nou, unic, sau apăsați &apos;%1&apos; pentru a abandona o
       <translation>Tip fișier</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="30"/>
+      <location filename="../windows/editorwindow.h" line="31"/>
       <source>SQL editor window</source>
       <translation>Fereastra editorului SQL</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="31"/>
+      <location filename="../windows/editorwindow.h" line="32"/>
       <source>Execute query</source>
       <translation>Execută interogarea</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="32"/>
+      <location filename="../windows/editorwindow.h" line="33"/>
       <source>Execute single query under cursor</source>
       <translation>Execută o singură interogare de sub cursor</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="33"/>
+      <location filename="../windows/editorwindow.h" line="34"/>
       <source>Execute all queries in editor</source>
       <translation>Execută toate interogările din editor</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="34"/>
+      <location filename="../windows/editorwindow.h" line="35"/>
       <source>Execute EXPLAIN query</source>
       <translation>Execută interogarea EXPLAIN</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="35"/>
+      <location filename="../windows/editorwindow.h" line="36"/>
       <source>Export query results</source>
       <translation>Exportă rezultatele interogării</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="36"/>
+      <location filename="../windows/editorwindow.h" line="37"/>
       <source>Switch current working database to previous on the list</source>
       <translation>Comută baza de date de lucru curentă la cea anterioară din listă</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="37"/>
+      <location filename="../windows/editorwindow.h" line="38"/>
       <source>Switch current working database to next on the list</source>
       <translation>Comută baza de date de lucru curentă la cea următoare din listă</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="38"/>
+      <location filename="../windows/editorwindow.h" line="39"/>
       <source>Go to next editor tab</source>
       <translation>Mergi la fila următoare a editorului</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="39"/>
+      <location filename="../windows/editorwindow.h" line="40"/>
       <source>Go to previous editor tab</source>
       <translation>Mergi la fila anterioară a editorului</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="40"/>
+      <location filename="../windows/editorwindow.h" line="41"/>
       <source>Move keyboard input focus to the results view below</source>
       <translation>Mută focalizarea de introducere de la tastatură la vizualizarea rezultatelor de mai jos</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="41"/>
+      <location filename="../windows/editorwindow.h" line="42"/>
       <source>Move keyboard input focus to the SQL editor above</source>
       <translation>Mută focalizarea de introducere de la tastatură la editorul SQL de mai sus</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="42"/>
+      <location filename="../windows/editorwindow.h" line="43"/>
       <source>Delete selected SQL history entries</source>
       <translation>Șterge intrările selectate din istoricul SQL</translation>
     </message>
@@ -8455,7 +8475,7 @@ Doriți să confirmați structura sau doriți să reveniți la fila de structur�
   <context>
     <name>TaskBar</name>
     <message>
-      <location filename="../taskbar.cpp" line="519"/>
+      <location filename="../taskbar.cpp" line="531"/>
       <source>Wrap window list into multiple rows</source>
       <translation type="unfinished">Wrap window list into multiple rows</translation>
     </message>

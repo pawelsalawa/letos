@@ -2294,59 +2294,59 @@
   <context>
     <name>DataView</name>
     <message>
-      <location filename="../dataview.cpp" line="125"/>
+      <location filename="../dataview.cpp" line="126"/>
       <source>Filter data</source>
       <comment>data view</comment>
       <translation>Adatok szűrése</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="126"/>
+      <location filename="../dataview.cpp" line="127"/>
       <source>Filter by value in any column</source>
       <comment>data view</comment>
       <translation>Szűrés bármely oszlopban lévő érték alapján</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="135"/>
+      <location filename="../dataview.cpp" line="136"/>
       <source>Grid view</source>
       <translation>Rácsnézet</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="136"/>
+      <location filename="../dataview.cpp" line="137"/>
       <source>Form view</source>
       <translation>Űrlapnézet</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="239"/>
+      <location filename="../dataview.cpp" line="240"/>
       <source>Find in data</source>
       <comment>data view</comment>
       <translation>Keresés az adatokban</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="240"/>
+      <location filename="../dataview.cpp" line="241"/>
       <source>Refresh table data</source>
       <comment>data view</comment>
       <translation>Táblaadatok frissítése</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="256"/>
+      <location filename="../dataview.cpp" line="259"/>
       <source>First page</source>
       <comment>data view</comment>
       <translation>Első oldal</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="257"/>
+      <location filename="../dataview.cpp" line="260"/>
       <source>Previous page</source>
       <comment>data view</comment>
       <translation>Előző oldal</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="259"/>
+      <location filename="../dataview.cpp" line="262"/>
       <source>Next page</source>
       <comment>data view</comment>
       <translation>Következő oldal</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="260"/>
+      <location filename="../dataview.cpp" line="263"/>
       <source>Last page</source>
       <comment>data view</comment>
       <translation>Utolsó oldal</translation>
@@ -2370,28 +2370,28 @@
       <translation>Az aktuális oldalon elérhető sorok: %1 - %2</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="811"/>
+      <location filename="../dataview.cpp" line="894"/>
       <source>Sum: %1</source>
       <translation>Összeg: %1</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="964"/>
+      <location filename="../dataview.cpp" line="1046"/>
       <source>Total pages available: %1</source>
       <translation>Elérhető oldalak összesen: %1</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="974"/>
+      <location filename="../dataview.cpp" line="1056"/>
       <source>Total rows loaded: %1</source>
       <translation>Betöltött sorok összesen: %1</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1370"/>
+      <location filename="../dataview.cpp" line="1488"/>
       <source>Filter by text (if contains)</source>
       <comment>data view</comment>
       <translation>Szűrés szöveg szerint (ha tartalmazza)</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1371"/>
+      <location filename="../dataview.cpp" line="1489"/>
       <source>Filter strictly by text (if equals)</source>
       <comment>data view</comment>
       <translation>Szigorú szűrés szöveg szerint (ha egyenlő)</translation>
@@ -2403,13 +2403,13 @@
       <translation>Fülek felül</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="54"/>
+      <location filename="../dataview.cpp" line="55"/>
       <source>Sum of values in selected cells</source>
       <comment>data view</comment>
       <translation>A kijelölt cellák értékeinek összege</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="105"/>
+      <location filename="../dataview.cpp" line="106"/>
       <source>Row:</source>
       <translation>Sor:</translation>
     </message>
@@ -2438,42 +2438,42 @@
       <translation>Új sorok elhelyezése az adatnézet végén</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="987"/>
+      <location filename="../dataview.cpp" line="1069"/>
       <source>Total number of rows is being counted.
 Browsing other pages will be possible after the row counting is done.</source>
       <translation>A sorok teljes számának számlálása folyamatban van.
 Más oldalak böngészése a sorszámlálás befejezése után lesz lehetséges.</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1337"/>
+      <location filename="../dataview.cpp" line="1439"/>
       <source>Filter</source>
       <translation>Szűrő</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1340"/>
+      <location filename="../dataview.cpp" line="1442"/>
       <source>Hit Enter key or press &quot;Apply filter&quot; button on toolbar to apply new value.</source>
       <translation>Nyomja meg az Enter billentyűt, vagy kattintson az eszköztáron a &quot;Szűrő alkalmazása&quot; gombra az új érték alkalmazásához.</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1372"/>
+      <location filename="../dataview.cpp" line="1490"/>
       <source>Filter by the Regular Expression</source>
       <comment>data view</comment>
       <translation>Szűrés reguláris kifejezéssel</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1373"/>
+      <location filename="../dataview.cpp" line="1491"/>
       <source>Filter by SQL expression</source>
       <comment>data view</comment>
       <translation>Szűrés SQL-kifejezéssel</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1392"/>
+      <location filename="../dataview.cpp" line="1510"/>
       <source>Show filter inputs per column</source>
       <comment>data view</comment>
       <translation>Oszloponkénti szűrőmezők megjelenítése</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1396"/>
+      <location filename="../dataview.cpp" line="1514"/>
       <source>Apply filter</source>
       <comment>data view</comment>
       <translation>Szűrő alkalmazása</translation>
@@ -2624,70 +2624,70 @@ Más oldalak böngészése a sorszámlálás befejezése után lesz lehetséges.
   <context>
     <name>DbObjectDialogs</name>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="176"/>
+      <location filename="../dbobjectdialogs.cpp" line="179"/>
       <source>Delete table</source>
       <translation>Tábla törlése</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="177"/>
+      <location filename="../dbobjectdialogs.cpp" line="180"/>
       <source>Are you sure you want to delete table %1?</source>
       <translation>Biztosan törölni szeretné a %1 táblát?</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="181"/>
+      <location filename="../dbobjectdialogs.cpp" line="184"/>
       <source>Delete index</source>
       <translation>Index törlése</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="182"/>
+      <location filename="../dbobjectdialogs.cpp" line="185"/>
       <source>Are you sure you want to delete index %1?</source>
       <translation>Biztosan törölni szeretné a %1 indexet?</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="186"/>
+      <location filename="../dbobjectdialogs.cpp" line="189"/>
       <source>Delete trigger</source>
       <translation>Trigger törlése</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="187"/>
+      <location filename="../dbobjectdialogs.cpp" line="190"/>
       <source>Are you sure you want to delete trigger %1?</source>
       <translation>Biztosan törölni szeretné a %1 triggert?</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="191"/>
+      <location filename="../dbobjectdialogs.cpp" line="194"/>
       <source>Delete view</source>
       <translation>Nézet törlése</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="192"/>
+      <location filename="../dbobjectdialogs.cpp" line="195"/>
       <source>Are you sure you want to delete view %1?</source>
       <translation>Biztosan törölni szeretné a %1 nézetet?</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="214"/>
-      <location filename="../dbobjectdialogs.cpp" line="346"/>
+      <location filename="../dbobjectdialogs.cpp" line="217"/>
+      <location filename="../dbobjectdialogs.cpp" line="349"/>
       <source>Error while dropping %1: %2</source>
       <translation>Hiba a %1 eldobásakor: %2</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="322"/>
+      <location filename="../dbobjectdialogs.cpp" line="325"/>
       <source>Delete objects</source>
       <translation>Objektumok törlése</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="323"/>
+      <location filename="../dbobjectdialogs.cpp" line="326"/>
       <source>Are you sure you want to delete following objects:
 %1</source>
       <translation>Biztosan törölni szeretné a következő objektumokat:
 %1</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="330"/>
+      <location filename="../dbobjectdialogs.cpp" line="333"/>
       <source>Cannot start transaction. Details: %1</source>
       <translation>Nem lehet elindítani a tranzakciót. Részletek: %1</translation>
     </message>
     <message>
-      <location filename="../dbobjectdialogs.cpp" line="357"/>
+      <location filename="../dbobjectdialogs.cpp" line="360"/>
       <source>Cannot commit transaction. Details: %1</source>
       <translation>Nem lehet véglegesíteni a tranzakciót. Részletek: %1</translation>
     </message>
@@ -2700,457 +2700,477 @@ Más oldalak böngészése a sorszámlálás befejezése után lesz lehetséges.
       <translation>Adatbázisok</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2571"/>
+      <location filename="../dbtree/dbtree.cpp" line="2591"/>
       <source>Filter by name</source>
       <translation>Szűrés név szerint</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="143"/>
+      <location filename="../dbtree/dbtree.cpp" line="144"/>
       <source>Copy</source>
       <translation>Másolás</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="144"/>
+      <location filename="../dbtree/dbtree.cpp" line="145"/>
       <source>Paste</source>
       <translation>Beillesztés</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="145"/>
+      <location filename="../dbtree/dbtree.cpp" line="146"/>
       <source>Select all</source>
       <translation>Összes kijelölése</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="146"/>
+      <location filename="../dbtree/dbtree.cpp" line="147"/>
       <source>Create a group</source>
       <translation>Csoport létrehozása</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="147"/>
+      <location filename="../dbtree/dbtree.cpp" line="148"/>
       <source>Delete the group</source>
       <translation>Csoport törlése</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="148"/>
+      <location filename="../dbtree/dbtree.cpp" line="149"/>
       <source>Rename the group</source>
       <translation>Csoport átnevezése</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="153"/>
+      <location filename="../dbtree/dbtree.cpp" line="154"/>
       <source>&amp;Edit the database</source>
       <translation>Adatbázis &amp;szerkesztése</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="155"/>
+      <location filename="../dbtree/dbtree.cpp" line="156"/>
       <source>&amp;Remove the database</source>
       <translation>Adatbázis &amp;eltávolítása</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="156"/>
+      <location filename="../dbtree/dbtree.cpp" line="157"/>
       <source>&amp;Connect to the database</source>
       <translation>&amp;Kapcsolódás az adatbázishoz</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="157"/>
+      <location filename="../dbtree/dbtree.cpp" line="158"/>
       <source>&amp;Disconnect from the database</source>
       <translation>&amp;Leválasztás az adatbázisról</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="160"/>
+      <location filename="../dbtree/dbtree.cpp" line="161"/>
       <source>Vac&amp;uum</source>
       <translation>Váku&amp;umozás</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="161"/>
+      <location filename="../dbtree/dbtree.cpp" line="162"/>
       <source>&amp;Integrity check</source>
       <translation>&amp;Integritás-ellenőrzés</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="162"/>
+      <location filename="../dbtree/dbtree.cpp" line="163"/>
       <source>Create a &amp;table</source>
       <translation>&amp;Tábla létrehozása</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="163"/>
+      <location filename="../dbtree/dbtree.cpp" line="164"/>
       <source>Edit the t&amp;able</source>
       <translation>Tá&amp;bla szerkesztése</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="165"/>
+      <location filename="../dbtree/dbtree.cpp" line="166"/>
       <source>Delete the ta&amp;ble</source>
       <translation>Tábla tö&amp;rlése</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="166"/>
+      <location filename="../dbtree/dbtree.cpp" line="167"/>
       <source>Export the table</source>
       <translation>Tábla exportálása</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="167"/>
+      <location filename="../dbtree/dbtree.cpp" line="168"/>
       <source>Import into the table</source>
       <translation>Importálás a táblába</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="169"/>
+      <location filename="../dbtree/dbtree.cpp" line="170"/>
       <source>Populate table</source>
       <translation>Tábla feltöltése</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="170"/>
+      <location filename="../dbtree/dbtree.cpp" line="171"/>
       <source>Create similar table</source>
       <translation>Hasonló tábla létrehozása</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="171"/>
+      <location filename="../dbtree/dbtree.cpp" line="172"/>
       <source>Reset autoincrement sequence</source>
       <translation>Automatikus növekmény sorozat visszaállítása</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="172"/>
+      <location filename="../dbtree/dbtree.cpp" line="173"/>
       <source>Create an &amp;index</source>
       <translation>&amp;Index létrehozása</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="173"/>
+      <location filename="../dbtree/dbtree.cpp" line="174"/>
       <source>Edit the i&amp;ndex</source>
       <translation>In&amp;dex szerkesztése</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="175"/>
+      <location filename="../dbtree/dbtree.cpp" line="176"/>
       <source>Delete the in&amp;dex</source>
       <translation>Inde&amp;x törlése</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="176"/>
+      <location filename="../dbtree/dbtree.cpp" line="177"/>
       <source>Create a trig&amp;ger</source>
       <translation>Tri&amp;gger létrehozása</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="177"/>
+      <location filename="../dbtree/dbtree.cpp" line="178"/>
       <source>Edit the trigg&amp;er</source>
       <translation>Trigger szer&amp;kesztése</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="179"/>
+      <location filename="../dbtree/dbtree.cpp" line="180"/>
       <source>Delete the trigge&amp;r</source>
       <translation>Trigger tö&amp;rlése</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="180"/>
+      <location filename="../dbtree/dbtree.cpp" line="181"/>
       <source>Create a &amp;view</source>
       <translation>&amp;Nézet létrehozása</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="181"/>
+      <location filename="../dbtree/dbtree.cpp" line="182"/>
       <source>Edit the v&amp;iew</source>
       <translation>Né&amp;zet szerkesztése</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="183"/>
+      <location filename="../dbtree/dbtree.cpp" line="184"/>
       <source>Delete the vi&amp;ew</source>
       <translation>Nézet tö&amp;rlése</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="184"/>
+      <location filename="../dbtree/dbtree.cpp" line="185"/>
       <source>Add a column</source>
       <translation>Oszlop hozzáadása</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="185"/>
+      <location filename="../dbtree/dbtree.cpp" line="186"/>
       <source>Edit the column</source>
       <translation>Oszlop szerkesztése</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="187"/>
+      <location filename="../dbtree/dbtree.cpp" line="188"/>
       <source>Delete the column</source>
       <translation>Oszlop törlése</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="188"/>
+      <location filename="../dbtree/dbtree.cpp" line="189"/>
       <source>Delete selected items</source>
       <translation>Kijelölt elemek törlése</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="208"/>
+      <location filename="../dbtree/dbtree.cpp" line="209"/>
       <source>Clear filter</source>
       <translation>Szűrő törlése</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="189"/>
+      <location filename="../dbtree/dbtree.cpp" line="190"/>
       <source>&amp;Refresh all database schemas</source>
       <translation>Összes adatbázisséma &amp;frissítése</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="149"/>
+      <location filename="../dbtree/dbtree.cpp" line="150"/>
       <source>&amp;Create new database</source>
       <translation>Ú&amp;j adatbázis létrehozása</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="150"/>
+      <location filename="../dbtree/dbtree.cpp" line="151"/>
       <source>&amp;Open existing database</source>
       <translation>Meglévő adatbázis &amp;megnyitása</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="151"/>
+      <location filename="../dbtree/dbtree.cpp" line="152"/>
       <source>&amp;Open existing database or SQL file</source>
       <translation>Meglévő adatbázis vagy SQL-fájl &amp;megnyitása</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="152"/>
+      <location filename="../dbtree/dbtree.cpp" line="153"/>
       <source>Add a database</source>
       <translation>Adatbázis hozzáadása</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="154"/>
+      <location filename="../dbtree/dbtree.cpp" line="155"/>
       <source>Rename the database</source>
       <translation>Adatbázis átnevezése</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="158"/>
+      <location filename="../dbtree/dbtree.cpp" line="159"/>
       <source>&amp;Import</source>
       <translation>&amp;Importálás</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="159"/>
+      <location filename="../dbtree/dbtree.cpp" line="160"/>
       <source>&amp;Export</source>
       <translation>&amp;Exportálás</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="164"/>
+      <location filename="../dbtree/dbtree.cpp" line="165"/>
       <source>Rename the table</source>
       <translation>Tábla átnevezése</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="168"/>
+      <location filename="../dbtree/dbtree.cpp" line="169"/>
       <source>Export the view</source>
       <translation>Nézet exportálása</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="174"/>
+      <location filename="../dbtree/dbtree.cpp" line="175"/>
       <source>Rename the index</source>
       <translation>Index átnevezése</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="178"/>
+      <location filename="../dbtree/dbtree.cpp" line="179"/>
       <source>Rename the trigger</source>
       <translation>Trigger átnevezése</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="182"/>
+      <location filename="../dbtree/dbtree.cpp" line="183"/>
       <source>Rename the view</source>
       <translation>Nézet átnevezése</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="186"/>
+      <location filename="../dbtree/dbtree.cpp" line="187"/>
       <source>Rename the column</source>
       <translation>Oszlop átnevezése</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="190"/>
+      <location filename="../dbtree/dbtree.cpp" line="191"/>
       <source>Re&amp;fresh selected database schema</source>
       <translation>Kijelölt adatbázisséma &amp;frissítése</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="191"/>
-      <location filename="../dbtree/dbtree.cpp" line="1953"/>
+      <location filename="../dbtree/dbtree.cpp" line="192"/>
+      <location filename="../dbtree/dbtree.cpp" line="1973"/>
       <source>Erase table data</source>
       <translation>Táblaadatok törlése</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="193"/>
-      <location filename="../dbtree/dbtree.cpp" line="196"/>
-      <location filename="../dbtree/dbtree.cpp" line="199"/>
+      <location filename="../dbtree/dbtree.cpp" line="194"/>
+      <location filename="../dbtree/dbtree.cpp" line="197"/>
+      <location filename="../dbtree/dbtree.cpp" line="200"/>
       <source>Drag</source>
       <comment>dbtree table action shortcut</comment>
       <translation>Húzás</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="202"/>
+      <location filename="../dbtree/dbtree.cpp" line="203"/>
       <source>Open file&apos;s directory</source>
       <translation>A fájl könyvtárának megnyitása</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="203"/>
+      <location filename="../dbtree/dbtree.cpp" line="204"/>
       <source>Execute SQL from file</source>
       <translation>SQL végrehajtása fájlból</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="204"/>
+      <location filename="../dbtree/dbtree.cpp" line="205"/>
       <source>Increase font size</source>
       <comment>database list</comment>
       <translation>Betűméret növelése</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="205"/>
+      <location filename="../dbtree/dbtree.cpp" line="206"/>
       <source>Decrease font size</source>
       <comment>database list</comment>
       <translation>Betűméret csökkentése</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="418"/>
-      <location filename="../dbtree/dbtree.cpp" line="425"/>
+      <location filename="../dbtree/dbtree.cpp" line="419"/>
+      <location filename="../dbtree/dbtree.cpp" line="426"/>
       <source>Database</source>
       <translation>Adatbázis</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="437"/>
+      <location filename="../dbtree/dbtree.cpp" line="438"/>
       <source>Grouping</source>
       <translation>Csoportosítás</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="442"/>
+      <location filename="../dbtree/dbtree.cpp" line="443"/>
       <source>Generate query for table</source>
       <translation>Lekérdezés generálása táblához</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="448"/>
+      <location filename="../dbtree/dbtree.cpp" line="449"/>
       <source>Generate query for view</source>
       <translation>Lekérdezés generálása nézethez</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1335"/>
-      <location filename="../dbtree/dbtree.cpp" line="1338"/>
+      <location filename="../dbtree/dbtree.cpp" line="822"/>
+      <source>Sort databases</source>
+      <translation type="unfinished">Sort databases</translation>
+    </message>
+    <message>
+      <location filename="../dbtree/dbtree.cpp" line="832"/>
+      <source>Manual order</source>
+      <translation type="unfinished">Manual order</translation>
+    </message>
+    <message>
+      <location filename="../dbtree/dbtree.cpp" line="833"/>
+      <source>Alphabetical</source>
+      <translation type="unfinished">Alphabetical</translation>
+    </message>
+    <message>
+      <location filename="../dbtree/dbtree.cpp" line="834"/>
+      <source>Recently used</source>
+      <translation type="unfinished">Recently used</translation>
+    </message>
+    <message>
+      <location filename="../dbtree/dbtree.cpp" line="1354"/>
+      <location filename="../dbtree/dbtree.cpp" line="1357"/>
       <source>Create group</source>
       <translation>Csoport létrehozása</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1335"/>
+      <location filename="../dbtree/dbtree.cpp" line="1354"/>
       <source>Group name</source>
       <translation>Csoport neve</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1338"/>
+      <location filename="../dbtree/dbtree.cpp" line="1357"/>
       <source>Entry with name %1 already exists in group %2.</source>
       <translation>A %1 nevű bejegyzés már létezik a %2 csoportban.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1380"/>
+      <location filename="../dbtree/dbtree.cpp" line="1399"/>
       <source>Delete group</source>
       <translation>Csoport törlése</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1381"/>
+      <location filename="../dbtree/dbtree.cpp" line="1400"/>
       <source>Are you sure you want to delete groups: %1?
 All objects from these groups will be moved to respective parent groups.</source>
       <translation>Biztosan törölni szeretné a következő csoportokat: %1?
 E csoportok összes objektuma a megfelelő szülőcsoportba kerül át.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1513"/>
+      <location filename="../dbtree/dbtree.cpp" line="1532"/>
       <source>Are you sure you want to remove database &apos;%1&apos; from the list?</source>
       <translation>Biztosan el szeretné távolítani a &apos;%1&apos; adatbázist a listáról?</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1521"/>
+      <location filename="../dbtree/dbtree.cpp" line="1540"/>
       <source>Are you sure you want to remove following databases from the list:
 %1</source>
       <translation>Biztosan el szeretné távolítani a következő adatbázisokat a listáról:
 %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1523"/>
+      <location filename="../dbtree/dbtree.cpp" line="1542"/>
       <source>Remove database</source>
       <translation>Adatbázis eltávolítása</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1578"/>
-      <location filename="../dbtree/dbtree.cpp" line="1783"/>
+      <location filename="../dbtree/dbtree.cpp" line="1598"/>
+      <location filename="../dbtree/dbtree.cpp" line="1803"/>
       <source>Cannot import, because no import plugin is loaded.</source>
       <translation>Nem lehet importálni, mert nincs betöltve importáló bővítmény.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1598"/>
-      <location filename="../dbtree/dbtree.cpp" line="1758"/>
-      <location filename="../dbtree/dbtree.cpp" line="1828"/>
+      <location filename="../dbtree/dbtree.cpp" line="1618"/>
+      <location filename="../dbtree/dbtree.cpp" line="1778"/>
+      <location filename="../dbtree/dbtree.cpp" line="1848"/>
       <source>Cannot export, because no export plugin is loaded.</source>
       <translation>Nem lehet exportálni, mert nincs betöltve exportáló bővítmény.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1874"/>
+      <location filename="../dbtree/dbtree.cpp" line="1894"/>
       <source>Vacuum (%1)</source>
       <translation>Vákuumozás (%1)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1888"/>
+      <location filename="../dbtree/dbtree.cpp" line="1908"/>
       <source>Integrity check (%1)</source>
       <translation>Integritás-ellenőrzés (%1)</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1924"/>
+      <location filename="../dbtree/dbtree.cpp" line="1944"/>
       <source>Reset autoincrement</source>
       <translation>Automatikus növekmény visszaállítása</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1924"/>
+      <location filename="../dbtree/dbtree.cpp" line="1944"/>
       <source>Are you sure you want to reset autoincrement value for table &apos;%1&apos;?</source>
       <translation>Biztosan vissza szeretné állítani az automatikus növekmény értékét a &apos;%1&apos; táblához?</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1931"/>
+      <location filename="../dbtree/dbtree.cpp" line="1951"/>
       <source>An error occurred while trying to reset autoincrement value for table &apos;%1&apos;: %2</source>
       <translation>Hiba történt az automatikus növekmény értékének visszaállítása közben a &apos;%1&apos; táblához: %2</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1933"/>
+      <location filename="../dbtree/dbtree.cpp" line="1953"/>
       <source>Autoincrement value for table &apos;%1&apos; has been reset successfully.</source>
       <translation>A &apos;%1&apos; tábla automatikus növekmény értéke sikeresen vissza lett állítva.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1953"/>
+      <location filename="../dbtree/dbtree.cpp" line="1973"/>
       <source>Are you sure you want to delete all data from table(s): %1?</source>
       <translation>Biztosan törölni szeretné az összes adatot a táblá(k)ból: %1?</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1965"/>
+      <location filename="../dbtree/dbtree.cpp" line="1985"/>
       <source>An error occurred while trying to delete data from table &apos;%1&apos;: %2</source>
       <translation>Hiba történt az adatok törlése közben a &apos;%1&apos; táblából: %2</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="1969"/>
+      <location filename="../dbtree/dbtree.cpp" line="1989"/>
       <source>All data has been deleted for table &apos;%1&apos;.</source>
       <translation>A &apos;%1&apos; tábla összes adata törölve lett.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2108"/>
+      <location filename="../dbtree/dbtree.cpp" line="2128"/>
       <source>Following objects will be deleted: %1.</source>
       <translation>A következő objektumok törölve lesznek: %1.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2111"/>
+      <location filename="../dbtree/dbtree.cpp" line="2131"/>
       <source>Following databases will be removed from list: %1.</source>
       <translation>A következő adatbázisok el lesznek távolítva a listáról: %1.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2114"/>
+      <location filename="../dbtree/dbtree.cpp" line="2134"/>
       <source>Remainig objects from deleted group will be moved in place where the group used to be.</source>
       <translation>A törölt csoportból megmaradó objektumok arra a helyre kerülnek, ahol a csoport volt.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2116"/>
+      <location filename="../dbtree/dbtree.cpp" line="2136"/>
       <source>%1&lt;br&gt;&lt;br&gt;Are you sure you want to continue?</source>
       <translation>%1&lt;br&gt;&lt;br&gt;Biztosan folytatni szeretné?</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2118"/>
+      <location filename="../dbtree/dbtree.cpp" line="2138"/>
       <source>Delete objects</source>
       <translation>Objektumok törlése</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2299"/>
+      <location filename="../dbtree/dbtree.cpp" line="2319"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;List sync enabled.&lt;/p&gt;&lt;p&gt;Click to disable.&lt;/p&gt;&lt;p&gt;The list follows the active window and automatically selects and reveals the corresponding database object.&lt;/p&gt;&lt;/body&gt;&lt;/html</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;Lista szinkronizálása engedélyezve.&lt;/p&gt;&lt;p&gt;Kattintson a letiltáshoz.&lt;/p&gt;&lt;p&gt;A lista követi az aktív ablakot, és automatikusan kiválasztja és megjeleníti a megfelelő adatbázis-objektumot.&lt;/p&gt;&lt;/body&gt;&lt;/html</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2314"/>
+      <location filename="../dbtree/dbtree.cpp" line="2334"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;List sync disabled.&lt;/p&gt;&lt;p&gt;Click to enable.&lt;/p&gt;&lt;p&gt;When enabled, the object tree will follow the active editor and automatically select the corresponding database object.&lt;/p&gt;&lt;/body&gt;&lt;/html</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;Lista szinkronizálása letiltva.&lt;/p&gt;&lt;p&gt;Kattintson az engedélyezéshez.&lt;/p&gt;&lt;p&gt;Engedélyezés esetén az objektumfa követi az aktív szerkesztőt, és automatikusan kiválasztja a megfelelő adatbázis-objektumot.&lt;/p&gt;&lt;/body&gt;&lt;/html</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2597"/>
+      <location filename="../dbtree/dbtree.cpp" line="2617"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;Connected.&lt;/p&gt;&lt;p&gt;Click here to disconnect, or middle-click on the database.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;Kapcsolódva.&lt;/p&gt;&lt;p&gt;Kattintson ide a leválasztáshoz, vagy kattintson középső gombbal az adatbázisra.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtree.cpp" line="2605"/>
+      <location filename="../dbtree/dbtree.cpp" line="2625"/>
       <source>&lt;html&gt;&lt;body&gt;&lt;p&gt;Disconnected.&lt;/p&gt;&lt;p&gt;Click here to connect, or double-click on the database.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
       <translation>&lt;html&gt;&lt;body&gt;&lt;p&gt;Leválasztva.&lt;/p&gt;&lt;p&gt;Kattintson ide a kapcsolódáshoz, vagy kattintson duplán az adatbázisra.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -3185,148 +3205,148 @@ E csoportok összes objektuma a megfelelő szülőcsoportba kerül át.</transla
   <context>
     <name>DbTreeModel</name>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="500"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="718"/>
       <source>Database: %1</source>
       <comment>dbtree tooltip</comment>
       <translation>Adatbázis: %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="501"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="719"/>
       <source>URI:</source>
       <comment>dbtree tooltip</comment>
       <translation>URI:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="505"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="723"/>
       <source>Format:</source>
       <comment>dbtree tooltip</comment>
       <translation>Formátum:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="508"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="726"/>
       <source>File size:</source>
       <comment>dbtree tooltip</comment>
       <translation>Fájlméret:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="511"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="729"/>
       <source>Encoding:</source>
       <comment>dbtree tooltip</comment>
       <translation>Kódolás:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="516"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="734"/>
       <source>Error:</source>
       <comment>dbtree tooltip</comment>
       <translation>Hiba:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="520"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="738"/>
       <source>Double-click to edit this database</source>
       <comment>dbtree tooltip</comment>
       <translation>Kattintson duplán az adatbázis szerkesztéséhez</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="522"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="740"/>
       <source>Double-click to connect to this database</source>
       <comment>dbtree tooltip</comment>
       <translation>Kattintson duplán az adatbázishoz való kapcsolódáshoz</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="532"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="750"/>
       <source>Table : %1</source>
       <comment>dbtree tooltip</comment>
       <translation>Tábla : %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="555"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="773"/>
       <source>Columns (%1):</source>
       <comment>dbtree tooltip</comment>
       <translation>Oszlopok (%1):</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="558"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="776"/>
       <source>Indexes (%1):</source>
       <comment>dbtree tooltip</comment>
       <translation>Indexek (%1):</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="561"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="779"/>
       <source>Triggers (%1):</source>
       <comment>dbtree tooltip</comment>
       <translation>Triggerek (%1):</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1349"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1612"/>
       <source>Copy</source>
       <translation>Másolás</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1350"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1613"/>
       <source>Move</source>
       <translation>Áthelyezés</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1352"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1615"/>
       <source>Include data</source>
       <translation>Adatok belefoglalása</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1353"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1616"/>
       <source>Include indexes</source>
       <translation>Indexek belefoglalása</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1354"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1617"/>
       <source>Include triggers</source>
       <translation>Triggerek belefoglalása</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1356"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1619"/>
       <source>Abort</source>
       <translation>Megszakítás</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1415"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1678"/>
       <source>Could not add dropped database file &apos;%1&apos; automatically. Manual setup is necessary.</source>
       <translation>Nem sikerült automatikusan hozzáadni a bedobott &apos;%1&apos; adatbázisfájlt. Kézi beállítás szükséges.</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1494"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1757"/>
       <source>Referenced tables</source>
       <translation>Hivatkozott táblák</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1495"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1758"/>
       <source>Do you want to include following referenced tables as well:
 %1</source>
       <translation>Szeretné a következő hivatkozott táblákat is belefoglalni:
 %1</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1504"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1767"/>
       <source>Name conflict</source>
       <translation>Névütközés</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1505"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1768"/>
       <source>Following object already exists in the target database.
 Please enter new, unique name, or press &apos;%1&apos; to abort the operation:</source>
       <translation>A következő objektum már létezik a céladatbázisban.
 Adjon meg új, egyedi nevet, vagy nyomja meg a &apos;%1&apos; gombot a művelet megszakításához:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1518"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1781"/>
       <source>SQL statements conversion</source>
       <translation>SQL-utasítások konverziója</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1526"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1789"/>
       <source>Following error occurred while converting SQL statements to the target SQLite version:</source>
       <translation>A következő hiba történt az SQL-utasítások cél SQLite-verzióra konvertálása közben:</translation>
     </message>
     <message>
-      <location filename="../dbtree/dbtreemodel.cpp" line="1527"/>
+      <location filename="../dbtree/dbtreemodel.cpp" line="1790"/>
       <source>Would you like to ignore those errors and proceed?</source>
       <translation>Szeretné figyelmen kívül hagyni ezeket a hibákat, és folytatni?</translation>
     </message>
@@ -3417,270 +3437,270 @@ Adjon meg új, egyedi nevet, vagy nyomja meg a &apos;%1&apos; gombot a művelet 
       <translation>Előzmények</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="203"/>
-      <location filename="../windows/editorwindow.cpp" line="205"/>
+      <location filename="../windows/editorwindow.cpp" line="209"/>
+      <location filename="../windows/editorwindow.cpp" line="211"/>
       <source>SQL editor %1</source>
       <translation>SQL-szerkesztő %1</translation>
     </message>
     <message>
       <location filename="../windows/editorwindow.ui" line="99"/>
-      <location filename="../windows/editorwindow.cpp" line="420"/>
+      <location filename="../windows/editorwindow.cpp" line="426"/>
       <source>Results</source>
       <translation>Eredmények</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="471"/>
+      <location filename="../windows/editorwindow.cpp" line="477"/>
       <source>Execute query</source>
       <translation>Lekérdezés végrehajtása</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="472"/>
+      <location filename="../windows/editorwindow.cpp" line="478"/>
       <source>Explain query</source>
       <translation>Lekérdezés magyarázata</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="493"/>
+      <location filename="../windows/editorwindow.cpp" line="499"/>
       <source>Clear execution history</source>
       <comment>sql editor</comment>
       <translation>Végrehajtási előzmények törlése</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="499"/>
+      <location filename="../windows/editorwindow.cpp" line="505"/>
       <source>Focus results on the same tab</source>
       <comment>sql editor</comment>
       <translation>Fókusz áthelyezése az eredményekre ugyanazon a lapon</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="500"/>
+      <location filename="../windows/editorwindow.cpp" line="506"/>
       <source>Focus SQL editor on the same tab</source>
       <comment>sql editor</comment>
       <translation>Fókusz áthelyezése az SQL-szerkesztőre ugyanazon a lapon</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="505"/>
+      <location filename="../windows/editorwindow.cpp" line="511"/>
       <source>Export results</source>
       <comment>sql editor</comment>
       <translation>Eredmények exportálása</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="487"/>
+      <location filename="../windows/editorwindow.cpp" line="493"/>
       <source>Create view from query</source>
       <comment>sql editor</comment>
       <translation>Nézet létrehozása lekérdezésből</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="474"/>
+      <location filename="../windows/editorwindow.cpp" line="480"/>
       <source>Commit</source>
       <translation>Véglegesítés</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="475"/>
+      <location filename="../windows/editorwindow.cpp" line="481"/>
       <source>Rollback</source>
       <translation>Visszagörgetés</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="489"/>
+      <location filename="../windows/editorwindow.cpp" line="495"/>
       <source>Previous database</source>
       <translation>Előző adatbázis</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="490"/>
+      <location filename="../windows/editorwindow.cpp" line="496"/>
       <source>Next database</source>
       <translation>Következő adatbázis</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="494"/>
+      <location filename="../windows/editorwindow.cpp" line="500"/>
       <source>Export execution history</source>
       <comment>sql editor</comment>
       <translation>Végrehajtási előzmények exportálása</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="497"/>
+      <location filename="../windows/editorwindow.cpp" line="503"/>
       <source>Show next tab</source>
       <comment>sql editor</comment>
       <translation>Következő fül megjelenítése</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="498"/>
+      <location filename="../windows/editorwindow.cpp" line="504"/>
       <source>Show previous tab</source>
       <comment>sql editor</comment>
       <translation>Előző fül megjelenítése</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="501"/>
+      <location filename="../windows/editorwindow.cpp" line="507"/>
       <source>Export selected SQL history entries</source>
       <comment>sql editor</comment>
       <translation>Kijelölt SQL-előzménybejegyzések exportálása</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="502"/>
+      <location filename="../windows/editorwindow.cpp" line="508"/>
       <source>Delete selected SQL history entries</source>
       <comment>sql editor</comment>
       <translation>Kijelölt SQL-előzménybejegyzések törlése</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="503"/>
+      <location filename="../windows/editorwindow.cpp" line="509"/>
       <source>Execute single query under cursor</source>
       <translation>A kurzor alatti egyetlen lekérdezés végrehajtása</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="504"/>
+      <location filename="../windows/editorwindow.cpp" line="510"/>
       <source>Execute all queries in editor</source>
       <translation>A szerkesztőben lévő összes lekérdezés végrehajtása</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="525"/>
+      <location filename="../windows/editorwindow.cpp" line="531"/>
       <source>Results layout: Separate tab</source>
       <comment>sql editor</comment>
       <translation>Eredmények elrendezése: külön lap</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="526"/>
+      <location filename="../windows/editorwindow.cpp" line="532"/>
       <source>Results layout: Below editor</source>
       <comment>sql editor</comment>
       <translation>Eredmények elrendezése: a szerkesztő alatt</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="527"/>
+      <location filename="../windows/editorwindow.cpp" line="533"/>
       <source>Results layout: Right of editor</source>
       <comment>sql editor</comment>
       <translation>Eredmények elrendezése: a szerkesztőtől jobbra</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="542"/>
-      <location filename="../windows/editorwindow.cpp" line="543"/>
+      <location filename="../windows/editorwindow.cpp" line="548"/>
+      <location filename="../windows/editorwindow.cpp" line="549"/>
       <source>Explain mode: %1</source>
       <comment>sql editor</comment>
       <translation>Magyarázó mód: %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="563"/>
+      <location filename="../windows/editorwindow.cpp" line="569"/>
       <source>Auto-commit queries</source>
       <comment>sql editor</comment>
       <translation>Lekérdezések automatikus véglegesítése</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="580"/>
+      <location filename="../windows/editorwindow.cpp" line="586"/>
       <source>Editor window settings</source>
       <comment>sql editor</comment>
       <translation>Szerkesztőablak beállításai</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="628"/>
+      <location filename="../windows/editorwindow.cpp" line="634"/>
       <source>Active database (%1/%2)</source>
       <translation>Aktív adatbázis (%1/%2)</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="777"/>
+      <location filename="../windows/editorwindow.cpp" line="785"/>
       <source>Save to file</source>
       <translation>Mentés fájlba</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="788"/>
+      <location filename="../windows/editorwindow.cpp" line="796"/>
       <source>Could not open file &apos;%1&apos; for writing: %2</source>
       <translation>Nem sikerült megnyitni a &apos;%1&apos; fájlt írásra: %2</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="808"/>
+      <location filename="../windows/editorwindow.cpp" line="816"/>
       <source>Saved SQL contents to file: %1</source>
       <translation>SQL-tartalom mentve fájlba: %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="831"/>
+      <location filename="../windows/editorwindow.cpp" line="839"/>
       <source>Failed to switch journal_mode to WAL. Manual commit mode is unavailable. Error: %1</source>
       <translation>Nem sikerült átváltani a journal_mode értékét WAL-ra. A kézi véglegesítési mód nem érhető el. Hiba: %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="842"/>
+      <location filename="../windows/editorwindow.cpp" line="850"/>
       <source>Failed to open new database connection. Manual commit mode will not be enabled. Error: %1</source>
       <translation>Nem sikerült új adatbázis-kapcsolatot megnyitni. A kézi véglegesítési mód nem lesz engedélyezve. Hiba: %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="845"/>
+      <location filename="../windows/editorwindow.cpp" line="853"/>
       <source>The joirnal_mode will be switched back to %1.</source>
       <translation>A joirnal_mode vissza lesz állítva erre: %1.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="969"/>
+      <location filename="../windows/editorwindow.cpp" line="980"/>
       <source>Query finished in %1 second(s). Rows affected: %2</source>
       <translation>A lekérdezés %1 másodperc(ek) alatt befejeződött. Érintett sorok: %2</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="973"/>
+      <location filename="../windows/editorwindow.cpp" line="984"/>
       <source>Query finished in %1 second(s).</source>
       <translation>A lekérdezés %1 másodperc(ek) alatt befejeződött.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1104"/>
+      <location filename="../windows/editorwindow.cpp" line="1119"/>
       <source>Clear execution history</source>
       <translation>Végrehajtási előzmények törlése</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1104"/>
+      <location filename="../windows/editorwindow.cpp" line="1119"/>
       <source>Are you sure you want to erase the entire SQL execution history? This cannot be undone.</source>
       <translation>Biztosan törölni szeretné a teljes SQL-végrehajtási előzményt? Ez nem vonható vissza.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1142"/>
+      <location filename="../windows/editorwindow.cpp" line="1157"/>
       <source>Cannot export, because no export plugin is loaded.</source>
       <translation>Nem lehet exportálni, mert nincs betöltve exportáló bővítmény.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1170"/>
+      <location filename="../windows/editorwindow.cpp" line="1185"/>
       <source>Query auto-commit is now enabled in: %1</source>
       <comment>sql editor</comment>
       <translation>A lekérdezés automatikus véglegesítése most engedélyezve van itt: %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1172"/>
+      <location filename="../windows/editorwindow.cpp" line="1187"/>
       <source>Query auto-commit is now disabled in: %1</source>
       <comment>sql editor</comment>
       <translation>A lekérdezés automatikus véglegesítése most le van tiltva itt: %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1230"/>
-      <location filename="../windows/editorwindow.cpp" line="1234"/>
+      <location filename="../windows/editorwindow.cpp" line="1245"/>
+      <location filename="../windows/editorwindow.cpp" line="1249"/>
       <source>Apply changes to the transaction</source>
       <translation>Módosítások alkalmazása a tranzakcióra</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1231"/>
-      <location filename="../windows/editorwindow.cpp" line="1235"/>
+      <location filename="../windows/editorwindow.cpp" line="1246"/>
+      <location filename="../windows/editorwindow.cpp" line="1250"/>
       <source>Discard changes in data view</source>
       <translation>Adatnézeti módosítások elvetése</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1232"/>
+      <location filename="../windows/editorwindow.cpp" line="1247"/>
       <source>Apply selected changes to the transaction</source>
       <translation>Kijelölt módosítások alkalmazása a tranzakcióra</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1233"/>
+      <location filename="../windows/editorwindow.cpp" line="1248"/>
       <source>Discard changes in selected cells</source>
       <translation>Módosítások elvetése a kijelölt cellákban</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1274"/>
+      <location filename="../windows/editorwindow.cpp" line="1289"/>
       <source>Cannot change database while having pending manual transaction. Please commit or rollback the transaction before changing the database.</source>
       <translation>Nem lehet adatbázist váltani függőben lévő kézi tranzakció esetén. Az adatbázis váltása előtt véglegesítse vagy görgesse vissza a tranzakciót.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1314"/>
+      <location filename="../windows/editorwindow.cpp" line="1329"/>
       <source>Manual transaction committed successfully.</source>
       <translation>A kézi tranzakció sikeresen véglegesítve.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1343"/>
+      <location filename="../windows/editorwindow.cpp" line="1358"/>
       <source>Manual transaction rolled back.</source>
       <translation>A kézi tranzakció visszagörgetve.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1386"/>
+      <location filename="../windows/editorwindow.cpp" line="1401"/>
       <source>No database selected in the SQL editor. Cannot create a view for unknown database.</source>
       <translation>Nincs kiválasztva adatbázis az SQL-szerkesztőben. Ismeretlen adatbázishoz nem hozható létre nézet.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1436"/>
+      <location filename="../windows/editorwindow.cpp" line="1451"/>
       <source>Editor window &quot;%1&quot; has uncommitted data.</source>
       <translation>A &quot;%1&quot; szerkesztőablakban véglegesítetlen adatok vannak.</translation>
     </message>
@@ -6322,7 +6342,7 @@ Adjon meg új, egyedi nevet, vagy nyomja meg a &apos;%1&apos; gombot a művelet 
       <translation>Betűméret csökkentése</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="779"/>
+      <location filename="../windows/editorwindow.cpp" line="787"/>
       <source>All files</source>
       <translation>Minden fájl</translation>
     </message>
@@ -6337,7 +6357,7 @@ Adjon meg új, egyedi nevet, vagy nyomja meg a &apos;%1&apos; gombot a művelet 
       <translation>Új adatbázisfájl kiválasztása</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="778"/>
+      <location filename="../windows/editorwindow.cpp" line="786"/>
       <source>SQL files</source>
       <translation>SQL-fájlok</translation>
     </message>
@@ -6363,67 +6383,67 @@ Adjon meg új, egyedi nevet, vagy nyomja meg a &apos;%1&apos; gombot a művelet 
       <translation>Fájltípus</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="30"/>
+      <location filename="../windows/editorwindow.h" line="31"/>
       <source>SQL editor window</source>
       <translation>SQL-szerkesztő ablak</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="31"/>
+      <location filename="../windows/editorwindow.h" line="32"/>
       <source>Execute query</source>
       <translation>Lekérdezés végrehajtása</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="32"/>
+      <location filename="../windows/editorwindow.h" line="33"/>
       <source>Execute single query under cursor</source>
       <translation>Kurzor alatti egyetlen lekérdezés végrehajtása</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="33"/>
+      <location filename="../windows/editorwindow.h" line="34"/>
       <source>Execute all queries in editor</source>
       <translation>Az összes lekérdezés végrehajtása a szerkesztőben</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="34"/>
+      <location filename="../windows/editorwindow.h" line="35"/>
       <source>Execute EXPLAIN query</source>
       <translation>EXPLAIN lekérdezés végrehajtása</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="35"/>
+      <location filename="../windows/editorwindow.h" line="36"/>
       <source>Export query results</source>
       <translation>Lekérdezési eredmények exportálása</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="36"/>
+      <location filename="../windows/editorwindow.h" line="37"/>
       <source>Switch current working database to previous on the list</source>
       <translation>Aktuális munkadatbázis váltása a lista előző elemére</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="37"/>
+      <location filename="../windows/editorwindow.h" line="38"/>
       <source>Switch current working database to next on the list</source>
       <translation>Aktuális munkadatbázis váltása a lista következő elemére</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="38"/>
+      <location filename="../windows/editorwindow.h" line="39"/>
       <source>Go to next editor tab</source>
       <translation>Ugrás a következő szerkesztőlapra</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="39"/>
+      <location filename="../windows/editorwindow.h" line="40"/>
       <source>Go to previous editor tab</source>
       <translation>Ugrás az előző szerkesztőlapra</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="40"/>
+      <location filename="../windows/editorwindow.h" line="41"/>
       <source>Move keyboard input focus to the results view below</source>
       <translation>Billentyűzet fókuszának áthelyezése az alábbi eredménynézetre</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="41"/>
+      <location filename="../windows/editorwindow.h" line="42"/>
       <source>Move keyboard input focus to the SQL editor above</source>
       <translation>Billentyűzet fókuszának áthelyezése a fenti SQL-szerkesztőre</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.h" line="42"/>
+      <location filename="../windows/editorwindow.h" line="43"/>
       <source>Delete selected SQL history entries</source>
       <translation>Kijelölt SQL-előzménybejegyzések törlése</translation>
     </message>
@@ -8455,7 +8475,7 @@ Szeretné véglegesíteni a szerkezetet, vagy vissza szeretne térni a szerkezet
   <context>
     <name>TaskBar</name>
     <message>
-      <location filename="../taskbar.cpp" line="519"/>
+      <location filename="../taskbar.cpp" line="531"/>
       <source>Wrap window list into multiple rows</source>
       <translation type="unfinished">Wrap window list into multiple rows</translation>
     </message>

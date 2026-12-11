@@ -82,14 +82,17 @@ class EditorWindowTest : public QObject
             return editor && editor->setCurrentDb(db) ? editor : nullptr;
         }
 
-        bool execute(EditorWindow* editor, const QString& sql, bool expectedSuccess = true)
+        bool execute(EditorWindow* editor, const QString& sql, bool expectedSuccess = true, bool allQueries = false)
         {
             auto* model = editor->findChild<SqlQueryModel*>();
             QSignalSpy success(model, &SqlQueryModel::executionSuccessful);
             QSignalSpy failure(model, &SqlQueryModel::executionFailed);
             executionError.clear();
             editor->setContents(sql);
-            editor->execute();
+            if (allQueries)
+                editor->getAction(EditorWindow::EXEC_ALL_QUERIES)->trigger();
+            else
+                editor->execute();
             QElapsedTimer timer;
             timer.start();
             while (success.isEmpty() && failure.isEmpty() && timer.elapsed() < 5000)
@@ -546,6 +549,31 @@ class EditorWindowTest : public QObject
             QVERIFY(filterWidths.contains(autoWidth));
             QVERIFY(filterWidths.contains(manualWidth));
             model->interrupt(true);
+        }
+
+        void affectedRowsCountOnlyOuterStatementChanges()
+        {
+            QVERIFY(!observer->exec("INSERT INTO notes VALUES(2,'second'),(3,'third')")->isError());
+            auto* editor = openEditor();
+            QVERIFY(editor);
+            auto* model = editor->findChild<SqlQueryModel*>();
+            QVERIFY(model);
+
+            QVERIFY2(execute(editor, "UPDATE notes SET body='updated' WHERE id IN (1,2)"), qPrintable(executionError));
+            QCOMPARE(model->getTotalRowsAffected(), 2);
+
+            QVERIFY2(execute(editor, "UPDATE notes SET body='missing' WHERE id > 100"), qPrintable(executionError));
+            QCOMPARE(model->getTotalRowsAffected(), 0);
+
+            QVERIFY2(execute(editor, "UPDATE notes SET body='multi' WHERE id=1; INSERT INTO notes VALUES(4,'fourth')", true, true), qPrintable(executionError));
+            QCOMPARE(model->getTotalRowsAffected(), 2);
+
+            QVERIFY(!observer->exec("CREATE TABLE note_audit(id INTEGER)")->isError());
+            QVERIFY(!observer->exec("CREATE TRIGGER notes_update_audit AFTER UPDATE ON notes BEGIN INSERT INTO note_audit VALUES(new.id); END")->isError());
+            QVERIFY2(execute(editor, "UPDATE notes SET body='audited' WHERE id IN (1,2)"), qPrintable(executionError));
+            QCOMPARE(model->getTotalRowsAffected(), 2);
+            QCOMPARE(observer->exec("SELECT count(*) FROM notes WHERE body='audited'")->getSingleCell().toLongLong(), 2);
+            QCOMPARE(observer->exec("SELECT count(*) FROM note_audit")->getSingleCell().toLongLong(), 2);
         }
 
         void autoCommitPublishesEveryStatement()

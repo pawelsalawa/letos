@@ -179,6 +179,7 @@ void DbAndroidPathDialog::scheduleDbListUpdate()
     if (suspendDbListUpdates)
         return;
 
+    dbListUpdatePending = true;
     dbListUpdateTrigger->schedule();
     if (!dbListCover->isVisible())
         dbListCover->show();
@@ -211,12 +212,14 @@ void DbAndroidPathDialog::refreshDbList()
         return;
     }
 
+    dbListUpdatePending = false;
     updateUrl();
     ui->databaseCombo->clear();
 
     if (!dbUrl.isValid(false))
     {
         dbListCover->hide();
+        updateValidations();
         return;
     }
 
@@ -353,7 +356,7 @@ void DbAndroidPathDialog::updateDeviceList()
 
 void DbAndroidPathDialog::updateValidations()
 {
-    bool isUpdating = dbListCover->isVisible();
+    bool isUpdating = updatingDbList || dbListUpdatePending;
     bool ipOk = true;
     bool deviceOk = true;
     if (ui->ipRadio->isChecked())
@@ -394,8 +397,9 @@ void DbAndroidPathDialog::handleFinishedAsyncDbListUpdate(bool appOkay)
     if (getSelectedMode() == DbAndroidMode::SHELL)
         setValidState(ui->appCombo, appOkay, tr("Selected Android application is unknown, or not debuggable."));
 
-    dbListCover->hide();
     updatingDbList = false;
+    dbListCover->hide();
+    updateValidations();
 }
 
 void DbAndroidPathDialog::handleFinishedAsyncAppListUpdate()

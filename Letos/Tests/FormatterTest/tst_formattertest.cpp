@@ -28,6 +28,7 @@ class FormatterTest : public QObject
         void test1();
         void test2();
         void test3();
+        void test4();
 };
 
 FormatterTest::FormatterTest()
@@ -53,6 +54,15 @@ void FormatterTest::test3()
     QString sql = "SELECT * from test;";
     QString formatted = plugin->format(sql, db);
     QCOMPARE(formatted, "SELECT *\n  FROM test;\n");
+}
+
+void FormatterTest::test4()
+{
+    QString sql = "reindex t1; reindex t2;";
+    QString formatted1 = plugin->format(sql, db);
+    QCOMPARE(formatted1, "REINDEX t1;\nREINDEX t2;\n");
+    QString formatted2 = plugin->format(formatted1, db);
+    QCOMPARE(formatted2, formatted1);
 }
 
 void FormatterTest::initTestCase()

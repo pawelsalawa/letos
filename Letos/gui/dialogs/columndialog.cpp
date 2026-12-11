@@ -52,6 +52,7 @@ void ColumnDialog::init()
     connect(ui->constraintsView, SIGNAL(doubleClicked(QModelIndex)), this, SLOT(editConstraint(QModelIndex)));
     connect(constraintsModel, SIGNAL(constraintsChanged()), this, SLOT(updateValidations()));
     connect(constraintsModel, SIGNAL(constraintsChanged()), this, SLOT(updateState()));
+    connect(ui->name, SIGNAL(textChanged(QString)), this, SLOT(updateValidations()));
     connect(ui->typeCombo, SIGNAL(currentTextChanged(QString)), this, SLOT(updateValidations()));
     connect(ui->scale, SIGNAL(modified()), this, SLOT(updateValidations()));
     connect(ui->precision, SIGNAL(modified()), this, SLOT(updateValidations()));
@@ -690,6 +691,29 @@ void ColumnDialog::updateValidations()
 
     for (SqliteCreateTable::Column::Constraint*& constr : column->constraints)
         updateConstraint(constr);
+
+    bool nameOk = true;
+    QString nameError;
+    QString colName = ui->name->text();
+    if (!colName.isEmpty())
+    {
+        if (SqliteCreateTable* createTable = column->findClosestTypedParentStatement<SqliteCreateTable>())
+        {
+            for (SqliteCreateTable::Column* existingCol : createTable->columns)
+            {
+                if (existingCol->name.compare(colName, Qt::CaseInsensitive) == 0 &&
+                    (column->name.isEmpty() || existingCol->name.compare(column->name, Qt::CaseInsensitive) != 0))
+                {
+                    nameOk = false;
+                    nameError = tr("Column with this name already exists in the table.");
+                    break;
+                }
+            }
+        }
+    }
+    setValidState(ui->name, nameOk, nameError);
+    if (!nameOk)
+        btn->setEnabled(false);
 
     updateTypeValidations();
     validateFkTypeMatch();

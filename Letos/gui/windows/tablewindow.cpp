@@ -1012,6 +1012,7 @@ void TableWindow::addColumn()
 
     SqliteCreateTable::Column* modifiedColumn = columnDialog.getModifiedColumn();
     structureModel->appendColumn(modifiedColumn);
+    ui->tabWidget->setCurrentWidget(ui->structureTab);
     ui->structureView->resizeColumnToContents(0);
 
     ui->structureView->setCurrentIndex(structureModel->index(structureModel->rowCount()-1, 0));

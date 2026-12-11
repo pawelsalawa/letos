@@ -5,9 +5,13 @@
 #include "dataview.h"
 #include "datagrid/sqlquerymodel.h"
 #include "datagrid/sqlquerymodelcolumn.h"
+#include "datagrid/sqlqueryview.h"
+#include "datagrid/sqltablemodel.h"
+#include "datagrid/sqlviewmodel.h"
 #include "dbtree/dbtree.h"
 #include "dbtree/dbtreeitem.h"
 #include "common/colorpickerpopup.h"
+#include "common/extlineedit.h"
 #include "dialogs/manualcommitpendingtxdialog.h"
 #include "sqleditor.h"
 #include "uiconfig.h"
@@ -32,9 +36,14 @@
 #include "extensionmanagermock.h"
 #include <QAction>
 #include <QApplication>
+#include <QContextMenuEvent>
+#include <QDataStream>
 #include <QDialog>
 #include <QDir>
 #include <QElapsedTimer>
+#include <QHeaderView>
+#include <QLineEdit>
+#include <QMenu>
 #include <QPointer>
 #include <QScopeGuard>
 #include <QSignalSpy>
@@ -120,6 +129,40 @@ class EditorWindowTest : public QObject
         void toggleMode(EditorWindow* editor)
         {
             editor->getAction(EditorWindow::AUTO_COMMIT)->trigger();
+        }
+
+        void dragColumnToMinimum(SqlQueryView* grid, int column)
+        {
+            auto* header = grid->horizontalHeader();
+            auto* viewport = header->viewport();
+            const int left = header->sectionViewportPosition(column);
+            const int y = header->height() / 2;
+            const QPoint start(left + header->sectionSize(column) - 1, y);
+            const QPoint end(left + 1, y);
+            QTest::mousePress(viewport, Qt::LeftButton, Qt::NoModifier, start);
+            QMouseEvent move(QEvent::MouseMove, end, viewport->mapToGlobal(end),
+                             Qt::NoButton, Qt::LeftButton, Qt::NoModifier);
+            QApplication::sendEvent(viewport, &move);
+            QTest::mouseRelease(viewport, Qt::LeftButton, Qt::NoModifier, end);
+        }
+
+        void editCell(SqlQueryView* grid, int column, const QString& value)
+        {
+            auto* model = grid->getModel();
+            const QModelIndex index = model->index(0, column);
+            QLineEdit editor;
+            editor.setText(value);
+            grid->itemDelegateForIndex(index)->setModelData(&editor, model, index);
+        }
+
+        void reloadGrid(DataView* data, DataView::Action action)
+        {
+            QSignalSpy loaded(data->getModel(), &SqlQueryModel::loadingEnded);
+            auto* trigger = data->getAction(action);
+            QTRY_VERIFY(trigger->isEnabled());
+            trigger->trigger();
+            QTRY_COMPARE(loaded.size(), 1);
+            QVERIFY(loaded.first().first().toBool());
         }
 
     private slots:
@@ -224,6 +267,285 @@ class EditorWindowTest : public QObject
         void cleanupTestCase()
         {
             LETOS->cleanUp();
+        }
+
+        void manualColumnWidthsSurviveRerun_data()
+        {
+            QTest::addColumn<QString>("sql");
+            QTest::newRow("expressions") << QString("SELECT 123456 AS abcdef, 1 AS x");
+            QTest::newRow("table columns") << QString("SELECT abcdef, x FROM width_fixture");
+        }
+
+        void manualColumnWidthsSurviveRerun()
+        {
+            QFETCH(QString, sql);
+            QVERIFY(!observer->exec("CREATE TABLE width_fixture(abcdef, x)")->isError());
+            QVERIFY(!observer->exec("INSERT INTO width_fixture VALUES(123456, 1)")->isError());
+            auto* editor = openEditor();
+            QVERIFY(editor);
+            QVERIFY2(execute(editor, sql), qPrintable(executionError));
+            auto* grid = editor->findChild<DataView*>()->getGridView();
+            QCOMPARE(grid->horizontalHeader()->count(), 2);
+            const QList<int> initial = {grid->columnWidth(0), grid->columnWidth(1)};
+            QVERIFY2(execute(editor, sql), qPrintable(executionError));
+            QCOMPARE(grid->columnWidth(0), initial[0]);
+            QCOMPARE(grid->columnWidth(1), initial[1]);
+
+            dragColumnToMinimum(grid, 0);
+            dragColumnToMinimum(grid, 1);
+            const QList<int> manual = {grid->columnWidth(0), grid->columnWidth(1)};
+            QVERIFY(manual[0] < initial[0]);
+            QVERIFY(manual[1] < initial[1]);
+            QVERIFY2(execute(editor, sql), qPrintable(executionError));
+            QCOMPARE(grid->columnWidth(0), manual[0]);
+            QCOMPARE(grid->columnWidth(1), manual[1]);
+        }
+
+        void manualWidthEqualToContentMeasurementOverridesLimit()
+        {
+            auto* editor = openEditor();
+            QVERIFY(editor);
+            auto* grid = editor->findChild<DataView*>()->getGridView();
+            const int limit = grid->horizontalHeader()->minimumSectionSize() + 10;
+            const int oldLimit = CFG_UI.General.MaxInitialColumnWith.get();
+            const auto restoreLimit = qScopeGuard([&] { CFG_UI.General.MaxInitialColumnWith.set(oldLimit); });
+            CFG_UI.General.MaxInitialColumnWith.set(limit);
+            const QString sql = "SELECT printf('%0100d', 1) AS manual, printf('%0100d', 1) AS automatic";
+            QVERIFY2(execute(editor, sql), qPrintable(executionError));
+            grid->resizeColumnToContents(0);
+            const int manualWidth = grid->columnWidth(0);
+            QVERIFY(manualWidth > limit);
+            QCOMPARE(grid->getModel()->getDesiredColumnWidth(0), manualWidth);
+
+            QVERIFY2(execute(editor, sql), qPrintable(executionError));
+            QCOMPARE(grid->columnWidth(0), manualWidth);
+            QCOMPARE(grid->columnWidth(1), limit);
+        }
+
+        void automaticWidthSurvivesEditsRefreshPagingAndLimit()
+        {
+            const int oldRowsPerPage = CFG_UI.General.NumberOfRowsPerPage.get();
+            const int oldLimit = CFG_UI.General.MaxInitialColumnWith.get();
+            const bool oldEnlarge = CFG_UI.General.EnlargeColumnForValue.get();
+            const auto restoreSettings = qScopeGuard([&] {
+                CFG_UI.General.NumberOfRowsPerPage.set(oldRowsPerPage);
+                CFG_UI.General.MaxInitialColumnWith.set(oldLimit);
+                CFG_UI.General.EnlargeColumnForValue.set(oldEnlarge);
+            });
+            CFG_UI.General.NumberOfRowsPerPage.set(1);
+            CFG_UI.General.MaxInitialColumnWith.set(10000);
+            QVERIFY(!observer->exec("INSERT INTO notes VALUES(2, 'short')")->isError());
+            auto* editor = openEditor();
+            QVERIFY(editor);
+            const QString sql = "SELECT body FROM notes ORDER BY id";
+            QVERIFY2(execute(editor, sql), qPrintable(executionError));
+            auto* data = editor->findChild<DataView*>();
+            auto* grid = data->getGridView();
+            auto* model = data->getModel();
+            const int initialWidth = grid->columnWidth(0);
+
+            CFG_UI.General.EnlargeColumnForValue.set(false);
+            editCell(grid, 0, QString(20, 'M'));
+            QCOMPARE(grid->columnWidth(0), initialWidth);
+            QCOMPARE(model->getAutomaticColumnWidth(0), -1);
+            CFG_UI.General.EnlargeColumnForValue.set(true);
+            editCell(grid, 0, "tiny");
+            QCOMPARE(grid->columnWidth(0), initialWidth);
+            QCOMPARE(model->getAutomaticColumnWidth(0), -1);
+            QCOMPARE(model->getDesiredColumnWidth(0), -1);
+
+            editCell(grid, 0, QString(30, 'M'));
+            const int firstWidth = grid->columnWidth(0);
+            QVERIFY(firstWidth > initialWidth);
+            const QString longValue(45, 'M');
+            editCell(grid, 0, longValue);
+            const int expandedWidth = grid->columnWidth(0);
+            QVERIFY(expandedWidth > firstWidth);
+            QCOMPARE(model->getDesiredColumnWidth(0), -1);
+            QCOMPARE(model->getAutomaticColumnWidth(0), expandedWidth);
+            grid->getAction(SqlQueryView::COMMIT)->trigger();
+            QTRY_COMPARE(observedRows(), QStringList({QString("1:") + longValue, "2:short"}));
+
+            reloadGrid(data, DataView::REFRESH_DATA);
+            QCOMPARE(grid->columnWidth(0), expandedWidth);
+            CFG_UI.General.MaxInitialColumnWith.set(initialWidth);
+            reloadGrid(data, DataView::REFRESH_DATA);
+            QCOMPARE(grid->columnWidth(0), initialWidth);
+            CFG_UI.General.MaxInitialColumnWith.set(10000);
+            reloadGrid(data, DataView::REFRESH_DATA);
+            QCOMPARE(grid->columnWidth(0), expandedWidth);
+
+            reloadGrid(data, DataView::NEXT_PAGE);
+            QCOMPARE(model->getCurrentPage(), 1);
+            QCOMPARE(model->index(0, 0).data(Qt::EditRole).toString(), QString("short"));
+            QCOMPARE(grid->columnWidth(0), expandedWidth);
+            reloadGrid(data, DataView::PREV_PAGE);
+            QCOMPARE(model->getCurrentPage(), 0);
+            QCOMPARE(grid->columnWidth(0), expandedWidth);
+
+            QVERIFY(!observer->exec("UPDATE notes SET body='short' WHERE id=1")->isError());
+            reloadGrid(data, DataView::REFRESH_DATA);
+            QCOMPARE(model->index(0, 0).data(Qt::EditRole).toString(), QString("short"));
+            QCOMPARE(grid->columnWidth(0), expandedWidth);
+
+            CFG_UI.General.MaxInitialColumnWith.set(initialWidth);
+            reloadGrid(data, DataView::REFRESH_DATA);
+            QCOMPARE(grid->columnWidth(0), initialWidth);
+            CFG_UI.General.MaxInitialColumnWith.set(10000);
+            reloadGrid(data, DataView::REFRESH_DATA);
+            QCOMPARE(grid->columnWidth(0), expandedWidth);
+
+            dragColumnToMinimum(grid, 0);
+            const int manualWidth = grid->columnWidth(0);
+            QVERIFY(manualWidth < expandedWidth);
+            editCell(grid, 0, QString(55, 'M'));
+            QCOMPARE(grid->columnWidth(0), manualWidth);
+            grid->getAction(SqlQueryView::COMMIT)->trigger();
+            reloadGrid(data, DataView::REFRESH_DATA);
+            QCOMPARE(grid->columnWidth(0), manualWidth);
+        }
+
+        void columnWidthsSurviveSessionRoundTrip_data()
+        {
+            QTest::addColumn<bool>("legacySession");
+            QTest::newRow("manual and automatic") << false;
+            QTest::newRow("legacy manual only") << true;
+        }
+
+        void columnWidthsSurviveSessionRoundTrip()
+        {
+            QFETCH(bool, legacySession);
+            auto* editor = openEditor();
+            QVERIFY(editor);
+            QVERIFY2(execute(editor, "SELECT id, body FROM notes"), qPrintable(executionError));
+            auto* data = editor->findChild<DataView*>();
+            auto* grid = data->getGridView();
+            dragColumnToMinimum(grid, 0);
+            const int manualWidth = grid->columnWidth(0);
+            QCOMPARE(grid->getModel()->getDesiredColumnWidth(0), manualWidth);
+            const int initialBodyWidth = grid->columnWidth(1);
+            editCell(grid, 1, QString(45, 'M'));
+            const int autoWidth = grid->columnWidth(1);
+            QVERIFY(autoWidth > initialBodyWidth);
+
+            // Recreate the layout with short data, so content measurement alone cannot restore the width.
+            grid->getAction(SqlQueryView::ROLLBACK)->trigger();
+            QTRY_COMPARE(data->getModel()->index(0, 1).data(Qt::EditRole).toString(), QString("initial"));
+            QVariantHash session = data->getSessionValue().toHash();
+            if (legacySession)
+                session.remove("automaticColumnWidths");
+            QByteArray bytes;
+            QDataStream out(&bytes, QIODevice::WriteOnly);
+            out << QVariant(session);
+            QCOMPARE(out.status(), QDataStream::Ok);
+
+            QVariant restored;
+            QDataStream in(bytes);
+            in >> restored;
+            QCOMPARE(in.status(), QDataStream::Ok);
+            auto* other = openEditor();
+            QVERIFY(other);
+            auto* otherData = other->findChild<DataView*>();
+            otherData->restoreFromSession(restored);
+            const QString reordered = "SELECT body, id FROM notes";
+            QVERIFY2(execute(other, reordered), qPrintable(executionError));
+            auto* restoredGrid = otherData->getGridView();
+            QCOMPARE(restoredGrid->columnWidth(1), manualWidth);
+            QCOMPARE(otherData->getModel()->getAutomaticColumnWidth(0), legacySession ? -1 : autoWidth);
+            if (legacySession)
+            {
+                QVERIFY(restoredGrid->columnWidth(0) < autoWidth);
+            }
+            else
+            {
+                QCOMPARE(restoredGrid->columnWidth(0), autoWidth);
+                const int oldLimit = CFG_UI.General.MaxInitialColumnWith.get();
+                const auto restoreLimit = qScopeGuard([&] { CFG_UI.General.MaxInitialColumnWith.set(oldLimit); });
+                CFG_UI.General.MaxInitialColumnWith.set(initialBodyWidth);
+                QVERIFY2(execute(other, reordered), qPrintable(executionError));
+                QCOMPARE(restoredGrid->columnWidth(0), initialBodyWidth);
+                QCOMPARE(restoredGrid->columnWidth(1), manualWidth);
+            }
+        }
+
+        void pinnedColumnAndFiltersKeepTheirWidthsOnReload_data()
+        {
+            QTest::addColumn<bool>("isView");
+            QTest::newRow("table") << false;
+            QTest::newRow("view") << true;
+        }
+
+        void pinnedColumnAndFiltersKeepTheirWidthsOnReload()
+        {
+            QFETCH(bool, isView);
+            QVERIFY(!observer->exec("CREATE TABLE width_fixture(abcdef, x)")->isError());
+            QVERIFY(!observer->exec("INSERT INTO width_fixture VALUES(123456, 1)")->isError());
+            QVERIFY(!observer->exec("CREATE VIEW width_view AS SELECT abcdef, x FROM width_fixture")->isError());
+
+            QScopedPointer<SqlQueryModel> model;
+            if (isView)
+            {
+                auto* view = new SqlViewModel();
+                model.reset(view);
+                view->setDb(db);
+                view->setDatabaseAndView("main", "width_view");
+                view->setQuery("SELECT * FROM width_view");
+            }
+            else
+            {
+                auto* table = new SqlTableModel();
+                model.reset(table);
+                table->setDb(db);
+                table->setDatabaseAndTable("main", "width_fixture");
+            }
+
+            DataView data;
+            data.init(model.data());
+            data.resize(750, 300);
+            data.show();
+            QSignalSpy loaded(model.data(), &SqlQueryModel::loadingEnded);
+            model->executeQuery();
+            QTRY_COMPARE(loaded.size(), 1);
+            QVERIFY(loaded.first().first().toBool());
+            auto* grid = data.getGridView();
+            QCOMPARE(grid->horizontalHeader()->count(), 2);
+            auto* perColumnFilters = data.getAction(DataView::FILTER_PER_COLUMN);
+            const bool hadPerColumnFilters = CFG_UI.General.ShowPerColumnFilters.get();
+            const auto restoreFilterPreference = qScopeGuard([&] { CFG_UI.General.ShowPerColumnFilters.set(hadPerColumnFilters); });
+            if (!perColumnFilters->isChecked())
+                perColumnFilters->trigger();
+
+            dragColumnToMinimum(grid, 1);
+            const int manualWidth = grid->columnWidth(1);
+            const int autoWidth = grid->columnWidth(0);
+            QVERIFY(manualWidth < autoWidth);
+            auto* header = grid->horizontalHeader();
+            auto* viewport = header->viewport();
+            const QPoint position(header->sectionViewportPosition(1) + manualWidth / 2, header->height() / 2);
+            QContextMenuEvent menuEvent(QContextMenuEvent::Mouse, position, viewport->mapToGlobal(position));
+            QApplication::sendEvent(viewport, &menuEvent);
+            auto* menu = grid->getHeaderContextMenu();
+            for (auto* action : menu->actions())
+                if (action->text() == "Pin column")
+                    action->trigger();
+            menu->close();
+            QCOMPARE(grid->getPinnedColumns(), QList<int>{1});
+
+            reloadGrid(&data, DataView::REFRESH_DATA);
+            QCOMPARE(grid->columnWidth(0), autoWidth);
+            QCOMPARE(grid->columnWidth(1), manualWidth);
+            auto* pinnedGrid = grid->findChild<QTableView*>(QString(), Qt::FindDirectChildrenOnly);
+            QVERIFY(pinnedGrid);
+            QVERIFY(!pinnedGrid->isColumnHidden(1));
+            QCOMPARE(pinnedGrid->width(), manualWidth);
+
+            QList<int> filterWidths;
+            for (auto* edit : data.findChildren<ExtLineEdit*>())
+                if (edit->isVisible() && edit->placeholderText() == "Filter")
+                    filterWidths << edit->width();
+            QVERIFY(filterWidths.contains(autoWidth));
+            QVERIFY(filterWidths.contains(manualWidth));
+            model->interrupt(true);
         }
 
         void autoCommitPublishesEveryStatement()

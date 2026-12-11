@@ -336,16 +336,15 @@ void DataView::resizeColumnsInitiallyToContents()
 
     gridView->setIgnoreColumnWidthChanges(true);
     gridView->resizeColumnsToContents();
-    int wd;
-    int desiredWidth = -1;
     for (int i = 0; i < cols ; i++)
     {
-        desiredWidth = model->getDesiredColumnWidth(i);
-        wd = gridView->columnWidth(i);
+        const int desiredWidth = model->getDesiredColumnWidth(i);
+        int wd = gridView->columnWidth(i);
 
-        if (desiredWidth > -1 && wd != desiredWidth)
+        if (desiredWidth > -1)
         {
-            gridView->setColumnWidth(i, desiredWidth);
+            if (wd != desiredWidth)
+                gridView->setColumnWidth(i, desiredWidth);
             continue;
         }
 
@@ -355,6 +354,7 @@ void DataView::resizeColumnsInitiallyToContents()
         wd = qMax(wd, delegateWd);
         wd = qMax(wd, headerMinSize);
         wd = qMax(wd, priorWidths[i]);
+        wd = qMax(wd, model->getAutomaticColumnWidth(i));
         wd = qMin(wd, CFG_UI.General.MaxInitialColumnWith.get());
         gridView->setColumnWidth(i, wd);
     }
@@ -582,6 +582,7 @@ QVariant DataView::getSessionValue() const
     QHash<QString, QVariant> sessionValue;
     sessionValue["customDelegates"] = gridView->getCustomDelegatesForSession();
     sessionValue["desiredColumnWidths"] = QVariant::fromValue(getModel()->getDesiredColumnWidths());
+    sessionValue["automaticColumnWidths"] = QVariant::fromValue(getModel()->getAutomaticColumnWidths());
     sessionValue["adjustRowSize"] = gridView->getAction(SqlQueryView::ADJUST_ROWS_SIZE)->isChecked();
     return sessionValue;
 }
@@ -603,6 +604,8 @@ void DataView::restoreFromSession(const QVariant& sessionValue)
         auto widths = value["desiredColumnWidths"].value<SqlQueryModel::DesiredColumnWidths>();
         model->setDesiredColumnWidths(widths);
     }
+
+    model->setAutomaticColumnWidths(value.value("automaticColumnWidths").value<SqlQueryModel::DesiredColumnWidths>());
 
     if (value["adjustRowSize"].toBool())
         gridView->getAction(SqlQueryView::ADJUST_ROWS_SIZE)->setChecked(true);
@@ -654,12 +657,17 @@ void DataView::adjustColumnWidth(SqlQueryItem* item)
     if (!CFG_UI.General.EnlargeColumnForValue.get())
         return;
 
-    int wd = gridView->columnWidth(col);
+    const int priorWidth = gridView->columnWidth(col);
+    gridView->setIgnoreColumnWidthChanges(true);
     gridView->resizeColumnToContents(col);
 
-    wd = qMax(wd, gridView->columnWidth(col));
-    wd = qMin(wd, CFG_UI.General.MaxInitialColumnWith.get());
+    const int wd = qMin(qMax(priorWidth, gridView->columnWidth(col)), CFG_UI.General.MaxInitialColumnWith.get());
     gridView->setColumnWidth(col, wd);
+    gridView->setIgnoreColumnWidthChanges(false);
+
+    const int appliedWidth = gridView->columnWidth(col);
+    if (appliedWidth > priorWidth)
+        model->rememberAutomaticColumnWidth(col, appliedWidth);
 }
 
 void DataView::syncFilterScrollPosition()

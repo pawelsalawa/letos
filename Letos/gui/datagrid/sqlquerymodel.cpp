@@ -1945,30 +1945,31 @@ void SqlQueryModel::insertCustomRow(const QList<QVariant> &values, int insertion
     insertRow(insertionIndex, row);
 }
 
+std::optional<AliasedColumn> SqlQueryModel::getColumnWidthKey(int colIdx) const
+{
+    const auto column = columns.value(colIdx);
+    if (!column)
+        return std::nullopt;
+
+    return AliasedColumn(column->database, column->table, column->column, column->displayName);
+}
+
 void SqlQueryModel::setDesiredColumnWidth(int colIdx, int width)
 {
-    SqlQueryModelColumnPtr columnModel = columns[colIdx];
-    if (!columnModel)
+    const auto key = getColumnWidthKey(colIdx);
+    if (!key)
     {
         qWarning() << "Missing column model for column with index" << colIdx << "while resizing column.";
         return;
     }
 
-    AliasedColumn column(columnModel->database, columnModel->table, columnModel->column, columnModel->displayName);
-    columnWidths[column] = width;
+    columnWidths[*key] = width;
 }
 
 int SqlQueryModel::getDesiredColumnWidth(int colIdx) const
 {
-    SqlQueryModelColumnPtr columnModel = columns[colIdx];
-    if (!columnModel)
-        return -1;
-
-    AliasedColumn column(columnModel->database, columnModel->table, columnModel->column, columnModel->displayName);
-    if (!columnWidths.contains(column))
-        return -1;
-
-    return columnWidths[column];
+    const auto key = getColumnWidthKey(colIdx);
+    return key ? columnWidths.value(*key, -1) : -1;
 }
 
 SqlQueryModel::DesiredColumnWidths SqlQueryModel::getDesiredColumnWidths() const
@@ -1979,6 +1980,32 @@ SqlQueryModel::DesiredColumnWidths SqlQueryModel::getDesiredColumnWidths() const
 void SqlQueryModel::setDesiredColumnWidths(const DesiredColumnWidths& widths)
 {
     columnWidths = widths;
+}
+
+void SqlQueryModel::rememberAutomaticColumnWidth(int colIdx, int width)
+{
+    const auto key = getColumnWidthKey(colIdx);
+    if (key)
+    {
+        int& rememberedWidth = automaticColumnWidths[*key];
+        rememberedWidth = qMax(rememberedWidth, width);
+    }
+}
+
+int SqlQueryModel::getAutomaticColumnWidth(int colIdx) const
+{
+    const auto key = getColumnWidthKey(colIdx);
+    return key ? automaticColumnWidths.value(*key, -1) : -1;
+}
+
+const SqlQueryModel::DesiredColumnWidths& SqlQueryModel::getAutomaticColumnWidths() const
+{
+    return automaticColumnWidths;
+}
+
+void SqlQueryModel::setAutomaticColumnWidths(const DesiredColumnWidths& widths)
+{
+    automaticColumnWidths = widths;
 }
 
 bool SqlQueryModel::isStructureOutOfDate() const

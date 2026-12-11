@@ -12,6 +12,7 @@
 #include "common/strhash.h"
 #include <QStandardItemModel>
 #include <QItemSelection>
+#include <optional>
 
 class SqlQueryItem;
 class FormView;
@@ -206,6 +207,11 @@ class GUI_API_EXPORT SqlQueryModel : public QStandardItemModel
         DesiredColumnWidths getDesiredColumnWidths() const;
         void setDesiredColumnWidths(const DesiredColumnWidths& widths);
 
+        void rememberAutomaticColumnWidth(int colIdx, int width);
+        int getAutomaticColumnWidth(int colIdx) const;
+        const DesiredColumnWidths& getAutomaticColumnWidths() const;
+        void setAutomaticColumnWidths(const DesiredColumnWidths& widths);
+
         void setCellDataLengthLimit(int value);
         int getCellDataLengthLimit();
 
@@ -365,6 +371,8 @@ class GUI_API_EXPORT SqlQueryModel : public QStandardItemModel
         int cellDataLengthLimit = 100;
 
     private:
+        std::optional<AliasedColumn> getColumnWidthKey(int colIdx) const;
+
         struct TableDetails
         {
             struct ColumnDetails
@@ -483,7 +491,8 @@ class GUI_API_EXPORT SqlQueryModel : public QStandardItemModel
         QueryExecutor::SortList sortOrder;
 
         QHash<Column,SqlQueryModelColumnPtr> columnMap;
-        QHash<AliasedColumn,int> columnWidths;
+        DesiredColumnWidths columnWidths;
+        DesiredColumnWidths automaticColumnWidths;
         QHash<AliasedTable,QHash<QString,QString>> tableToRowIdColumn;
         QStringList headerColumns;
         int rowNumBase = 0;

@@ -22,7 +22,6 @@
 #include "extensionmanagermock.h"
 #include "uiconfig.h"
 #include <QApplication>
-#include <QElapsedTimer>
 #include <QLineEdit>
 #include <QPointer>
 #include <QScopedPointer>
@@ -37,121 +36,81 @@ class FkComboBoxTest : public QObject
     Q_OBJECT
 
     private:
-        static constexpr int REFERENCED_ROWS = 5000;
+        static constexpr int REFERENCED_ROWS = 200;
 
-        struct TypingResult
+        enum class TypingPhase
         {
-            QString text;
-            int currentIndex = -2;
-        };
-
-        struct TypeContext : public QObject
-        {
-            QPointer<QWidget> target;
-            QString text;
-            int position = 0;
-            int intervalMs = 0;
-            bool done = false;
+            DuringLoad,
+            AfterLoad,
+            AfterLoadUsingF2
         };
 
         QScopedPointer<QTemporaryDir> directory;
         QScopedPointer<DbSqlite3> db;
 
-        bool waitFor(bool (*condition)(void*), void* context, int timeoutMs, QString* error)
+        void verifyFkTyping(const QString& text, TypingPhase phase, bool expectMatch = false)
         {
-            QElapsedTimer timer;
-            timer.start();
-            while (!condition(context) && timer.elapsed() < timeoutMs)
-                QTest::qWait(5);
+            SqlTableModel model;
+            SqlQueryView view;
+            model.setDb(db.data());
+            model.setDatabaseAndTable(QString(), "child");
+            model.setView(&view);
+            QSignalSpy gridLoaded(&model, &SqlQueryModel::executionSuccessful);
+            model.executeQuery();
+            view.resize(640, 240);
+            view.show();
+            QTRY_COMPARE_WITH_TIMEOUT(gridLoaded.size(), 1, 5000);
+            QCOMPARE(model.rowCount(), 1);
+            QCOMPARE(model.columnCount(), 2);
 
-            if (!condition(context))
-            {
-                *error = QStringLiteral("Timed out after %1 ms.").arg(timeoutMs);
-                return false;
-            }
-            return true;
-        }
-
-        static bool modelLoaded(void* context)
-        {
-            auto* model = static_cast<SqlQueryModel*>(context);
-            return model->isAllDataLoaded() && !model->isExecutionInProgress();
-        }
-
-        void sendNextKey(TypeContext* context)
-        {
-            if (context->position >= context->text.size())
-            {
-                context->done = true;
-                return;
-            }
-
-            const QChar ch = context->text.at(context->position);
-            const Qt::Key key = static_cast<Qt::Key>(ch.toUpper().unicode());
-            QWidget* receiver = QApplication::focusWidget();
-            if (!receiver || (context->position == 0 && context->target))
-                receiver = context->target;
-
-            QTest::keyClick(receiver, key, Qt::NoModifier, 0);
-            context->position++;
-
-            if (context->position < context->text.size())
-                QTimer::singleShot(context->intervalMs, context, [this, context]() {sendNextKey(context);});
-            else
-                context->done = true;
-        }
-
-        TypingResult typeInFkCell(SqlQueryView& view, const QModelIndex& index, const QString& text, int intervalMs,
-                                  bool useF2, int initialDelayMs = 0)
-        {
-            TypingResult result;
-            view.setCurrentIndex(index);
+            view.setCurrentIndex(model.index(0, 1));
             view.setFocus(Qt::OtherFocusReason);
-            QTest::qWait(5);
-
+            const bool useF2 = phase == TypingPhase::AfterLoadUsingF2;
             if (useF2)
-            {
-                view.activateWindow();
-                QTest::qWait(10);
                 QTest::keyClick(&view, Qt::Key_F2, Qt::NoModifier, 0);
-                QTest::qWait(initialDelayMs);
-            }
+            else
+                QTest::keyClicks(&view, text.left(1), Qt::NoModifier, 0);
 
-            TypeContext context;
-            context.target = useF2 ? nullptr : &view;
-            context.text = text;
-            context.intervalMs = intervalMs;
-            sendNextKey(&context);
+            QPointer<FkComboBox> combo = view.findChild<FkComboBox*>();
+            QVERIFY(combo);
+            QVERIFY(combo->lineEdit());
+            auto* comboModel = qobject_cast<SqlQueryModel*>(combo->model());
+            QVERIFY(comboModel);
+            QVERIFY(!comboModel->isAllDataLoaded());
+            QSignalSpy fkLoaded(comboModel, &SqlQueryModel::executionSuccessful);
 
-            QString error;
-            auto typeDone = [](void* raw) {return static_cast<TypeContext*>(raw)->done;};
-            if (!waitFor(typeDone, &context, 3000, &error))
+            const QString remainingText = useF2 ? text : text.mid(1);
+            bool typedDuringLoad = false;
+            if (phase == TypingPhase::DuringLoad)
             {
-                QTest::qFail(qPrintable(error), __FILE__, __LINE__);
-                result.text = QStringLiteral("<type-timeout>");
-                return result;
+                connect(comboModel, &SqlQueryModel::aboutToLoadResults, combo, [&]
+                {
+                    // The combo snapshots its text on this signal. The model processes queued events while loading rows.
+                    QTimer::singleShot(0, combo, [&]
+                    {
+                        QVERIFY(!comboModel->isAllDataLoaded());
+                        QTest::keyClicks(combo->lineEdit(), remainingText, Qt::NoModifier, 0);
+                        QCOMPARE(combo->lineEdit()->text(), text);
+                        typedDuringLoad = true;
+                    });
+                });
             }
 
-            auto* combo = view.findChild<FkComboBox*>();
-            if (!combo)
+            QTRY_COMPARE_WITH_TIMEOUT(fkLoaded.size(), 1, 5000);
+            QVERIFY(combo);
+            if (phase == TypingPhase::DuringLoad)
+                QVERIFY(typedDuringLoad);
+            else
+                QTest::keyClicks(combo->lineEdit(), remainingText, Qt::NoModifier, 0);
+
+            QCOMPARE(combo->lineEdit()->text(), text);
+            if (expectMatch)
             {
-                QTest::qFail("FK combo editor was not created.", __FILE__, __LINE__);
-                result.text = QStringLiteral("<no-fk-combo>");
-                return result;
+                QVERIFY(combo->currentIndex() >= 0);
+                QCOMPARE(combo->currentData(Qt::DisplayRole).toString(), text);
             }
-
-            auto* comboModel = dynamic_cast<SqlQueryModel*>(combo->model());
-            if (!comboModel || !waitFor(modelLoaded, comboModel, 5000, &error))
-            {
-                QTest::qFail(qPrintable(error), __FILE__, __LINE__);
-                result.text = QStringLiteral("<load-timeout>");
-                return result;
-            }
-
-            QTest::qWait(100);
-            result.text = combo->lineEdit() ? combo->lineEdit()->text() : combo->currentText();
-            result.currentIndex = combo->currentIndex();
-            return result;
+            else
+                QCOMPARE(combo->currentIndex(), -1);
         }
 
         void loadFixture()
@@ -170,20 +129,6 @@ class FkComboBoxTest : public QObject
                 QVERIFY2(!db->exec(sql)->isError(), qPrintable(db->getErrorText()));
             }
             QVERIFY(!db->exec("COMMIT")->isError());
-        }
-
-        void createModelAndView(SqlTableModel& model, SqlQueryView& view)
-        {
-            model.setDb(db.data());
-            model.setDatabaseAndTable(QString(), "child");
-            model.setView(&view);
-            model.executeQuery();
-            view.resize(640, 240);
-            view.show();
-            QString error;
-            QVERIFY2(waitFor(modelLoaded, &model, 5000, &error), qPrintable(error));
-            QCOMPARE(model.rowCount(), 1);
-            QCOMPARE(model.columnCount(), 2);
         }
 
     private slots:
@@ -239,44 +184,24 @@ class FkComboBoxTest : public QObject
             QCoreApplication::processEvents();
         }
 
-        void rapidNonmatchingInputIsNotOverwritten()
+        void nonmatchingInputDuringLoadIsNotOverwritten()
         {
-            SqlTableModel model;
-            SqlQueryView view;
-            createModelAndView(model, view);
-            const TypingResult result = typeInFkCell(view, model.index(0, 1), "12345", 10, false);
-            QCOMPARE(result.text, QStringLiteral("12345"));
-            QCOMPARE(result.currentIndex, -1);
+            verifyFkTyping(QStringLiteral("12345"), TypingPhase::DuringLoad);
         }
 
-        void rapidExistingValueKeepsMatchingSelection()
+        void existingValueTypedDuringLoadSelectsMatchingRow()
         {
-            SqlTableModel model;
-            SqlQueryView view;
-            createModelAndView(model, view);
-            const TypingResult result = typeInFkCell(view, model.index(0, 1), "k000123", 10, false);
-            QCOMPARE(result.text, QStringLiteral("k000123"));
-            QVERIFY(result.currentIndex >= 0);
+            verifyFkTyping(QStringLiteral("k000123"), TypingPhase::DuringLoad, true);
         }
 
-        void slowNonmatchingInputIsNotOverwritten()
+        void nonmatchingInputContinuedAfterLoadIsPreserved()
         {
-            SqlTableModel model;
-            SqlQueryView view;
-            createModelAndView(model, view);
-            const TypingResult result = typeInFkCell(view, model.index(0, 1), "12345", 500, false);
-            QCOMPARE(result.text, QStringLiteral("12345"));
-            QCOMPARE(result.currentIndex, -1);
+            verifyFkTyping(QStringLiteral("12345"), TypingPhase::AfterLoad);
         }
 
-        void f2ThenRapidNonmatchingInputIsNotOverwritten()
+        void nonmatchingInputAfterF2AndLoadIsPreserved()
         {
-            SqlTableModel model;
-            SqlQueryView view;
-            createModelAndView(model, view);
-            const TypingResult result = typeInFkCell(view, model.index(0, 1), "12345", 10, true, 250);
-            QCOMPARE(result.text, QStringLiteral("12345"));
-            QCOMPARE(result.currentIndex, -1);
+            verifyFkTyping(QStringLiteral("12345"), TypingPhase::AfterLoadUsingF2);
         }
 };
 

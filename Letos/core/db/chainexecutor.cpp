@@ -1,4 +1,5 @@
 #include "chainexecutor.h"
+#include "common/utils_sql.h"
 #include "sqlerrorcodes.h"
 #include "db/sqlquery.h"
 #include <QDebug>
@@ -31,6 +32,11 @@ void ChainExecutor::setQueries(const QStringList& value)
 }
 
 void ChainExecutor::exec()
+{
+    execInternal(std::nullopt);
+}
+
+void ChainExecutor::execInternal(std::optional<int> writeRowLimit)
 {
     if (!db)
     {
@@ -90,7 +96,7 @@ void ChainExecutor::exec()
     if (async)
         executeCurrentSql();
     else
-        executeSync();
+        executeSync(writeRowLimit);
 }
 
 void ChainExecutor::interrupt()
@@ -189,7 +195,7 @@ void ChainExecutor::executionSuccessful(SqlQueryPtr results)
     executionInProgress = false;
 }
 
-void ChainExecutor::executeSync()
+void ChainExecutor::executeSync(std::optional<int> writeRowLimit)
 {
     Db::Flags flags = getExecFlags();
     SqlQueryPtr results;
@@ -198,6 +204,12 @@ void ChainExecutor::executeSync()
     {
         emit aboutToExecuteQueryNumber(queryIdx++);
         results = db->exec(sql, queryParams, flags);
+        if (writeRowLimit && !results->isError() && results->hasNext() && isDataModifyingStatement(sql))
+        {
+            const int maxRows = currentSqlIndex == sqls.size() - 1 ? *writeRowLimit : 0;
+            results->preloadLimited(maxRows);
+        }
+
         if (!handleResults(results))
             return;
 

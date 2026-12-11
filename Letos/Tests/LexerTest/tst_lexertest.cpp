@@ -21,6 +21,7 @@ class LexerTest : public QObject
         void testDollarId();
         void testNotEqualOperator();
         void testIllegalBang();
+        void testByteOrderMark();
         void testNormalizeWhitespaceTokens();
 };
 
@@ -146,6 +147,20 @@ void LexerTest::testIllegalBang()
     QCOMPARE(tokens[2]->value, "!");
     QCOMPARE(tokens[3]->type, Token::OTHER);
     QCOMPARE(tokens[3]->value, "x");
+}
+
+void LexerTest::testByteOrderMark()
+{
+    const QChar bom(QChar::ByteOrderMark);
+    const QString sql = QString("SELECT %1id%1suffix, '%1', \"a%1b\"").arg(bom);
+    const TokenList tokens = Lexer::tokenize(sql);
+    QCOMPARE(tokens.size(), 9);
+    QCOMPARE(tokens[1]->type, Token::SPACE);
+    QCOMPARE(tokens[2]->type, Token::OTHER);
+    QCOMPARE(tokens[2]->value, QString("id%1suffix").arg(bom));
+    QCOMPARE(tokens[5]->type, Token::STRING);
+    QCOMPARE(tokens[5]->value, QString("'%1'").arg(bom));
+    QCOMPARE(tokens[8]->value, QString("\"a%1b\"").arg(bom));
 }
 
 void LexerTest::testNormalizeWhitespaceTokens()

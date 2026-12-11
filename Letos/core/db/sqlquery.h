@@ -141,9 +141,8 @@ class API_EXPORT SqlQuery
          * @brief Gets number of rows that were affected by the query.
          * @return Number of rows affected.
          *
-         * For UPDATE this is number of rows updated.
-         * For DELETE this is number of rows deleted.
-         * FOR INSERT this is number of rows inserted (starting with SQLite 3.7.11 you can insert multiple rows with single INSERT statement).
+         * For SQLite INSERT, UPDATE and DELETE, this counts rows changed directly by the completed
+         * statement. A write that produces result rows has to finish before its count is available.
          */
         virtual qint64 rowsAffected();
 
@@ -307,6 +306,13 @@ class API_EXPORT SqlQuery
         QString query;
         QVariant queryArgs;
         Db::Flags flags;
+
+    private:
+        friend class ChainExecutor;
+        friend class QueryExecutorExecute;
+
+        // Consume the statement to completion and retain at most maxRows. A negative limit retains every row.
+        void preloadLimited(int maxRows);
 };
 
 class API_EXPORT RowIdConditionBuilder

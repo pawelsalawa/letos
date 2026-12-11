@@ -88,6 +88,8 @@ API_EXPORT QueryWithParamCount getQueryWithParamCount(const QString& query);
 API_EXPORT QString trimBindParamPrefix(const QString& param);
 API_EXPORT QString commentAllSqlLines(const QString& sql);
 API_EXPORT QString getBindTokenName(const TokenPtr& token);
+QString getStatementCommand(const QString& sql);
+API_EXPORT bool isDataModifyingStatement(const QString& query);
 API_EXPORT QueryAccessMode getQueryAccessMode(const QString& query, bool* isSelect = nullptr);
 API_EXPORT QStringList valueListToSqlList(const QList<QVariant>& values);
 API_EXPORT QString valueToSqlLiteral(const QVariant& value);

@@ -36,7 +36,7 @@ bool QueryExecutorExecute::executeQueries()
     QHash<QString, QVariant> bindParamsForQuery;
     SqlQueryPtr results;
     context->rowsAffected = 0;
-    QStack<int> rowsAffectedBeforeTransaction;
+    QStack<qint64> rowsAffectedBeforeTransaction;
 
     Db::Flags flags;
     if (context->preloadResults)
@@ -51,6 +51,8 @@ bool QueryExecutorExecute::executeQueries()
         results->setArgs(bindParamsForQuery);
         results->setFlags(flags);
 
+        const bool dataModifying = !query->explain && (query->queryType == SqliteQueryType::Insert ||
+            query->queryType == SqliteQueryType::Update || query->queryType == SqliteQueryType::Delete);
         if (isBeginTransaction(query->queryType))
             rowsAffectedBeforeTransaction.push(context->rowsAffected);
 
@@ -58,13 +60,27 @@ bool QueryExecutorExecute::executeQueries()
         results->execute();
         //qDebug() << getLogDateTime() << "Done.";
 
+        if (dataModifying && !results->isError() && results->hasNext())
+        {
+            const int maxRows = query == context->parsedQueries.constLast() ? queryExecutor->getResultsPerPage() : 0;
+            results->preloadLimited(maxRows);
+
+            // SQLite started executing the write. A failure during completion must not replay the batch.
+            if (results->isError())
+                context->allowSimpleFallback = false;
+        }
+
         if (results->isError())
         {
             handleFailResult(results);
             return false;
         }
 
-        context->rowsAffected += results->rowsAffected();
+        if (dataModifying)
+        {
+            context->dataModifyingQuery = true;
+            context->rowsAffected += results->rowsAffected();
+        }
 
         if (rowsAffectedBeforeTransaction.size() > 0)
         {
@@ -106,10 +122,13 @@ void QueryExecutorExecute::handleSuccessfulResult(SqlQueryPtr results)
 
 void QueryExecutorExecute::handleFailResult(SqlQueryPtr results)
 {
-    if (!results->isInterrupted())
+    if (results->isInterrupted() && context->allowSimpleFallback)
+        return;
+
+    context->errorCodeFromSmartExecution = results->getErrorCode();
+    context->errorMessageFromSmartExecution = results->getErrorText();
+    if (context->allowSimpleFallback)
     {
-        context->errorCodeFromSmartExecution = results->getErrorCode();
-        context->errorMessageFromSmartExecution = results->getErrorText();
         qWarning() << "Could not execute query with smart method:" << queryExecutor->getOriginalQuery()
                    << "\nError message:" << results->getErrorText()
                    << "\nActual, post-processed query:" << context->processedQuery

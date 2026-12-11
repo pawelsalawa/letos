@@ -14,6 +14,7 @@
 - BUGFIX: #5863 #5862 Fixed crashes related to manual commit feature.
 - BUGFIX: #5828 Fixed manual vs automatic column widths.
 - BUGFIX: #5306 Fixed FK combobox behavior when typing quickly.
+- BUGFIX: #3528 Fixed affected row count when triggers are involved.
 - BUGFIX: Fixed Csv importing for various line-ending types.
 
 ### 4.0.4

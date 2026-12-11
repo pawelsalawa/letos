@@ -98,6 +98,7 @@ class AbstractDb3 : public AbstractDb
                 bool execInternal(const QHash<QString, QVariant>& args) override;
 
             private:
+                bool beginExecution();
                 int prepareStmt();
                 int resetStmt();
                 int bindParam(int paramIdx, const QVariant& value);
@@ -115,6 +116,7 @@ class AbstractDb3 : public AbstractDb
                 int colCount = 0;
                 QStringList colNames;
                 bool rowAvailable = false;
+                const bool dataModifyingStatement;
         };
 
         struct CollationUserData
@@ -1051,7 +1053,8 @@ bool AbstractDb3<T>::isTransactionActive() const
 
 template <class T>
 AbstractDb3<T>::Query::Query(AbstractDb3<T>* db, const QString& query) :
-    db(db)
+    db(db),
+    dataModifyingStatement(isDataModifyingStatement(query))
 {
     this->query = query;
     db->queries << this;
@@ -1087,6 +1090,9 @@ void AbstractDb3<T>::Query::copyErrorFromDb()
 template <class T>
 void AbstractDb3<T>::Query::copyErrorToDb()
 {
+    if (!db)
+        return;
+
     db->dbErrorCode = errorCode;
     db->dbErrorMessage = errorMessage;
 }
@@ -1100,6 +1106,31 @@ void AbstractDb3<T>::Query::setError(int code, const QString& msg)
     errorCode = code;
     errorMessage = msg;
     copyErrorToDb();
+}
+
+template <class T>
+bool AbstractDb3<T>::Query::beginExecution()
+{
+    const bool previousError = isError();
+    errorCode = T::OK;
+    errorMessage.clear();
+    affected = 0;
+    insertRowId.clear();
+    colCount = -1;
+    colNames.clear();
+    rowAvailable = false;
+    preloaded = false;
+    preloadedData.clear();
+    preloadedRowIdx = -1;
+
+    if (!checkDbState())
+        return false;
+
+    // sqlite3_reset() would report the previous SQLite error again.
+    if (previousError)
+        finalize();
+
+    return true;
 }
 
 template <class T>
@@ -1125,37 +1156,25 @@ int AbstractDb3<T>::Query::prepareStmt()
 template <class T>
 int AbstractDb3<T>::Query::resetStmt()
 {
-    errorCode = 0;
-    errorMessage = QString();
-    affected = 0;
-    colCount = -1;
-    rowAvailable = false;
-
     int res = T::reset(stmt);
     if (res != T::OK)
     {
-        stmt = nullptr;
         setError(res, QString::fromUtf8(T::errmsg(db->dbHandle)));
-        return res;
+        finalize();
     }
-    return T::OK;
+    return res;
 }
 
 template <class T>
 bool AbstractDb3<T>::Query::execInternal(const QList<QVariant>& args)
 {
-    if (!checkDbState())
+    ReadWriteLocker locker(db ? &db->dbOperLock : nullptr, query, !db || flags.testFlag(Db::Flag::NO_LOCK));
+    if (!beginExecution())
         return false;
 
-    ReadWriteLocker locker(&(db->dbOperLock), query, flags.testFlag(Db::Flag::NO_LOCK));
     logSql(db.data(), query, args, flags);
 
-    int res;
-    if (stmt)
-        res = resetStmt();
-    else
-        res = prepareStmt();
-
+    int res = stmt ? resetStmt() : prepareStmt();
     if (res != T::OK)
         return false;
 
@@ -1187,20 +1206,15 @@ bool AbstractDb3<T>::Query::execInternal(const QList<QVariant>& args)
 template <class T>
 bool AbstractDb3<T>::Query::execInternal(const QHash<QString, QVariant>& args)
 {
-    if (!checkDbState())
+    ReadWriteLocker locker(db ? &db->dbOperLock : nullptr, query, !db || flags.testFlag(Db::Flag::NO_LOCK));
+    if (!beginExecution())
         return false;
 
-    ReadWriteLocker locker(&(db->dbOperLock), query, flags.testFlag(Db::Flag::NO_LOCK));
     logSql(db.data(), query, args, flags);
 
     QueryWithParamNames queryWithParams = getQueryWithParamNames(query);
 
-    int res;
-    if (stmt)
-        res = resetStmt();
-    else
-        res = prepareStmt();
-
+    int res = stmt ? resetStmt() : prepareStmt();
     if (res != T::OK)
         return false;
 
@@ -1291,6 +1305,7 @@ bool AbstractDb3<T>::Query::checkDbState()
 template <class T>
 void AbstractDb3<T>::Query::finalize()
 {
+    rowAvailable = false;
     if (stmt)
     {
         T::finalize(stmt);
@@ -1331,6 +1346,11 @@ qint64 AbstractDb3<T>::Query::rowsAffected()
 template <class T>
 SqlResultsRowPtr AbstractDb3<T>::Query::nextInternal()
 {
+    // Keep the final SQLite step and its connection-local change count together.
+    QWriteLocker locker(db && dataModifyingStatement && !flags.testFlag(Db::Flag::NO_LOCK) ? &db->dbOperLock : nullptr);
+    if (!hasNextInternal())
+        return {};
+
     Row* row = new Row;
     int res = row->init(colNames, stmt, flags);
     if (res != T::OK)
@@ -1363,14 +1383,14 @@ int AbstractDb3<T>::Query::fetchFirst()
     for (int i = 0; i < colCount; i++)
         colNames << QString::fromUtf8(T::column_name(stmt, i));
 
-    qint64 changesBefore =  T::total_changes64(db->dbHandle);
+    const qint64 changesBefore = dataModifyingStatement ? 0 : T::total_changes64(db->dbHandle);
     rowAvailable = true;
     int res = fetchNext();
 
-    affected = 0;
     if (res == T::OK)
     {
-        affected =  T::total_changes64(db->dbHandle) - changesBefore;
+        if (!dataModifyingStatement)
+            affected = T::total_changes64(db->dbHandle) - changesBefore;
         insertRowId["ROWID"] = T::last_insert_rowid(db->dbHandle);
     }
 
@@ -1397,7 +1417,8 @@ int AbstractDb3<T>::Query::fetchNext()
             rowAvailable = true;
             break;
         case T::DONE:
-            // Empty pointer as no more results are available.
+            if (dataModifyingStatement)
+                affected = T::changes64(db->dbHandle);
             break;
         case T::INTERRUPT:
             setError(res, QString::fromUtf8(T::errmsg(db->dbHandle)));

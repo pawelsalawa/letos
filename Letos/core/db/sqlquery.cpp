@@ -49,14 +49,23 @@ QList<SqlResultsRowPtr> SqlQuery::getAll()
 
 void SqlQuery::preload()
 {
+    preloadLimited(-1);
+}
+
+void SqlQuery::preloadLimited(int maxRows)
+{
     if (preloaded)
         return;
 
-    QList<SqlResultsRowPtr> allRows;
     while (hasNextInternal())
-        allRows << nextInternal();
+    {
+        SqlResultsRowPtr row = nextInternal();
+        if (!row)
+            break;
+        if (maxRows < 0 || preloadedData.size() < maxRows)
+            preloadedData << row;
+    }
 
-    preloadedData = allRows;
     preloaded = true;
     preloadedRowIdx = 0;
 }

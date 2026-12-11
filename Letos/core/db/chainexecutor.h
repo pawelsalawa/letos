@@ -3,6 +3,7 @@
 
 #include "db/db.h"
 #include <QObject>
+#include <optional>
 
 // TODO add parameters support for ChainExecutor.
 // it requires clever api, cause there can be multiple queries and each can use differend parameters,
@@ -211,6 +212,10 @@ class API_EXPORT ChainExecutor : public QObject
         void setUseLegacyAlterRename(bool newUseLegacyAlterRename);
 
     private:
+        friend class QueryExecutor;
+
+        void execInternal(std::optional<int> writeRowLimit);
+
         /**
          * @brief Executes query defines as the current one.
          *
@@ -242,7 +247,7 @@ class API_EXPORT ChainExecutor : public QObject
          *
          * If the asynchronous mode is disabled, then this method executes all queries.
          */
-        void executeSync();
+        void executeSync(std::optional<int> writeRowLimit);
 
         /**
          * @brief Handles single query execution results.

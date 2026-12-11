@@ -66,6 +66,18 @@ class QueryExecutorTest : public QObject
         void nestedRowIds();
         void simpleExecutionAfterConnectionChange_data();
         void simpleExecutionAfterConnectionChange();
+        void affectedRowsAvailableAfterReturningCompletes();
+        void preparedReturningCanBeReusedAfterReopen();
+        void preparedReturningCanBeReusedAfterError();
+        void pendingReturningResetReportsErrorAndReleasesHandle();
+        void preparedReturningQueryFailsAfterConnectionIsDestroyed();
+        void metadataFallbackCountsCompletedReturning();
+        void simpleModeCompletesReturningBeforeNextStatement_data();
+        void simpleModeCompletesReturningBeforeNextStatement();
+        void recognizesBomAtStatementTokenBoundaries_data();
+        void recognizesBomAtStatementTokenBoundaries();
+        void returningRetainsOnlyRequestedRows_data();
+        void returningRetainsOnlyRequestedRows();
 };
 
 bool QueryExecutorTest::execSql(Db* database, const QString& sql)
@@ -598,6 +610,238 @@ void QueryExecutorTest::simpleExecutionAfterConnectionChange()
     QVERIFY2(failed.isEmpty(), failed.isEmpty() ? "" : qPrintable(failed.first().at(1).toString()));
     QCOMPARE(finished.size(), 1);
     QCOMPARE(readRows(executor.getResults()), Rows({{22}}));
+}
+
+void QueryExecutorTest::affectedRowsAvailableAfterReturningCompletes()
+{
+    QVERIFY(execSql(db, "CREATE TEMP TABLE returning_count(id INTEGER PRIMARY KEY, value INTEGER)"));
+    QVERIFY(execSql(db, "INSERT INTO returning_count VALUES(1,0),(2,0),(3,0)"));
+    auto dropTable = qScopeGuard([&] {db->exec("DROP TABLE returning_count");});
+
+    auto statement = db->prepare("UPDATE returning_count SET value=value+1 WHERE id <= :lastId RETURNING id");
+    statement->setArgs(QHash<QString, QVariant>{{":lastId", 2}});
+    QVERIFY(statement->execute());
+    QCOMPARE(statement->rowsAffected(), qint64(0));
+    const Rows firstRows = readRows(statement);
+    QCOMPARE(firstRows.size(), 2);
+    QVERIFY(firstRows.contains({1}));
+    QVERIFY(firstRows.contains({2}));
+    QCOMPARE(statement->rowsAffected(), qint64(2));
+
+    statement->setArgs(QHash<QString, QVariant>{{":lastId", 1}});
+    QVERIFY(statement->execute());
+    QCOMPARE(statement->rowsAffected(), qint64(0));
+    QCOMPARE(readRows(statement), Rows({{1}}));
+    QCOMPARE(statement->rowsAffected(), qint64(1));
+}
+
+void QueryExecutorTest::preparedReturningCanBeReusedAfterReopen()
+{
+    auto statement = db->prepare("UPDATE atable SET Amount=Amount+1 WHERE key <= :lastKey RETURNING key");
+    statement->setArgs(QHash<QString, QVariant>{{":lastKey", 2}});
+    QVERIFY(statement->execute());
+    QCOMPARE(readRows(statement).size(), 2);
+    QCOMPARE(statement->rowsAffected(), qint64(2));
+
+    QVERIFY(db->closeQuiet());
+    QCOMPARE(readRows(statement).size(), 2); // Already loaded rows are independent of the connection.
+    QVERIFY(db->openQuiet());
+
+    statement->setArgs(QHash<QString, QVariant>{{":lastKey", 1}});
+    QVERIFY(statement->execute());
+    const Rows rows = readRows(statement);
+    QCOMPARE(rows.size(), 1);
+    QCOMPARE(rows.constFirst().constFirst().toInt(), 1);
+    QCOMPARE(statement->getColumnNames(), QStringList({"key"}));
+    QCOMPARE(statement->rowsAffected(), qint64(1));
+
+    QVERIFY(db->closeQuiet());
+    QVERIFY(!statement->execute());
+    QVERIFY(statement->isError());
+    QVERIFY(!statement->hasNext());
+    QCOMPARE(statement->rowsAffected(), qint64(0));
+    QVERIFY(db->openQuiet());
+    QVERIFY(statement->execute());
+    QVERIFY(!statement->isError());
+    QCOMPARE(readRows(statement), rows);
+    QCOMPARE(statement->rowsAffected(), qint64(1));
+}
+
+void QueryExecutorTest::preparedReturningCanBeReusedAfterError()
+{
+    auto statement = db->prepare("INSERT INTO atable VALUES(?, 500) RETURNING key");
+    statement->setArgs(QList<QVariant>{1});
+    QVERIFY(!statement->execute());
+    QVERIFY(statement->isError());
+    QCOMPARE(statement->rowsAffected(), qint64(0));
+
+    statement->setArgs(QList<QVariant>{5});
+    QVERIFY2(statement->execute(), qPrintable(statement->getErrorText()));
+    QCOMPARE(readRows(statement), Rows({{5}}));
+    QCOMPARE(statement->rowsAffected(), qint64(1));
+    QVERIFY(db->closeQuiet());
+}
+
+void QueryExecutorTest::pendingReturningResetReportsErrorAndReleasesHandle()
+{
+    QVERIFY(execSql(db, "CREATE TABLE child(parent_key REFERENCES atable(key) DEFERRABLE INITIALLY DEFERRED)"));
+    auto statement = db->prepare("INSERT INTO child VALUES(?) RETURNING parent_key");
+    statement->setArgs(QList<QVariant>{99});
+    QVERIFY(statement->execute());
+    QVERIFY(statement->hasNext());
+
+    statement->setArgs(QList<QVariant>{1});
+    QVERIFY(!statement->execute());
+    QVERIFY(statement->getErrorText().contains("FOREIGN KEY"));
+    QVERIFY(!statement->hasNext());
+    QCOMPARE(statement->rowsAffected(), qint64(0));
+    QVERIFY(db->closeQuiet());
+
+    QVERIFY(db->openQuiet());
+    QVERIFY2(statement->execute(), qPrintable(statement->getErrorText()));
+    QCOMPARE(readRows(statement), Rows({{1}}));
+    QCOMPARE(statement->rowsAffected(), qint64(1));
+}
+
+void QueryExecutorTest::preparedReturningQueryFailsAfterConnectionIsDestroyed()
+{
+    QScopedPointer<Db> connection(db->clone());
+    QVERIFY(connection->openQuiet());
+    auto statement = connection->prepare("UPDATE atable SET Amount=Amount+1 WHERE key=1 RETURNING key");
+    QVERIFY(statement->execute());
+    QCOMPARE(readRows(statement), Rows({{1}}));
+    QCOMPARE(statement->rowsAffected(), qint64(1));
+
+    connection.reset();
+    QVERIFY(!statement->execute());
+    QVERIFY(statement->isError());
+    QVERIFY(!statement->hasNext());
+    QCOMPARE(statement->rowsAffected(), qint64(0));
+}
+
+void QueryExecutorTest::metadataFallbackCountsCompletedReturning()
+{
+    QVERIFY(execSql(db, "CREATE TEMP TABLE returning_fallback(id INTEGER PRIMARY KEY, value INTEGER)"));
+    QVERIFY(execSql(db, "INSERT INTO returning_fallback VALUES(1,0),(2,0),(3,0)"));
+    auto dropTable = qScopeGuard([&] {db->exec("DROP TABLE returning_fallback");});
+
+    FailMetadataStep step;
+    QueryExecutor::registerStep(QueryExecutor::AFTER_REPLACED_COLUMNS, &step);
+    auto deregisterStep = qScopeGuard([&] {QueryExecutor::deregisterStep(QueryExecutor::AFTER_REPLACED_COLUMNS, &step);});
+
+    QueryExecutor executor(db, "WITH picked AS (SELECT id FROM returning_fallback WHERE id <= 2) "
+                              "UPDATE returning_fallback SET value=value+1 WHERE id IN (SELECT id FROM picked) RETURNING id");
+    executor.setAsyncMode(false);
+    QSignalSpy failure(&executor, &QueryExecutor::executionFailed);
+    QSignalSpy finished(&executor, &QueryExecutor::executionFinished);
+    executor.exec();
+    QVERIFY2(failure.isEmpty(), failure.isEmpty() ? "" : qPrintable(failure.first().at(1).toString()));
+    QCOMPARE(finished.size(), 1);
+    QVERIFY(executor.wasDataModifyingQuery());
+    QVERIFY(executor.isRowManualCountingRequired());
+    QCOMPARE(executor.getRowsAffected(), qint64(2));
+    const Rows rows = readRows(executor.getResults());
+    QCOMPARE(rows.size(), 2);
+    QVERIFY(rows.contains({1}));
+    QVERIFY(rows.contains({2}));
+}
+
+void QueryExecutorTest::simpleModeCompletesReturningBeforeNextStatement_data()
+{
+    QTest::addColumn<int>("parent");
+    QTest::addColumn<bool>("valid");
+    QTest::newRow("valid reference") << 1 << true;
+    QTest::newRow("deferred foreign key failure") << 99 << false;
+}
+
+void QueryExecutorTest::simpleModeCompletesReturningBeforeNextStatement()
+{
+    QFETCH(int, parent);
+    QFETCH(bool, valid);
+
+    QVERIFY(execSql(db, "CREATE TABLE child(parent_key REFERENCES atable(key) DEFERRABLE INITIALLY DEFERRED)"));
+    QueryExecutor executor(db, QString("INSERT INTO child VALUES(%1) RETURNING parent_key; "
+                                      "SELECT count(*) FROM child").arg(parent));
+    executor.setAsyncMode(false);
+    executor.setForceSimpleMode(true);
+    QSignalSpy failure(&executor, &QueryExecutor::executionFailed);
+    QSignalSpy finished(&executor, &QueryExecutor::executionFinished);
+    executor.exec();
+    QCOMPARE(finished.size(), valid ? 1 : 0);
+    QCOMPARE(failure.size(), valid ? 0 : 1);
+    if (valid)
+        QCOMPARE(executor.getResults()->getSingleCell().toInt(), 1);
+    else
+        QVERIFY(failure.constFirst().at(1).toString().contains("FOREIGN KEY"));
+
+    QCOMPARE(db->exec("SELECT count(*) FROM child")->getSingleCell().toInt(), valid ? 1 : 0);
+}
+
+void QueryExecutorTest::recognizesBomAtStatementTokenBoundaries_data()
+{
+    QTest::addColumn<bool>("simple");
+    QTest::newRow("parsed execution") << false;
+    QTest::newRow("simple execution") << true;
+}
+
+void QueryExecutorTest::recognizesBomAtStatementTokenBoundaries()
+{
+    QFETCH(bool, simple);
+    const QChar bom(QChar::ByteOrderMark);
+    const QString sql = QString("/* start */%1WITH picked(k) AS (SELECT 1)%1UPDATE atable "
+                                "SET Amount=Amount+1 WHERE key IN (SELECT k FROM picked) RETURNING key").arg(bom);
+    QVERIFY(execSql(db, "CREATE TABLE audit(k)"));
+    QVERIFY(execSql(db, "CREATE TRIGGER audit_write AFTER UPDATE ON atable "
+                        "BEGIN INSERT INTO audit VALUES(new.key),(new.key); END"));
+
+    QueryExecutor executor(db, sql);
+    executor.setAsyncMode(false);
+    executor.setForceSimpleMode(simple);
+    QSignalSpy failure(&executor, &QueryExecutor::executionFailed);
+    QSignalSpy finished(&executor, &QueryExecutor::executionFinished);
+    executor.exec();
+    QVERIFY2(failure.isEmpty(), failure.isEmpty() ? "" : qPrintable(failure.constFirst().at(1).toString()));
+    QCOMPARE(finished.size(), 1);
+    QCOMPARE(executor.getEditionForbiddenGlobalReasons().contains(QueryExecutor::EditionForbiddenReason::SMART_EXECUTION_FAILED), simple);
+    QVERIFY(executor.wasDataModifyingQuery());
+    QCOMPARE(executor.getRowsAffected(), qint64(1));
+    QCOMPARE(readRows(executor.getResults()), Rows({{1}}));
+    QCOMPARE(db->exec("SELECT count(*) FROM audit")->getSingleCell().toInt(), 2);
+}
+
+void QueryExecutorTest::returningRetainsOnlyRequestedRows_data()
+{
+    QTest::addColumn<bool>("simple");
+    QTest::addColumn<int>("rowLimit");
+    QTest::addColumn<int>("retained");
+    QTest::newRow("parsed execution, limited") << false << 1 << 1;
+    QTest::newRow("simple execution, limited") << true << 1 << 1;
+    QTest::newRow("parsed execution, unlimited") << false << -1 << 4;
+    QTest::newRow("simple execution, unlimited") << true << -1 << 4;
+}
+
+void QueryExecutorTest::returningRetainsOnlyRequestedRows()
+{
+    QFETCH(bool, simple);
+    QFETCH(int, rowLimit);
+    QFETCH(int, retained);
+
+    QueryExecutor executor(db, "UPDATE atable SET Amount=Amount+1 RETURNING key, zeroblob(65536)");
+    executor.setAsyncMode(false);
+    executor.setForceSimpleMode(simple);
+    executor.setResultsPerPage(rowLimit);
+    QSignalSpy failure(&executor, &QueryExecutor::executionFailed);
+    QSignalSpy finished(&executor, &QueryExecutor::executionFinished);
+    executor.exec();
+    QVERIFY2(failure.isEmpty(), failure.isEmpty() ? "" : qPrintable(failure.constFirst().at(1).toString()));
+    QCOMPARE(finished.size(), 1);
+    QCOMPARE(executor.getRowsAffected(), qint64(4));
+    const Rows rows = readRows(executor.getResults());
+    QCOMPARE(rows.size(), retained);
+    for (const auto& row : rows)
+        QCOMPARE(row.at(1).toByteArray().size(), 65536);
+
+    QCOMPARE(db->exec("SELECT count(*) FROM atable WHERE Amount=key*100+1")->getSingleCell().toInt(), 4);
 }
 
 QTEST_GUILESS_MAIN(QueryExecutorTest)

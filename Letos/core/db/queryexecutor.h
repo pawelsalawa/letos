@@ -668,6 +668,8 @@ class API_EXPORT QueryExecutor : public QObject, public QRunnable
              */
             QString errorMessageFromSmartExecution;
 
+            bool allowSimpleFallback = true;
+
             /**
              * @brief Flag indicating whether views were replaced/expanded.
              *

@@ -82,14 +82,17 @@ class EditorWindowTest : public QObject
             return editor && editor->setCurrentDb(db) ? editor : nullptr;
         }
 
-        bool execute(EditorWindow* editor, const QString& sql, bool expectedSuccess = true)
+        bool execute(EditorWindow* editor, const QString& sql, bool expectedSuccess = true, bool allQueries = false)
         {
             auto* model = editor->findChild<SqlQueryModel*>();
             QSignalSpy success(model, &SqlQueryModel::executionSuccessful);
             QSignalSpy failure(model, &SqlQueryModel::executionFailed);
             executionError.clear();
             editor->setContents(sql);
-            editor->execute();
+            if (allQueries)
+                editor->getAction(EditorWindow::EXEC_ALL_QUERIES)->trigger();
+            else
+                editor->execute();
             QElapsedTimer timer;
             timer.start();
             while (success.isEmpty() && failure.isEmpty() && timer.elapsed() < 5000)
@@ -546,6 +549,88 @@ class EditorWindowTest : public QObject
             QVERIFY(filterWidths.contains(autoWidth));
             QVERIFY(filterWidths.contains(manualWidth));
             model->interrupt(true);
+        }
+
+        void affectedRowsCountOnlyCompletedOuterWrites_data()
+        {
+            QTest::addColumn<QString>("sql");
+            QTest::addColumn<bool>("allQueries");
+            QTest::addColumn<bool>("simpleMode");
+            QTest::addColumn<qint64>("affected");
+            QTest::addColumn<QStringList>("returned");
+            QTest::addColumn<int>("audited");
+
+            QTest::newRow("triggered update")
+                << QString("UPDATE notes SET body='updated' WHERE id <= 2") << false << false << qint64(2) << QStringList() << 2;
+            QTest::newRow("zero matches after previous write")
+                << QString("UPDATE notes SET body='updated' WHERE id > 100") << false << false << qint64(0) << QStringList() << 0;
+            QTest::newRow("select after previous write")
+                << QString("SELECT id FROM notes ORDER BY id") << false << false << qint64(0) << QStringList({"1", "2", "3"}) << 0;
+            QTest::newRow("simple mode select after previous write")
+                << QString("SELECT id FROM notes ORDER BY id") << false << true << qint64(0) << QStringList({"1", "2", "3"}) << 0;
+            QTest::newRow("returning after previous write")
+                << QString("UPDATE notes SET body='updated' WHERE id = 1 RETURNING id") << false << false << qint64(1) << QStringList({"1"}) << 1;
+            QTest::newRow("simple mode with CTE and returning")
+                << QString("WITH chosen(i) AS (VALUES(1)), other AS (SELECT i FROM chosen) "
+                           "UPDATE notes SET body='updated' WHERE id IN (SELECT i FROM other) RETURNING id")
+                << false << true << qint64(1) << QStringList({"1"}) << 1;
+            QTest::newRow("count_changes")
+                << QString("PRAGMA count_changes=ON; UPDATE notes SET body='updated' WHERE id = 1")
+                << true << false << qint64(1) << QStringList({"1"}) << 1;
+            QTest::newRow("returning in the middle of a batch")
+                << QString("UPDATE notes SET body='updated' WHERE id = 1 RETURNING id; INSERT INTO notes VALUES(4,'new')")
+                << true << false << qint64(2) << QStringList() << 1;
+            QTest::newRow("schema change in a batch")
+                << QString("UPDATE notes SET body='updated' WHERE id <= 2; CREATE VIRTUAL TABLE main.docs USING fts5(body)")
+                << true << false << qint64(2) << QStringList() << 2;
+        }
+
+        void affectedRowsCountOnlyCompletedOuterWrites()
+        {
+            QFETCH(QString, sql);
+            QFETCH(bool, allQueries);
+            QFETCH(bool, simpleMode);
+            QFETCH(qint64, affected);
+            QFETCH(QStringList, returned);
+            QFETCH(int, audited);
+
+            if (sql.contains("USING fts5") && !observer->exec("SELECT 1 FROM pragma_module_list WHERE name='fts5'")->hasNext())
+                QSKIP("SQLite is built without FTS5.");
+
+            QVERIFY(!observer->exec("INSERT INTO notes VALUES(2,'second'),(3,'third')")->isError());
+            QVERIFY(!observer->exec("CREATE TABLE note_audit(id INTEGER)")->isError());
+            QVERIFY(!observer->exec("CREATE TRIGGER notes_update_audit AFTER UPDATE ON notes "
+                                    "BEGIN INSERT INTO note_audit VALUES(new.id); END")->isError());
+
+            auto* editor = openEditor();
+            QVERIFY(editor);
+            auto* model = editor->findChild<SqlQueryModel*>();
+            QVERIFY(model);
+            QVERIFY2(execute(editor, "UPDATE notes SET body='previous'"), qPrintable(executionError));
+            QCOMPARE(model->getTotalRowsAffected(), qint64(3));
+            QVERIFY(!observer->exec("DELETE FROM note_audit")->isError());
+
+            model->setSimpleExecutionMode(simpleMode);
+            QVERIFY2(execute(editor, sql, true, allQueries), qPrintable(executionError));
+            QCOMPARE(model->wasDataModifyingQuery(), !sql.startsWith("SELECT"));
+            QCOMPARE(model->getTotalRowsAffected(), affected);
+            QCOMPARE(editorRows(editor), returned);
+            QCOMPARE(observer->exec("SELECT count(*) FROM note_audit")->getSingleCell().toInt(), audited);
+        }
+
+        void returningFailureDoesNotReplayEarlierWrites()
+        {
+            QVERIFY(!db->exec("PRAGMA foreign_keys=ON")->isError());
+            QVERIFY(!observer->exec("CREATE TABLE parent(id INTEGER PRIMARY KEY)")->isError());
+            QVERIFY(!observer->exec("CREATE TABLE child(parent_id REFERENCES parent(id) DEFERRABLE INITIALLY DEFERRED)")->isError());
+            auto* editor = openEditor();
+            QVERIFY(editor);
+
+            const QString sql = "UPDATE notes SET body=body || '-once'; INSERT INTO child VALUES(99) RETURNING parent_id";
+            QVERIFY2(execute(editor, sql, false, true), qPrintable(executionError));
+            QVERIFY2(executionError.contains("FOREIGN KEY"), qPrintable(executionError));
+            QCOMPARE(observedRows(), QStringList({"1:initial-once"}));
+            QCOMPARE(observer->exec("SELECT count(*) FROM child")->getSingleCell().toInt(), 0);
         }
 
         void autoCommitPublishesEveryStatement()

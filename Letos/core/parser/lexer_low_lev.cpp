@@ -17,7 +17,8 @@ int lexerGetToken(const QString& z, TokenPtr& token, bool tolerant);
 
 bool isIdChar(const QChar& c)
 {
-    return c.isPrint() && !c.isSpace() && !doesObjectNeedWrapping(c);
+    // SQLite treats a BOM as whitespace at the start of a token and as part of an identifier within one.
+    return c == QChar::ByteOrderMark || (c.isPrint() && !c.isSpace() && !doesObjectNeedWrapping(c));
 }
 
 // From SQLite source code:
@@ -150,9 +151,9 @@ int lexerGetToken(const QString& z, TokenPtr& token, bool tolerant)
 
     for (;;)
     {
-        if (z0.isSpace())
+        if (z0.isSpace() || z0 == QChar::ByteOrderMark)
         {
-            for(i=1; charAt(z, i).isSpace(); i++) {}
+            for (i = 1; charAt(z, i).isSpace() || charAt(z, i) == QChar::ByteOrderMark; i++) {}
             token->lemonType = TK3_SPACE;
             token->type = Token::SPACE;
             return i;

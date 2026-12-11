@@ -772,73 +772,61 @@ QString getBindTokenName(const TokenPtr& token)
     return token->value.mid(1);
 }
 
+QString getStatementCommand(const QString& sql)
+{
+    Lexer lexer;
+    lexer.prepare(sql);
+    TokenPtr token = lexer.getToken();
+    while (token && (token->isWhitespace() || (token->type == Token::OPERATOR && token->value == ";")))
+        token = lexer.getToken();
+
+    if (!token || token->type != Token::KEYWORD)
+        return {};
+
+    QString command = token->value.toUpper();
+    if (command != "WITH")
+        return command;
+
+    // The outer command immediately follows the closing parenthesis of the final CTE body.
+    // A column list is followed by AS, and an earlier CTE body is followed by a comma.
+    int depth = 0;
+    bool afterParenthesis = false;
+    while ((token = lexer.getToken()))
+    {
+        if (token->isWhitespace())
+            continue;
+
+        if (afterParenthesis && token->type == Token::KEYWORD)
+        {
+            command = token->value.toUpper();
+            if (command != "AS")
+                return command;
+        }
+
+        afterParenthesis = false;
+        if (token->type == Token::PAR_LEFT)
+            ++depth;
+        else if (token->type == Token::PAR_RIGHT)
+            afterParenthesis = (--depth == 0);
+    }
+
+    return {};
+}
+
+bool isDataModifyingStatement(const QString& query)
+{
+    const QString command = getStatementCommand(query);
+    return command == "INSERT" || command == "UPDATE" || command == "DELETE" || command == "REPLACE";
+}
+
 QueryAccessMode getQueryAccessMode(const QString& query, bool* isSelect)
 {
-    static QStringList readOnlyCommands = {"ANALYZE", "EXPLAIN", "PRAGMA", "SELECT"};
-
+    const QString command = getStatementCommand(query);
     if (isSelect)
-        *isSelect = false;
+        *isSelect = command == "SELECT";
 
-    TokenList tokens = Lexer::tokenize(query);
-    int keywordIdx = tokens.indexOf(Token::KEYWORD);
-    if (keywordIdx < 0)
-        return QueryAccessMode::WRITE;
-
-    int cmdIdx = readOnlyCommands.indexOf(tokens[keywordIdx]->value.toUpper());
-    if (keywordIdx > -1 && cmdIdx > -1)
-    {
-        if (cmdIdx == 3 && isSelect)
-            *isSelect = true;
-
+    if (command == "SELECT" || command == "ANALYZE" || command == "EXPLAIN" || command == "PRAGMA")
         return QueryAccessMode::READ;
-    }
-
-    if (keywordIdx > -1 && tokens[keywordIdx]->value.toUpper() == "WITH")
-    {
-        bool matched = false;
-        bool queryIsSelect = false;
-        int depth = 0;
-        for (TokenPtr token : tokens)
-        {
-            switch (token->type)
-            {
-                case Token::PAR_LEFT:
-                    depth++;
-                    break;
-                case Token::PAR_RIGHT:
-                    depth--;
-                    break;
-                case Token::KEYWORD:
-                    if (depth == 0)
-                    {
-                        QString val = token->value.toUpper();
-                        if (val == "SELECT")
-                        {
-                            matched = true;
-                            queryIsSelect = true;
-                        }
-                        else if (val == "DELETE" || val == "UPDATE" || val == "INSERT")
-                        {
-                            matched = true;
-                        }
-                    }
-                    break;
-                default:
-                    break;
-            }
-
-            if (matched)
-                break;
-        }
-
-        if (queryIsSelect)
-        {
-            if (isSelect)
-                *isSelect = true;
-
-            return QueryAccessMode::READ;
-        }
-    }
 
     return QueryAccessMode::WRITE;
 }

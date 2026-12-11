@@ -193,8 +193,7 @@ void QueryExecutor::executeChain()
 
 void QueryExecutor::stepFailed(QueryExecutorStep* currentStep)
 {
-    qDebug() << "Smart execution failed at step" << currentStep->metaObject()->className() << currentStep->objectName()
-             << "\nUsing simple execution method.";
+    qDebug() << "Smart execution failed at step" << currentStep->metaObject()->className() << currentStep->objectName();
 
     clearChain();
 
@@ -211,8 +210,16 @@ void QueryExecutor::stepFailed(QueryExecutorStep* currentStep)
         setExecutionInProgress(false);
         emit executionFailed(db->getErrorCode(), db->getErrorText());
     }
+    else if (!context->allowSimpleFallback)
+    {
+        setExecutionInProgress(false);
+        handleErrorsFromSmartAndSimpleMethods({});
+    }
     else
+    {
+        qDebug() << "Using simple execution method.";
         executeSimpleMethod();
+    }
 }
 
 void QueryExecutor::cleanupAfterExecFailed(int code, QString errorMessage)
@@ -280,6 +287,20 @@ void QueryExecutor::run()
 void QueryExecutor::execInternal()
 {
     queriesForSimpleExecution.clear();
+
+    simpleExecution = false;
+    interrupted = false;
+
+    delete context;
+    context = new Context();
+    context->processedQuery = originalQuery;
+    context->explainMode = explainMode;
+    context->skipRowCounting = skipRowCounting;
+    context->noMetaColumns = noMetaColumns;
+    context->resultsHandler = resultsHandler;
+    context->preloadResults = preloadResults;
+    context->queryParameters = queryParameters;
+
     if (forceSimpleMode)
     {
         executeSimpleMethod();
@@ -298,20 +319,6 @@ void QueryExecutor::execInternal()
             return;
         }
     }
-
-    simpleExecution = false;
-    interrupted = false;
-
-    // Reset context
-    delete context;
-    context = new Context();
-    context->processedQuery = originalQuery;
-    context->explainMode = explainMode;
-    context->skipRowCounting = skipRowCounting;
-    context->noMetaColumns = noMetaColumns;
-    context->resultsHandler = resultsHandler;
-    context->preloadResults = preloadResults;
-    context->queryParameters = queryParameters;
 
     // Start the execution
     setupExecutionChain();
@@ -486,7 +493,7 @@ void QueryExecutor::executeSimpleMethod()
     simpleExecutor->setAsync(false); // this is already in a thread
 
     simpleExecutionTimer.restart();
-    simpleExecutor->exec();
+    simpleExecutor->execInternal(getResultsPerPage());
 }
 
 void QueryExecutor::simpleExecutionFinished(SqlQueryPtr results)
@@ -513,7 +520,8 @@ void QueryExecutor::simpleExecutionFinished(SqlQueryPtr results)
         context->resultColumns << resCol;
     }
 
-    context->rowsAffected = results->rowsAffected();
+    context->dataModifyingQuery = isDataModifyingStatement(results->getQuery());
+    context->rowsAffected = context->dataModifyingQuery ? results->rowsAffected() : 0;
     context->totalRowsReturned = 0;
     context->executionResults = results;
     requiredDbAttaches = context->dbNameToAttach.leftValues();
@@ -533,51 +541,8 @@ void QueryExecutor::simpleExecutionFinished(SqlQueryPtr results)
 
 bool QueryExecutor::simpleExecIsSelect()
 {
-    TokenList tokens = Lexer::tokenize(queriesForSimpleExecution.last());
-    tokens.trim();
-
-    // First check if it's explicit "SELECT" or "VALUES" (the latter one added in SQLite 3.8.4).
-    TokenPtr firstToken = tokens.first();
-    QString upper = firstToken->value.toUpper();
-    if (firstToken->type == Token::KEYWORD && (upper == "SELECT" || upper == "VALUES"))
-        return true;
-
-    // Now it's only possible to be a SELECT if it starts with "WITH" statement.
-    if (firstToken->type != Token::KEYWORD || upper != "WITH")
-        return false;
-
-    // Go through all tokens and find which one appears first (exclude contents indise parenthesis,
-    // cause there will always be a SELECT for Common Table Expression).
-    int depth = 0;
-    for (TokenPtr& token : tokens)
-    {
-        switch (token->type)
-        {
-            case Token::PAR_LEFT:
-                depth--;
-                break;
-            case Token::PAR_RIGHT:
-                depth++;
-                break;
-            case Token::KEYWORD:
-            {
-                if (depth > 0)
-                    break;
-
-                upper = token->value.toUpper();
-                if (upper == "SELECT")
-                    return true;
-
-                if (upper == "UPDATE" || upper == "DELETE" || upper == "INSERT")
-                    return false;
-
-                break;
-            }
-            default:
-                break;
-        }
-    }
-    return false;
+    const QString command = getStatementCommand(queriesForSimpleExecution.constLast());
+    return command == "SELECT" || command == "VALUES";
 }
 
 void QueryExecutor::cleanup()

@@ -1370,7 +1370,11 @@ int AbstractDb3<T>::Query::fetchFirst()
     affected = 0;
     if (res == T::OK)
     {
-        affected =  T::total_changes64(db->dbHandle) - changesBefore;
+        // total_changes64() includes rows modified by triggers, while rowsAffected() must describe
+        // the outer statement. A zero delta also means this was not a data-changing statement,
+        // in which case changes64() may still hold a result of some earlier statement.
+        if (T::total_changes64(db->dbHandle) != changesBefore)
+            affected = T::changes64(db->dbHandle);
         insertRowId["ROWID"] = T::last_insert_rowid(db->dbHandle);
     }
 

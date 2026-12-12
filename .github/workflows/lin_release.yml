@@ -446,6 +446,136 @@ jobs:
                 name: ${{ env.APPIMAGENAME }}
                 path: output/portable/${{ env.APPIMAGENAME }}
 
+            - name: Create Debian package
+              shell: bash
+              working-directory: ${{ env.PORTABLE_DIR }}/..
+              run: |
+                sudo apt-get install --no-install-recommends -y dpkg-dev
+
+                case "${{ matrix.TARGET_ARCH }}" in
+                    x86_64)  DEBARCH=amd64 ;;
+                    aarch64) DEBARCH=arm64 ;;
+                    *) echo "Unsupported architecture: ${{ matrix.TARGET_ARCH }}" >&2; exit 1 ;;
+                esac
+
+                DEB_TMP="${RUNNER_TEMP:-/tmp}/letos-deb"
+                DEBNAME=letos_${LETOS_VERSION}_${DEBARCH}.deb
+                rm -rf "$DEB_TMP"
+                mkdir -p "$DEB_TMP/pkg/DEBIAN" "$DEB_TMP/pkg/opt" "$DEB_TMP/pkg/usr/bin" "$DEB_TMP/pkg/usr/share/applications" "$DEB_TMP/shlibs/debian"
+
+                # The whole portable directory goes to /opt/letos, the command is a link in /usr/bin
+                cp -a "${{ env.PORTABLE_DIR }}" "$DEB_TMP/pkg/opt/letos"
+                ln -s /opt/letos/letos "$DEB_TMP/pkg/usr/bin/letos"
+
+                for icon in "scalable/apps:letos.svg:letos.svg" "256x256/apps:letos_256.png:letos.png" "48x48/apps:letos_48.png:letos.png" "16x16/apps:letos_16.png:letos.png"; do
+                    IFS=: read -r icon_dir icon_src icon_dst <<< "$icon"
+                    install -D -m 0644 "$DEB_TMP/pkg/opt/letos/$icon_src" "$DEB_TMP/pkg/usr/share/icons/hicolor/$icon_dir/$icon_dst"
+                done
+                install -m 0644 "$DEB_TMP/pkg/opt/letos/letos.desktop" "$DEB_TMP/pkg/usr/share/applications/letos.desktop"
+                desktop-file-validate "$DEB_TMP/pkg/usr/share/applications/letos.desktop"
+
+                # Permissions: directories 0755, files 0644, main executable and libraries 0755
+                find "$DEB_TMP/pkg" -type d -exec chmod 0755 {} +
+                find "$DEB_TMP/pkg/opt/letos" -type f -exec chmod 0644 {} +
+                chmod 0755 "$DEB_TMP/pkg/opt/letos/letos"
+                find "$DEB_TMP/pkg/opt/letos" -type f -name '*.so*' -exec chmod 0755 {} +
+
+                # Dependencies are computed with dpkg-shlibdeps.
+                # - Bundled libraries (Qt, OpenSSL 1.1, ...) are private to the package: their SONAMEs are declared
+                #   as provided by "letos" itself, so they never become dependencies on distribution packages.
+                # - Depends: what Letos needs to start (main binary, lib/, platform plugins).
+                # - Recommends: optional plugins (image formats, themes, styles, Letos plugins, ...). apt installs
+                #   what is available and skips the rest, e.g. libtiff5 for the TIFF plugin on newer distributions.
+                # - A plugin that needs a library missing on this build machine is left out of the analysis. It stays
+                #   in the package, and Qt skips it where the library is missing, as with the portable build.
+                SHLIBS_DIR="$DEB_TMP/shlibs"
+                mkdir -p "$SHLIBS_DIR/debian/letos/DEBIAN"
+                cat > "$SHLIBS_DIR/debian/control" <<CONTROL
+                Source: letos
+                Section: database
+                Priority: optional
+                Maintainer: Letos <support@letos.org>
+
+                Package: letos
+                Architecture: ${DEBARCH}
+                Description: SQLite database manager
+                CONTROL
+                find "$DEB_TMP/pkg/opt/letos" -type f -name '*.so*' -exec objdump -p {} + 2>/dev/null \
+                    | sed -n 's/^ *SONAME *//p' | sort -u \
+                    | sed -nE 's/^(.+)\.so\.([0-9][0-9.]*)$/\1 \2 letos/p' > "$SHLIBS_DIR/debian/letos/DEBIAN/shlibs"
+
+                # At runtime the bundled libraries are resolvable through the main binary's RUNPATH, so ldd gets them too
+                BUNDLED_PATH=$(find "$DEB_TMP/pkg/opt/letos" -type d | paste -sd:)
+                CORE_FILES=()
+                OPTIONAL_FILES=()
+                while IFS= read -r elf; do
+                    case "$elf" in
+                        "$DEB_TMP/pkg/opt/letos/letos"|"$DEB_TMP/pkg/opt/letos/lib/"*|"$DEB_TMP/pkg/opt/letos/platforms/"*) core=1 ;;
+                        *) core=0 ;;
+                    esac
+                    if LD_LIBRARY_PATH="$BUNDLED_PATH" ldd "$elf" 2>/dev/null | grep -q 'not found'; then
+                        if [ "$core" = 1 ]; then
+                            echo "Missing library for ${elf#$DEB_TMP/pkg}:" >&2
+                            LD_LIBRARY_PATH="$BUNDLED_PATH" ldd "$elf" | grep 'not found' >&2
+                            exit 1
+                        fi
+                        echo "::warning::Skipped in dependency analysis (missing library): ${elf#$DEB_TMP/pkg}"
+                        continue
+                    fi
+                    if [ "$core" = 1 ]; then CORE_FILES+=("$elf"); else OPTIONAL_FILES+=("$elf"); fi
+                done < <(find "$DEB_TMP/pkg/opt/letos" -type f \( -name '*.so*' -o -name letos \))
+
+                LIB_DIRS=()
+                while IFS= read -r dir; do LIB_DIRS+=("-l$dir"); done < <(find "$DEB_TMP/pkg/opt/letos" -type d)
+                (cd "$SHLIBS_DIR" && dpkg-shlibdeps -O -Tsubst.tmp --ignore-missing-info "${LIB_DIRS[@]}" \
+                    -dDepends "${CORE_FILES[@]}" -dRecommends "${OPTIONAL_FILES[@]}" > shlibdeps.out) \
+                    || { echo "dpkg-shlibdeps failed" >&2; exit 1; }
+                # Drop self references and any dependency on the distribution's Qt (Qt is bundled)
+                deps_of() {
+                    sed -n "s/^shlibs:$1=//p" "$SHLIBS_DIR/shlibdeps.out" | sed 's/, /\n/g' \
+                        | { grep -Ev '^(letos|libqt6|qt6-)' || true; } | paste -sd, | sed 's/,/, /g'
+                }
+                DEPENDS=$(deps_of Depends)
+                RECOMMENDS=$(deps_of Recommends)
+                if [ -z "$DEPENDS" ]; then
+                    echo "dpkg-shlibdeps returned no dependencies" >&2
+                    exit 1
+                fi
+                echo "Depends: $DEPENDS"
+                echo "Recommends: $RECOMMENDS"
+
+                INSTALLED_SIZE=$(du -sk --exclude=DEBIAN "$DEB_TMP/pkg" | cut -f1)
+                cat > "$DEB_TMP/pkg/DEBIAN/control" <<CONTROL
+                Package: letos
+                Version: ${LETOS_VERSION}
+                Architecture: ${DEBARCH}
+                Section: database
+                Priority: optional
+                Maintainer: Letos <support@letos.org>
+                Homepage: https://letos.org
+                Installed-Size: ${INSTALLED_SIZE}
+                Depends: ${DEPENDS}
+                ${RECOMMENDS:+Recommends: ${RECOMMENDS}}
+                Description: SQLite database manager
+                 Letos is a free, open source, multi-platform SQLite database manager.
+                 .
+                 This package contains the prebuilt binary with its own Qt 6 and
+                 other bundled libraries. It is installed in /opt/letos.
+                CONTROL
+                # Without optional dependencies, the Recommends line above is empty: remove it
+                sed -i '/^$/d' "$DEB_TMP/pkg/DEBIAN/control"
+
+                dpkg-deb --root-owner-group -Zxz --build "$DEB_TMP/pkg" "$DEBNAME"
+                dpkg-deb -I "$DEBNAME"
+                sha256sum "$DEBNAME"
+                echo "DEBNAME=$DEBNAME" >> $GITHUB_ENV
+
+            - name: Upload Debian package artifact
+              uses: actions/upload-artifact@v7
+              with:
+                name: ${{ env.DEBNAME }}
+                path: output/portable/${{ env.DEBNAME }}
+
             - name: Install Midnight Commander
               if: >
                 ${{

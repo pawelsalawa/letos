@@ -1941,17 +1941,17 @@
     <message>
       <location filename="../dialogs/configdialog.ui" line="2869"/>
       <source>Window list</source>
-      <translation type="unfinished">Window list</translation>
+      <translation>Liste des fenêtres ouvertes</translation>
     </message>
     <message>
       <location filename="../dialogs/configdialog.ui" line="2875"/>
       <source>&lt;p&gt;When there are more windows open than fit in a single row of the window list, buttons of remaining windows are placed in additional rows (or columns, if the window list is placed vertically), instead of being hidden behind the overflow arrow.&lt;/p&gt;</source>
-      <translation type="unfinished">&lt;p&gt;When there are more windows open than fit in a single row of the window list, buttons of remaining windows are placed in additional rows (or columns, if the window list is placed vertically), instead of being hidden behind the overflow arrow.&lt;/p&gt;</translation>
+      <translation>&lt;p&gt;Lorsqu’il y a plus de fenêtres ouvertes que ne peut en contenir une seule ligne de la liste des fenêtres, les boutons des fenêtres restantes sont placés sur des lignes supplémentaires (ou des colonnes, si la liste des fenêtres est placée verticalement), au lieu d’être masqués derrière la flèche de débordement.&lt;/p&gt;</translation>
     </message>
     <message>
       <location filename="../dialogs/configdialog.ui" line="2878"/>
       <source>Wrap window list into multiple rows</source>
-      <translation type="unfinished">Wrap window list into multiple rows</translation>
+      <translation>Afficher la liste des fenêtres sur plusieurs lignes</translation>
     </message>
     <message>
       <location filename="../dialogs/configdialog.ui" line="3049"/>
@@ -2371,28 +2371,28 @@
       <translation>Lignes disponibles sur la page actuelle : %1 - %2</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="894"/>
+      <location filename="../dataview.cpp" line="902"/>
       <source>Sum: %1</source>
       <translation>Somme : %1</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1046"/>
+      <location filename="../dataview.cpp" line="1054"/>
       <source>Total pages available: %1</source>
       <translation>Nombre de pages disponibles : %1</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1056"/>
+      <location filename="../dataview.cpp" line="1064"/>
       <source>Total rows loaded: %1</source>
       <translation>Nombre de lignes chargées : %1</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1488"/>
+      <location filename="../dataview.cpp" line="1496"/>
       <source>Filter by text (if contains)</source>
       <comment>data view</comment>
       <translation>Filtrer par texte (si contenu)</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1489"/>
+      <location filename="../dataview.cpp" line="1497"/>
       <source>Filter strictly by text (if equals)</source>
       <comment>data view</comment>
       <translation>Filtrer strictement par texte (si égal)</translation>
@@ -2439,41 +2439,41 @@
       <translation>Placer les nouvelles lignes à la fin de la vue des données</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1069"/>
+      <location filename="../dataview.cpp" line="1077"/>
       <source>Total number of rows is being counted.
 Browsing other pages will be possible after the row counting is done.</source>
       <translation>Le total des lignes en cours de comptage. La navigation d’autres pages à la fin du comptage.</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1439"/>
+      <location filename="../dataview.cpp" line="1447"/>
       <source>Filter</source>
       <translation>Filtre</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1442"/>
+      <location filename="../dataview.cpp" line="1450"/>
       <source>Hit Enter key or press &quot;Apply filter&quot; button on toolbar to apply new value.</source>
       <translation>Appuyez sur la touche Entrée ou appuyez sur &quot;Appliquer le filtre&quot; dans la barre d&apos;outils pour appliquer une nouvelle valeur.</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1490"/>
+      <location filename="../dataview.cpp" line="1498"/>
       <source>Filter by the Regular Expression</source>
       <comment>data view</comment>
       <translation>Filtrer par une expression standard</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1491"/>
+      <location filename="../dataview.cpp" line="1499"/>
       <source>Filter by SQL expression</source>
       <comment>data view</comment>
       <translation>Filtrer par une expression SQL</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1510"/>
+      <location filename="../dataview.cpp" line="1518"/>
       <source>Show filter inputs per column</source>
       <comment>data view</comment>
       <translation>Afficher les entrées de filtre par colonne</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1514"/>
+      <location filename="../dataview.cpp" line="1522"/>
       <source>Apply filter</source>
       <comment>data view</comment>
       <translation>Appliquer le filtre</translation>
@@ -3009,22 +3009,22 @@ Browsing other pages will be possible after the row counting is done.</source>
     <message>
       <location filename="../dbtree/dbtree.cpp" line="822"/>
       <source>Sort databases</source>
-      <translation type="unfinished">Sort databases</translation>
+      <translation>Trier les bases de données</translation>
     </message>
     <message>
       <location filename="../dbtree/dbtree.cpp" line="832"/>
       <source>Manual order</source>
-      <translation type="unfinished">Manual order</translation>
+      <translation>Ordre manuel</translation>
     </message>
     <message>
       <location filename="../dbtree/dbtree.cpp" line="833"/>
       <source>Alphabetical</source>
-      <translation type="unfinished">Alphabetical</translation>
+      <translation>Alphabétique</translation>
     </message>
     <message>
       <location filename="../dbtree/dbtree.cpp" line="834"/>
       <source>Recently used</source>
-      <translation type="unfinished">Recently used</translation>
+      <translation>Récemment utilisées</translation>
     </message>
     <message>
       <location filename="../dbtree/dbtree.cpp" line="1354"/>
@@ -3437,270 +3437,270 @@ Entrez SVP un nouveau nom, unique, ou cliquez « %1 » pour d’interrompre l’
       <translation>Historique</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="209"/>
-      <location filename="../windows/editorwindow.cpp" line="211"/>
+      <location filename="../windows/editorwindow.cpp" line="216"/>
+      <location filename="../windows/editorwindow.cpp" line="218"/>
       <source>SQL editor %1</source>
       <translation>Éditeur SQL %1</translation>
     </message>
     <message>
       <location filename="../windows/editorwindow.ui" line="99"/>
-      <location filename="../windows/editorwindow.cpp" line="426"/>
+      <location filename="../windows/editorwindow.cpp" line="433"/>
       <source>Results</source>
       <translation>Résultats</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="477"/>
+      <location filename="../windows/editorwindow.cpp" line="484"/>
       <source>Execute query</source>
       <translation>Exécuter la requête</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="478"/>
+      <location filename="../windows/editorwindow.cpp" line="485"/>
       <source>Explain query</source>
       <translation>Explication de la requête</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="499"/>
+      <location filename="../windows/editorwindow.cpp" line="506"/>
       <source>Clear execution history</source>
       <comment>sql editor</comment>
       <translation>Vider l’historique d’exécution</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="505"/>
+      <location filename="../windows/editorwindow.cpp" line="512"/>
       <source>Focus results on the same tab</source>
       <comment>sql editor</comment>
       <translation>Donner le focus aux résultats dans le même onglet</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="506"/>
+      <location filename="../windows/editorwindow.cpp" line="513"/>
       <source>Focus SQL editor on the same tab</source>
       <comment>sql editor</comment>
       <translation>Donner le focus à l’éditeur SQL dans le même onglet</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="511"/>
+      <location filename="../windows/editorwindow.cpp" line="518"/>
       <source>Export results</source>
       <comment>sql editor</comment>
       <translation>Exporter résultats</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="493"/>
+      <location filename="../windows/editorwindow.cpp" line="500"/>
       <source>Create view from query</source>
       <comment>sql editor</comment>
       <translation>Créer une vue à partir d’une requête</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="480"/>
+      <location filename="../windows/editorwindow.cpp" line="487"/>
       <source>Commit</source>
       <translation>Valider</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="481"/>
+      <location filename="../windows/editorwindow.cpp" line="488"/>
       <source>Rollback</source>
       <translation>Annuler</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="495"/>
+      <location filename="../windows/editorwindow.cpp" line="502"/>
       <source>Previous database</source>
       <translation>Base de données précédente</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="496"/>
+      <location filename="../windows/editorwindow.cpp" line="503"/>
       <source>Next database</source>
       <translation>Base de données suivante</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="500"/>
+      <location filename="../windows/editorwindow.cpp" line="507"/>
       <source>Export execution history</source>
       <comment>sql editor</comment>
       <translation>Exporter l’historique d’exécution</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="503"/>
+      <location filename="../windows/editorwindow.cpp" line="510"/>
       <source>Show next tab</source>
       <comment>sql editor</comment>
       <translation>Afficher l’onglet suivant</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="504"/>
+      <location filename="../windows/editorwindow.cpp" line="511"/>
       <source>Show previous tab</source>
       <comment>sql editor</comment>
       <translation>Afficher l’onget précédent</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="507"/>
+      <location filename="../windows/editorwindow.cpp" line="514"/>
       <source>Export selected SQL history entries</source>
       <comment>sql editor</comment>
       <translation>Exporter les entrées sélectionnées de l’historique SQL</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="508"/>
+      <location filename="../windows/editorwindow.cpp" line="515"/>
       <source>Delete selected SQL history entries</source>
       <comment>sql editor</comment>
       <translation>Supprimer les entrées de l&apos;historique SQL sélectionnées</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="509"/>
+      <location filename="../windows/editorwindow.cpp" line="516"/>
       <source>Execute single query under cursor</source>
       <translation>Exécute la requête sous le curseur</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="510"/>
+      <location filename="../windows/editorwindow.cpp" line="517"/>
       <source>Execute all queries in editor</source>
       <translation>Exécuter toutes les requêtes dans l&apos;éditeur</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="531"/>
+      <location filename="../windows/editorwindow.cpp" line="538"/>
       <source>Results layout: Separate tab</source>
       <comment>sql editor</comment>
       <translation>Disposition des résultats : onglet séparé</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="532"/>
+      <location filename="../windows/editorwindow.cpp" line="539"/>
       <source>Results layout: Below editor</source>
       <comment>sql editor</comment>
       <translation>Disposition des résultats : sous l’éditeur</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="533"/>
+      <location filename="../windows/editorwindow.cpp" line="540"/>
       <source>Results layout: Right of editor</source>
       <comment>sql editor</comment>
       <translation>Disposition des résultats : à droite de l’éditeur</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="548"/>
-      <location filename="../windows/editorwindow.cpp" line="549"/>
+      <location filename="../windows/editorwindow.cpp" line="555"/>
+      <location filename="../windows/editorwindow.cpp" line="556"/>
       <source>Explain mode: %1</source>
       <comment>sql editor</comment>
       <translation>Mode Explain : %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="569"/>
+      <location filename="../windows/editorwindow.cpp" line="576"/>
       <source>Auto-commit queries</source>
       <comment>sql editor</comment>
       <translation>Valider automatiquement les requêtes</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="586"/>
+      <location filename="../windows/editorwindow.cpp" line="593"/>
       <source>Editor window settings</source>
       <comment>sql editor</comment>
       <translation>Paramètres de la fenêtre d’édition</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="634"/>
+      <location filename="../windows/editorwindow.cpp" line="641"/>
       <source>Active database (%1/%2)</source>
       <translation>Base de données active (%1/%2)</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="785"/>
+      <location filename="../windows/editorwindow.cpp" line="792"/>
       <source>Save to file</source>
       <translation>Sauvegarder</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="796"/>
+      <location filename="../windows/editorwindow.cpp" line="803"/>
       <source>Could not open file &apos;%1&apos; for writing: %2</source>
       <translation>Impossible d’ouvrir en écriture le fichier « %1 » : %2</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="816"/>
+      <location filename="../windows/editorwindow.cpp" line="823"/>
       <source>Saved SQL contents to file: %1</source>
       <translation>Contenu SQL sauvegardé dans le fichier : %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="839"/>
+      <location filename="../windows/editorwindow.cpp" line="849"/>
       <source>Failed to switch journal_mode to WAL. Manual commit mode is unavailable. Error: %1</source>
       <translation>Impossible de passer journal_mode à WAL. Le mode de validation manuelle n’est pas disponible. Erreur : %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="850"/>
+      <location filename="../windows/editorwindow.cpp" line="860"/>
       <source>Failed to open new database connection. Manual commit mode will not be enabled. Error: %1</source>
       <translation>Impossible d’ouvrir une nouvelle connexion à la base de données. Le mode de validation manuelle ne sera pas activé. Erreur : %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="853"/>
+      <location filename="../windows/editorwindow.cpp" line="863"/>
       <source>The joirnal_mode will be switched back to %1.</source>
       <translation>Le journal_mode sera rétabli à %1.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="980"/>
+      <location filename="../windows/editorwindow.cpp" line="994"/>
       <source>Query finished in %1 second(s). Rows affected: %2</source>
       <translation>Requête terminée en %1 secondes. Nombre de lignes : %2</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="984"/>
+      <location filename="../windows/editorwindow.cpp" line="998"/>
       <source>Query finished in %1 second(s).</source>
       <translation>Requête terminée en %1 seconde(s).</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1119"/>
+      <location filename="../windows/editorwindow.cpp" line="1134"/>
       <source>Clear execution history</source>
       <translation>Supprimer l’historique d’exécution</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1119"/>
+      <location filename="../windows/editorwindow.cpp" line="1134"/>
       <source>Are you sure you want to erase the entire SQL execution history? This cannot be undone.</source>
       <translation>Êtes vous certain de vouloir supprimer la totalité de l’historique d’exécution SQL ? Aucun retour possible.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1157"/>
+      <location filename="../windows/editorwindow.cpp" line="1172"/>
       <source>Cannot export, because no export plugin is loaded.</source>
       <translation>Impossible d’exporter, car aucun plugin d’expertation n’est chargés.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1185"/>
+      <location filename="../windows/editorwindow.cpp" line="1200"/>
       <source>Query auto-commit is now enabled in: %1</source>
       <comment>sql editor</comment>
       <translation>La validation automatique des requêtes est maintenant activée dans : %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1187"/>
+      <location filename="../windows/editorwindow.cpp" line="1202"/>
       <source>Query auto-commit is now disabled in: %1</source>
       <comment>sql editor</comment>
       <translation>La validation automatique des requêtes est maintenant désactivée dans : %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1245"/>
-      <location filename="../windows/editorwindow.cpp" line="1249"/>
+      <location filename="../windows/editorwindow.cpp" line="1260"/>
+      <location filename="../windows/editorwindow.cpp" line="1264"/>
       <source>Apply changes to the transaction</source>
       <translation>Appliquer les modifications à la transaction</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1246"/>
-      <location filename="../windows/editorwindow.cpp" line="1250"/>
+      <location filename="../windows/editorwindow.cpp" line="1261"/>
+      <location filename="../windows/editorwindow.cpp" line="1265"/>
       <source>Discard changes in data view</source>
       <translation>Annuler les modifications dans la vue des données</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1247"/>
+      <location filename="../windows/editorwindow.cpp" line="1262"/>
       <source>Apply selected changes to the transaction</source>
       <translation>Appliquer les modifications sélectionnées à la transaction</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1248"/>
+      <location filename="../windows/editorwindow.cpp" line="1263"/>
       <source>Discard changes in selected cells</source>
       <translation>Annuler les modifications des cellules sélectionnées</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1289"/>
+      <location filename="../windows/editorwindow.cpp" line="1304"/>
       <source>Cannot change database while having pending manual transaction. Please commit or rollback the transaction before changing the database.</source>
       <translation>Impossible de changer de base de données lorsqu’une transaction manuelle est en attente. Veuillez valider ou annuler la transaction avant de changer de base de données.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1329"/>
+      <location filename="../windows/editorwindow.cpp" line="1344"/>
       <source>Manual transaction committed successfully.</source>
       <translation>Transaction manuelle validée avec succès.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1358"/>
+      <location filename="../windows/editorwindow.cpp" line="1373"/>
       <source>Manual transaction rolled back.</source>
       <translation>Transaction manuelle annulée.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1401"/>
+      <location filename="../windows/editorwindow.cpp" line="1416"/>
       <source>No database selected in the SQL editor. Cannot create a view for unknown database.</source>
       <translation>Aucune base de données den sélectionnée dans l’éditeur SQL. Impossible de créer une vue sur une base de données inconnue.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1451"/>
+      <location filename="../windows/editorwindow.cpp" line="1467"/>
       <source>Editor window &quot;%1&quot; has uncommitted data.</source>
       <translation>La fenêtre de l&apos;éditeur &quot;%1&quot; a des données invalidées.</translation>
     </message>
@@ -4127,7 +4127,7 @@ Entrez SVP un nouveau nom, unique, ou cliquez « %1 » pour d’interrompre l’
   <context>
     <name>FkComboBox</name>
     <message>
-      <location filename="../datagrid/fkcombobox.cpp" line="375"/>
+      <location filename="../datagrid/fkcombobox.cpp" line="385"/>
       <source>Cannot edit this cell. Details: %1</source>
       <translation>Impossible de modifier cette cellule. Détails : %1</translation>
     </message>
@@ -6342,7 +6342,7 @@ Entrez SVP un nouveau nom, unique, ou cliquez « %1 » pour d’interrompre l’
       <translation>Réduire la taille de la police de caractère</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="787"/>
+      <location filename="../windows/editorwindow.cpp" line="794"/>
       <source>All files</source>
       <translation>Tous les fichiers</translation>
     </message>
@@ -6357,7 +6357,7 @@ Entrez SVP un nouveau nom, unique, ou cliquez « %1 » pour d’interrompre l’
       <translation>Sélectionner le nouveau fichier de base de données</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="786"/>
+      <location filename="../windows/editorwindow.cpp" line="793"/>
       <source>SQL files</source>
       <translation>Fichiers SQL</translation>
     </message>
@@ -7292,44 +7292,44 @@ recherche suivant</translation>
       <translation>Erreur lors du chargement des résultats de la requête : %1</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2024"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2051"/>
       <source>Insert multiple rows</source>
       <translation>Insérer plusieurs lignes</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2024"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2051"/>
       <source>Number of rows to insert:</source>
       <translation>Nombre de lignes à inserer :</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2081"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2108"/>
       <source>Delete rows</source>
       <translation>Supprimer les lignes</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2082"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2109"/>
       <source>You&apos;re about to delete newly inserted rows that are not committed yet. Row numbers: %1
 Such deletion will be permanent. Are you sure you want to delete them?</source>
       <translation>Vous vous apprêtez à supprimer des lignes nouvellement insérées qui ne sont pas encore validées. Numéros de ligne : %1
 Cette suppression sera permanente. Êtes-vous sûr de vouloir les supprimer ?</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2209"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2236"/>
       <source>Single-click sorts by the column.&lt;br&gt;Alt+click selects data in the column.</source>
       <translation>Un simple clic trie par colonne.&lt;br&gt;Alt+clic sélectionne les données de la colonne.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2211"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2238"/>
       <source>Single-click selects data in the column.&lt;br&gt;Double-click sorts by the column.</source>
       <translation>Un simple clic sélectionne les données de la colonne.&lt;br&gt;Un double-clic trie par colonne.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2216"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2243"/>
       <source>Middle-click resets sorting.</source>
       <translation>Un clic central réinitialise le tri.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2217"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2244"/>
       <source>More options are available in the context menu.</source>
       <translation>D’autres options sont disponibles dans le menu contextuel.</translation>
     </message>
@@ -8476,7 +8476,7 @@ Voulez-vous valider la structure ou voulez-vous retourner à l&apos;onglet struc
     <message>
       <location filename="../taskbar.cpp" line="531"/>
       <source>Wrap window list into multiple rows</source>
-      <translation type="unfinished">Wrap window list into multiple rows</translation>
+      <translation>Afficher la liste des fenêtres sur plusieurs lignes</translation>
     </message>
   </context>
   <context>

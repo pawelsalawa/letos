@@ -1940,17 +1940,17 @@
     <message>
       <location filename="../dialogs/configdialog.ui" line="2869"/>
       <source>Window list</source>
-      <translation type="unfinished">Window list</translation>
+      <translation>Lista ferestrelor</translation>
     </message>
     <message>
       <location filename="../dialogs/configdialog.ui" line="2875"/>
       <source>&lt;p&gt;When there are more windows open than fit in a single row of the window list, buttons of remaining windows are placed in additional rows (or columns, if the window list is placed vertically), instead of being hidden behind the overflow arrow.&lt;/p&gt;</source>
-      <translation type="unfinished">&lt;p&gt;When there are more windows open than fit in a single row of the window list, buttons of remaining windows are placed in additional rows (or columns, if the window list is placed vertically), instead of being hidden behind the overflow arrow.&lt;/p&gt;</translation>
+      <translation>&lt;p&gt;Când sunt deschise mai multe ferestre decât încap pe un singur rând al listei ferestrelor, butoanele ferestrelor rămase sunt plasate pe rânduri suplimentare (sau coloane, dacă lista ferestrelor este plasată vertical), în loc să fie ascunse în spatele săgeții de depășire.&lt;/p&gt;</translation>
     </message>
     <message>
       <location filename="../dialogs/configdialog.ui" line="2878"/>
       <source>Wrap window list into multiple rows</source>
-      <translation type="unfinished">Wrap window list into multiple rows</translation>
+      <translation>Afișează lista ferestrelor pe mai multe rânduri</translation>
     </message>
     <message>
       <location filename="../dialogs/configdialog.ui" line="3049"/>
@@ -2370,28 +2370,28 @@
       <translation>Rânduri disponibile pe pagina curentă: %1 - %2</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="894"/>
+      <location filename="../dataview.cpp" line="902"/>
       <source>Sum: %1</source>
       <translation>Sumă: %1</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1046"/>
+      <location filename="../dataview.cpp" line="1054"/>
       <source>Total pages available: %1</source>
       <translation>Total pagini disponibile: %1</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1056"/>
+      <location filename="../dataview.cpp" line="1064"/>
       <source>Total rows loaded: %1</source>
       <translation>Total rânduri încărcate: %1</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1488"/>
+      <location filename="../dataview.cpp" line="1496"/>
       <source>Filter by text (if contains)</source>
       <comment>data view</comment>
       <translation>Filtrează după text (dacă conține)</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1489"/>
+      <location filename="../dataview.cpp" line="1497"/>
       <source>Filter strictly by text (if equals)</source>
       <comment>data view</comment>
       <translation>Filtrează strict după text (dacă este egal)</translation>
@@ -2438,42 +2438,42 @@
       <translation>Plasează rândurile noi la sfârșitul vizualizării de date</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1069"/>
+      <location filename="../dataview.cpp" line="1077"/>
       <source>Total number of rows is being counted.
 Browsing other pages will be possible after the row counting is done.</source>
       <translation>Numărul total de rânduri este în curs de numărare.
 Navigarea pe alte pagini va fi posibilă după finalizarea numărării rândurilor.</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1439"/>
+      <location filename="../dataview.cpp" line="1447"/>
       <source>Filter</source>
       <translation>Filtru</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1442"/>
+      <location filename="../dataview.cpp" line="1450"/>
       <source>Hit Enter key or press &quot;Apply filter&quot; button on toolbar to apply new value.</source>
       <translation>Apăsați tasta Enter sau apăsați butonul &quot;Aplică filtrul&quot; de pe bara de instrumente pentru a aplica noua valoare.</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1490"/>
+      <location filename="../dataview.cpp" line="1498"/>
       <source>Filter by the Regular Expression</source>
       <comment>data view</comment>
       <translation>Filtrează după expresie regulată</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1491"/>
+      <location filename="../dataview.cpp" line="1499"/>
       <source>Filter by SQL expression</source>
       <comment>data view</comment>
       <translation>Filtrează după expresie SQL</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1510"/>
+      <location filename="../dataview.cpp" line="1518"/>
       <source>Show filter inputs per column</source>
       <comment>data view</comment>
       <translation>Afișează intrări de filtru pe coloană</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1514"/>
+      <location filename="../dataview.cpp" line="1522"/>
       <source>Apply filter</source>
       <comment>data view</comment>
       <translation>Aplică filtrul</translation>
@@ -3009,22 +3009,22 @@ Navigarea pe alte pagini va fi posibilă după finalizarea numărării rânduril
     <message>
       <location filename="../dbtree/dbtree.cpp" line="822"/>
       <source>Sort databases</source>
-      <translation type="unfinished">Sort databases</translation>
+      <translation>Sortează bazele de date</translation>
     </message>
     <message>
       <location filename="../dbtree/dbtree.cpp" line="832"/>
       <source>Manual order</source>
-      <translation type="unfinished">Manual order</translation>
+      <translation>Ordine manuală</translation>
     </message>
     <message>
       <location filename="../dbtree/dbtree.cpp" line="833"/>
       <source>Alphabetical</source>
-      <translation type="unfinished">Alphabetical</translation>
+      <translation>Alfabetic</translation>
     </message>
     <message>
       <location filename="../dbtree/dbtree.cpp" line="834"/>
       <source>Recently used</source>
-      <translation type="unfinished">Recently used</translation>
+      <translation>Utilizate recent</translation>
     </message>
     <message>
       <location filename="../dbtree/dbtree.cpp" line="1354"/>
@@ -3437,270 +3437,270 @@ Introduceți un nume nou, unic, sau apăsați &apos;%1&apos; pentru a abandona o
       <translation>Istoric</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="209"/>
-      <location filename="../windows/editorwindow.cpp" line="211"/>
+      <location filename="../windows/editorwindow.cpp" line="216"/>
+      <location filename="../windows/editorwindow.cpp" line="218"/>
       <source>SQL editor %1</source>
       <translation>Editor SQL %1</translation>
     </message>
     <message>
       <location filename="../windows/editorwindow.ui" line="99"/>
-      <location filename="../windows/editorwindow.cpp" line="426"/>
+      <location filename="../windows/editorwindow.cpp" line="433"/>
       <source>Results</source>
       <translation>Rezultate</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="477"/>
+      <location filename="../windows/editorwindow.cpp" line="484"/>
       <source>Execute query</source>
       <translation>Execută interogarea</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="478"/>
+      <location filename="../windows/editorwindow.cpp" line="485"/>
       <source>Explain query</source>
       <translation>Explică interogarea</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="499"/>
+      <location filename="../windows/editorwindow.cpp" line="506"/>
       <source>Clear execution history</source>
       <comment>sql editor</comment>
       <translation>Șterge istoricul de execuție</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="505"/>
+      <location filename="../windows/editorwindow.cpp" line="512"/>
       <source>Focus results on the same tab</source>
       <comment>sql editor</comment>
       <translation>Focalizează rezultatele în aceeași filă</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="506"/>
+      <location filename="../windows/editorwindow.cpp" line="513"/>
       <source>Focus SQL editor on the same tab</source>
       <comment>sql editor</comment>
       <translation>Focalizează editorul SQL în aceeași filă</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="511"/>
+      <location filename="../windows/editorwindow.cpp" line="518"/>
       <source>Export results</source>
       <comment>sql editor</comment>
       <translation>Exportă rezultatele</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="493"/>
+      <location filename="../windows/editorwindow.cpp" line="500"/>
       <source>Create view from query</source>
       <comment>sql editor</comment>
       <translation>Creează vizualizare din interogare</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="480"/>
+      <location filename="../windows/editorwindow.cpp" line="487"/>
       <source>Commit</source>
       <translation>Confirmă</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="481"/>
+      <location filename="../windows/editorwindow.cpp" line="488"/>
       <source>Rollback</source>
       <translation>Revino</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="495"/>
+      <location filename="../windows/editorwindow.cpp" line="502"/>
       <source>Previous database</source>
       <translation>Baza de date anterioară</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="496"/>
+      <location filename="../windows/editorwindow.cpp" line="503"/>
       <source>Next database</source>
       <translation>Baza de date următoare</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="500"/>
+      <location filename="../windows/editorwindow.cpp" line="507"/>
       <source>Export execution history</source>
       <comment>sql editor</comment>
       <translation>Exportă istoricul de execuție</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="503"/>
+      <location filename="../windows/editorwindow.cpp" line="510"/>
       <source>Show next tab</source>
       <comment>sql editor</comment>
       <translation>Afișează fila următoare</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="504"/>
+      <location filename="../windows/editorwindow.cpp" line="511"/>
       <source>Show previous tab</source>
       <comment>sql editor</comment>
       <translation>Afișează fila anterioară</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="507"/>
+      <location filename="../windows/editorwindow.cpp" line="514"/>
       <source>Export selected SQL history entries</source>
       <comment>sql editor</comment>
       <translation>Exportă intrările selectate din istoricul SQL</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="508"/>
+      <location filename="../windows/editorwindow.cpp" line="515"/>
       <source>Delete selected SQL history entries</source>
       <comment>sql editor</comment>
       <translation>Șterge intrările selectate din istoricul SQL</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="509"/>
+      <location filename="../windows/editorwindow.cpp" line="516"/>
       <source>Execute single query under cursor</source>
       <translation>Execută o singură interogare de sub cursor</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="510"/>
+      <location filename="../windows/editorwindow.cpp" line="517"/>
       <source>Execute all queries in editor</source>
       <translation>Execută toate interogările din editor</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="531"/>
+      <location filename="../windows/editorwindow.cpp" line="538"/>
       <source>Results layout: Separate tab</source>
       <comment>sql editor</comment>
       <translation>Aspect rezultate: filă separată</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="532"/>
+      <location filename="../windows/editorwindow.cpp" line="539"/>
       <source>Results layout: Below editor</source>
       <comment>sql editor</comment>
       <translation>Aspect rezultate: sub editor</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="533"/>
+      <location filename="../windows/editorwindow.cpp" line="540"/>
       <source>Results layout: Right of editor</source>
       <comment>sql editor</comment>
       <translation>Aspect rezultate: în dreapta editorului</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="548"/>
-      <location filename="../windows/editorwindow.cpp" line="549"/>
+      <location filename="../windows/editorwindow.cpp" line="555"/>
+      <location filename="../windows/editorwindow.cpp" line="556"/>
       <source>Explain mode: %1</source>
       <comment>sql editor</comment>
       <translation>Mod explicare: %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="569"/>
+      <location filename="../windows/editorwindow.cpp" line="576"/>
       <source>Auto-commit queries</source>
       <comment>sql editor</comment>
       <translation>Confirmă automat interogările</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="586"/>
+      <location filename="../windows/editorwindow.cpp" line="593"/>
       <source>Editor window settings</source>
       <comment>sql editor</comment>
       <translation>Setări fereastră editor</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="634"/>
+      <location filename="../windows/editorwindow.cpp" line="641"/>
       <source>Active database (%1/%2)</source>
       <translation>Bază de date activă (%1/%2)</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="785"/>
+      <location filename="../windows/editorwindow.cpp" line="792"/>
       <source>Save to file</source>
       <translation>Salvează în fișier</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="796"/>
+      <location filename="../windows/editorwindow.cpp" line="803"/>
       <source>Could not open file &apos;%1&apos; for writing: %2</source>
       <translation>Nu s-a putut deschide fișierul &apos;%1&apos; pentru scriere: %2</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="816"/>
+      <location filename="../windows/editorwindow.cpp" line="823"/>
       <source>Saved SQL contents to file: %1</source>
       <translation>Conținutul SQL a fost salvat în fișier: %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="839"/>
+      <location filename="../windows/editorwindow.cpp" line="849"/>
       <source>Failed to switch journal_mode to WAL. Manual commit mode is unavailable. Error: %1</source>
       <translation>Comutarea journal_mode la WAL a eșuat. Modul de confirmare manuală nu este disponibil. Eroare: %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="850"/>
+      <location filename="../windows/editorwindow.cpp" line="860"/>
       <source>Failed to open new database connection. Manual commit mode will not be enabled. Error: %1</source>
       <translation>Deschiderea unei noi conexiuni la baza de date a eșuat. Modul de confirmare manuală nu va fi activat. Eroare: %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="853"/>
+      <location filename="../windows/editorwindow.cpp" line="863"/>
       <source>The joirnal_mode will be switched back to %1.</source>
       <translation>Modul joirnal_mode va fi comutat înapoi la %1.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="980"/>
+      <location filename="../windows/editorwindow.cpp" line="994"/>
       <source>Query finished in %1 second(s). Rows affected: %2</source>
       <translation>Interogarea s-a terminat în %1 secundă(e). Rânduri afectate: %2</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="984"/>
+      <location filename="../windows/editorwindow.cpp" line="998"/>
       <source>Query finished in %1 second(s).</source>
       <translation>Interogarea s-a terminat în %1 secundă(e).</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1119"/>
+      <location filename="../windows/editorwindow.cpp" line="1134"/>
       <source>Clear execution history</source>
       <translation>Șterge istoricul de execuție</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1119"/>
+      <location filename="../windows/editorwindow.cpp" line="1134"/>
       <source>Are you sure you want to erase the entire SQL execution history? This cannot be undone.</source>
       <translation>Sigur doriți să ștergeți întregul istoric de execuție SQL? Aceasta nu poate fi anulată.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1157"/>
+      <location filename="../windows/editorwindow.cpp" line="1172"/>
       <source>Cannot export, because no export plugin is loaded.</source>
       <translation>Nu se poate exporta, deoarece nu este încărcat niciun plugin de export.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1185"/>
+      <location filename="../windows/editorwindow.cpp" line="1200"/>
       <source>Query auto-commit is now enabled in: %1</source>
       <comment>sql editor</comment>
       <translation>Confirmarea automată a interogărilor este acum activată în: %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1187"/>
+      <location filename="../windows/editorwindow.cpp" line="1202"/>
       <source>Query auto-commit is now disabled in: %1</source>
       <comment>sql editor</comment>
       <translation>Confirmarea automată a interogărilor este acum dezactivată în: %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1245"/>
-      <location filename="../windows/editorwindow.cpp" line="1249"/>
+      <location filename="../windows/editorwindow.cpp" line="1260"/>
+      <location filename="../windows/editorwindow.cpp" line="1264"/>
       <source>Apply changes to the transaction</source>
       <translation>Aplică modificările tranzacției</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1246"/>
-      <location filename="../windows/editorwindow.cpp" line="1250"/>
+      <location filename="../windows/editorwindow.cpp" line="1261"/>
+      <location filename="../windows/editorwindow.cpp" line="1265"/>
       <source>Discard changes in data view</source>
       <translation>Renunță la modificările din vizualizarea datelor</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1247"/>
+      <location filename="../windows/editorwindow.cpp" line="1262"/>
       <source>Apply selected changes to the transaction</source>
       <translation>Aplică modificările selectate tranzacției</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1248"/>
+      <location filename="../windows/editorwindow.cpp" line="1263"/>
       <source>Discard changes in selected cells</source>
       <translation>Renunță la modificările din celulele selectate</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1289"/>
+      <location filename="../windows/editorwindow.cpp" line="1304"/>
       <source>Cannot change database while having pending manual transaction. Please commit or rollback the transaction before changing the database.</source>
       <translation>Nu se poate schimba baza de date cât timp există o tranzacție manuală în așteptare. Confirmați sau anulați tranzacția înainte de a schimba baza de date.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1329"/>
+      <location filename="../windows/editorwindow.cpp" line="1344"/>
       <source>Manual transaction committed successfully.</source>
       <translation>Tranzacția manuală a fost confirmată cu succes.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1358"/>
+      <location filename="../windows/editorwindow.cpp" line="1373"/>
       <source>Manual transaction rolled back.</source>
       <translation>Tranzacția manuală a fost anulată.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1401"/>
+      <location filename="../windows/editorwindow.cpp" line="1416"/>
       <source>No database selected in the SQL editor. Cannot create a view for unknown database.</source>
       <translation>Nu este selectată nicio bază de date în editorul SQL. Nu se poate crea o vizualizare pentru o bază de date necunoscută.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1451"/>
+      <location filename="../windows/editorwindow.cpp" line="1467"/>
       <source>Editor window &quot;%1&quot; has uncommitted data.</source>
       <translation>Fereastra editorului &quot;%1&quot; are date neconfirmate.</translation>
     </message>
@@ -4127,7 +4127,7 @@ Introduceți un nume nou, unic, sau apăsați &apos;%1&apos; pentru a abandona o
   <context>
     <name>FkComboBox</name>
     <message>
-      <location filename="../datagrid/fkcombobox.cpp" line="375"/>
+      <location filename="../datagrid/fkcombobox.cpp" line="385"/>
       <source>Cannot edit this cell. Details: %1</source>
       <translation>Nu se poate edita această celulă. Detalii: %1</translation>
     </message>
@@ -6342,7 +6342,7 @@ Introduceți un nume nou, unic, sau apăsați &apos;%1&apos; pentru a abandona o
       <translation>Micșorează dimensiunea fontului</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="787"/>
+      <location filename="../windows/editorwindow.cpp" line="794"/>
       <source>All files</source>
       <translation>Toate fișierele</translation>
     </message>
@@ -6357,7 +6357,7 @@ Introduceți un nume nou, unic, sau apăsați &apos;%1&apos; pentru a abandona o
       <translation>Selectați fișierul bazei de date noi</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="786"/>
+      <location filename="../windows/editorwindow.cpp" line="793"/>
       <source>SQL files</source>
       <translation>Fișiere SQL</translation>
     </message>
@@ -7292,44 +7292,44 @@ caută următorul</translation>
       <translation>Eroare la încărcarea rezultatelor interogării: %1</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2024"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2051"/>
       <source>Insert multiple rows</source>
       <translation>Inserează mai multe rânduri</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2024"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2051"/>
       <source>Number of rows to insert:</source>
       <translation>Numărul de rânduri de inserat:</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2081"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2108"/>
       <source>Delete rows</source>
       <translation>Șterge rânduri</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2082"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2109"/>
       <source>You&apos;re about to delete newly inserted rows that are not committed yet. Row numbers: %1
 Such deletion will be permanent. Are you sure you want to delete them?</source>
       <translation>Sunteți pe cale să ștergeți rânduri nou inserate care nu au fost încă confirmate. Numerele rândurilor: %1
 O astfel de ștergere va fi permanentă. Sigur doriți să le ștergeți?</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2209"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2236"/>
       <source>Single-click sorts by the column.&lt;br&gt;Alt+click selects data in the column.</source>
       <translation>Un singur clic sortează după coloană.&lt;br&gt;Alt+clic selectează datele din coloană.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2211"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2238"/>
       <source>Single-click selects data in the column.&lt;br&gt;Double-click sorts by the column.</source>
       <translation>Un singur clic selectează datele din coloană.&lt;br&gt;Dublu clic sortează după coloană.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2216"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2243"/>
       <source>Middle-click resets sorting.</source>
       <translation>Clic cu butonul din mijloc resetează sortarea.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2217"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2244"/>
       <source>More options are available in the context menu.</source>
       <translation>Mai multe opțiuni sunt disponibile în meniul contextual.</translation>
     </message>
@@ -8477,7 +8477,7 @@ Doriți să confirmați structura sau doriți să reveniți la fila de structur�
     <message>
       <location filename="../taskbar.cpp" line="531"/>
       <source>Wrap window list into multiple rows</source>
-      <translation type="unfinished">Wrap window list into multiple rows</translation>
+      <translation>Afișează lista ferestrelor pe mai multe rânduri</translation>
     </message>
   </context>
   <context>

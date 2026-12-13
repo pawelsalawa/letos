@@ -1940,17 +1940,17 @@
     <message>
       <location filename="../dialogs/configdialog.ui" line="2869"/>
       <source>Window list</source>
-      <translation type="unfinished">Window list</translation>
+      <translation>Lišta okien</translation>
     </message>
     <message>
       <location filename="../dialogs/configdialog.ui" line="2875"/>
       <source>&lt;p&gt;When there are more windows open than fit in a single row of the window list, buttons of remaining windows are placed in additional rows (or columns, if the window list is placed vertically), instead of being hidden behind the overflow arrow.&lt;/p&gt;</source>
-      <translation type="unfinished">&lt;p&gt;When there are more windows open than fit in a single row of the window list, buttons of remaining windows are placed in additional rows (or columns, if the window list is placed vertically), instead of being hidden behind the overflow arrow.&lt;/p&gt;</translation>
+      <translation>&lt;p&gt;Keď je otvorených viac okien, než sa zmestí do jedného riadka lišty okien, tlačidlá zostávajúcich okien sa umiestnia do ďalších riadkov (alebo stĺpcov, ak je lišta okien umiestnená zvisle) namiesto toho, aby boli skryté za šípkou pretečenia.&lt;/p&gt;</translation>
     </message>
     <message>
       <location filename="../dialogs/configdialog.ui" line="2878"/>
       <source>Wrap window list into multiple rows</source>
-      <translation type="unfinished">Wrap window list into multiple rows</translation>
+      <translation>Zalomiť lištu okien do viacerých riadkov</translation>
     </message>
     <message>
       <location filename="../dialogs/configdialog.ui" line="3049"/>
@@ -2370,28 +2370,28 @@
       <translation>Riadky dostupné na aktuálnej stránke: %1 - %2</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="894"/>
+      <location filename="../dataview.cpp" line="902"/>
       <source>Sum: %1</source>
       <translation>Súčet: %1</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1046"/>
+      <location filename="../dataview.cpp" line="1054"/>
       <source>Total pages available: %1</source>
       <translation>Celkový počet strán: %1</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1056"/>
+      <location filename="../dataview.cpp" line="1064"/>
       <source>Total rows loaded: %1</source>
       <translation>Celkový počet riadkov: %1</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1488"/>
+      <location filename="../dataview.cpp" line="1496"/>
       <source>Filter by text (if contains)</source>
       <comment>data view</comment>
       <translation>Filtrovať podľa textu (ak obsahuje)</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1489"/>
+      <location filename="../dataview.cpp" line="1497"/>
       <source>Filter strictly by text (if equals)</source>
       <comment>data view</comment>
       <translation>Filtrovať striktne podľa textu (ak sa rovná)</translation>
@@ -2438,42 +2438,42 @@
       <translation>Umiestňovať nové riadky na koniec zobrazenia údajov</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1069"/>
+      <location filename="../dataview.cpp" line="1077"/>
       <source>Total number of rows is being counted.
 Browsing other pages will be possible after the row counting is done.</source>
       <translation>Spočítava sa celkový počet riadkov.
 Prezeranie ďalších strán bude možné až po dokončení spočítavania.</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1439"/>
+      <location filename="../dataview.cpp" line="1447"/>
       <source>Filter</source>
       <translation>Filtrovať</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1442"/>
+      <location filename="../dataview.cpp" line="1450"/>
       <source>Hit Enter key or press &quot;Apply filter&quot; button on toolbar to apply new value.</source>
       <translation>Stlačte kláves Enter alebo tlačidlo &quot;Použiť filter&quot; na paneli nástrojov, aby sa použila nová hodnota.</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1490"/>
+      <location filename="../dataview.cpp" line="1498"/>
       <source>Filter by the Regular Expression</source>
       <comment>data view</comment>
       <translation>Filtrovať pomocou regulárneho výrazu</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1491"/>
+      <location filename="../dataview.cpp" line="1499"/>
       <source>Filter by SQL expression</source>
       <comment>data view</comment>
       <translation>Filtrovať pomocou SQL výrazu</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1510"/>
+      <location filename="../dataview.cpp" line="1518"/>
       <source>Show filter inputs per column</source>
       <comment>data view</comment>
       <translation>Zobraziť vstupy filtra pre každý stĺpec</translation>
     </message>
     <message>
-      <location filename="../dataview.cpp" line="1514"/>
+      <location filename="../dataview.cpp" line="1522"/>
       <source>Apply filter</source>
       <comment>data view</comment>
       <translation>Aplikovať filter</translation>
@@ -3009,22 +3009,22 @@ Prezeranie ďalších strán bude možné až po dokončení spočítavania.</tr
     <message>
       <location filename="../dbtree/dbtree.cpp" line="822"/>
       <source>Sort databases</source>
-      <translation type="unfinished">Sort databases</translation>
+      <translation>Zoradiť databázy</translation>
     </message>
     <message>
       <location filename="../dbtree/dbtree.cpp" line="832"/>
       <source>Manual order</source>
-      <translation type="unfinished">Manual order</translation>
+      <translation>Ručné poradie</translation>
     </message>
     <message>
       <location filename="../dbtree/dbtree.cpp" line="833"/>
       <source>Alphabetical</source>
-      <translation type="unfinished">Alphabetical</translation>
+      <translation>Abecedne</translation>
     </message>
     <message>
       <location filename="../dbtree/dbtree.cpp" line="834"/>
       <source>Recently used</source>
-      <translation type="unfinished">Recently used</translation>
+      <translation>Nedávno použité</translation>
     </message>
     <message>
       <location filename="../dbtree/dbtree.cpp" line="1354"/>
@@ -3437,270 +3437,270 @@ Zadajte nový, jedinečný názov, alebo stlačte &apos;%1&apos; na prerušenie 
       <translation>História</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="209"/>
-      <location filename="../windows/editorwindow.cpp" line="211"/>
+      <location filename="../windows/editorwindow.cpp" line="216"/>
+      <location filename="../windows/editorwindow.cpp" line="218"/>
       <source>SQL editor %1</source>
       <translation>Editor SQL %1</translation>
     </message>
     <message>
       <location filename="../windows/editorwindow.ui" line="99"/>
-      <location filename="../windows/editorwindow.cpp" line="426"/>
+      <location filename="../windows/editorwindow.cpp" line="433"/>
       <source>Results</source>
       <translation>Výsledky</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="477"/>
+      <location filename="../windows/editorwindow.cpp" line="484"/>
       <source>Execute query</source>
       <translation>Vykonať dotaz</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="478"/>
+      <location filename="../windows/editorwindow.cpp" line="485"/>
       <source>Explain query</source>
       <translation>Vysvetliť dotaz</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="499"/>
+      <location filename="../windows/editorwindow.cpp" line="506"/>
       <source>Clear execution history</source>
       <comment>sql editor</comment>
       <translation>Vymazať históriu dotazov</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="505"/>
+      <location filename="../windows/editorwindow.cpp" line="512"/>
       <source>Focus results on the same tab</source>
       <comment>sql editor</comment>
       <translation>Zamerať výsledky na tej istej karte</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="506"/>
+      <location filename="../windows/editorwindow.cpp" line="513"/>
       <source>Focus SQL editor on the same tab</source>
       <comment>sql editor</comment>
       <translation>Zamerať SQL editor na tej istej karte</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="511"/>
+      <location filename="../windows/editorwindow.cpp" line="518"/>
       <source>Export results</source>
       <comment>sql editor</comment>
       <translation>Vyexportovať výsledky</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="493"/>
+      <location filename="../windows/editorwindow.cpp" line="500"/>
       <source>Create view from query</source>
       <comment>sql editor</comment>
       <translation>Vytvoriť pohľad z dotazu</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="480"/>
+      <location filename="../windows/editorwindow.cpp" line="487"/>
       <source>Commit</source>
       <translation>Potvrdiť</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="481"/>
+      <location filename="../windows/editorwindow.cpp" line="488"/>
       <source>Rollback</source>
       <translation>Vrátiť späť</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="495"/>
+      <location filename="../windows/editorwindow.cpp" line="502"/>
       <source>Previous database</source>
       <translation>Predchádzajúca databáza</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="496"/>
+      <location filename="../windows/editorwindow.cpp" line="503"/>
       <source>Next database</source>
       <translation>Nasledujúca databáza</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="500"/>
+      <location filename="../windows/editorwindow.cpp" line="507"/>
       <source>Export execution history</source>
       <comment>sql editor</comment>
       <translation>Exportovať históriu dotazov</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="503"/>
+      <location filename="../windows/editorwindow.cpp" line="510"/>
       <source>Show next tab</source>
       <comment>sql editor</comment>
       <translation>Zobraziť nasledujúcu záložku</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="504"/>
+      <location filename="../windows/editorwindow.cpp" line="511"/>
       <source>Show previous tab</source>
       <comment>sql editor</comment>
       <translation>Zobraziť predchádzajúcu záložku</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="507"/>
+      <location filename="../windows/editorwindow.cpp" line="514"/>
       <source>Export selected SQL history entries</source>
       <comment>sql editor</comment>
       <translation>Exportovať vybrané položky histórie SQL</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="508"/>
+      <location filename="../windows/editorwindow.cpp" line="515"/>
       <source>Delete selected SQL history entries</source>
       <comment>sql editor</comment>
       <translation>Odstrániť vybrané položky histórie SQL</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="509"/>
+      <location filename="../windows/editorwindow.cpp" line="516"/>
       <source>Execute single query under cursor</source>
       <translation>Vykonať jeden dotaz pod kurzorom</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="510"/>
+      <location filename="../windows/editorwindow.cpp" line="517"/>
       <source>Execute all queries in editor</source>
       <translation>Vykonať všetky dotazy v editore</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="531"/>
+      <location filename="../windows/editorwindow.cpp" line="538"/>
       <source>Results layout: Separate tab</source>
       <comment>sql editor</comment>
       <translation>Rozloženie výsledkov: samostatná karta</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="532"/>
+      <location filename="../windows/editorwindow.cpp" line="539"/>
       <source>Results layout: Below editor</source>
       <comment>sql editor</comment>
       <translation>Rozloženie výsledkov: pod editorom</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="533"/>
+      <location filename="../windows/editorwindow.cpp" line="540"/>
       <source>Results layout: Right of editor</source>
       <comment>sql editor</comment>
       <translation>Rozloženie výsledkov: vpravo od editora</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="548"/>
-      <location filename="../windows/editorwindow.cpp" line="549"/>
+      <location filename="../windows/editorwindow.cpp" line="555"/>
+      <location filename="../windows/editorwindow.cpp" line="556"/>
       <source>Explain mode: %1</source>
       <comment>sql editor</comment>
       <translation>Režim vysvetlenia: %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="569"/>
+      <location filename="../windows/editorwindow.cpp" line="576"/>
       <source>Auto-commit queries</source>
       <comment>sql editor</comment>
       <translation>Automaticky potvrdzovať dotazy</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="586"/>
+      <location filename="../windows/editorwindow.cpp" line="593"/>
       <source>Editor window settings</source>
       <comment>sql editor</comment>
       <translation>Nastavenia okna editora</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="634"/>
+      <location filename="../windows/editorwindow.cpp" line="641"/>
       <source>Active database (%1/%2)</source>
       <translation>Aktívna databáza (%1/%2)</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="785"/>
+      <location filename="../windows/editorwindow.cpp" line="792"/>
       <source>Save to file</source>
       <translation>Uložiť do súboru</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="796"/>
+      <location filename="../windows/editorwindow.cpp" line="803"/>
       <source>Could not open file &apos;%1&apos; for writing: %2</source>
       <translation>Nemôžem otvoriť súbor &apos;%1&apos; pre zápis: %2</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="816"/>
+      <location filename="../windows/editorwindow.cpp" line="823"/>
       <source>Saved SQL contents to file: %1</source>
       <translation>Obsah SQL bol uložený do súboru: %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="839"/>
+      <location filename="../windows/editorwindow.cpp" line="849"/>
       <source>Failed to switch journal_mode to WAL. Manual commit mode is unavailable. Error: %1</source>
       <translation>Nepodarilo sa prepnúť journal_mode na WAL. Režim ručného potvrdzovania nie je dostupný. Chyba: %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="850"/>
+      <location filename="../windows/editorwindow.cpp" line="860"/>
       <source>Failed to open new database connection. Manual commit mode will not be enabled. Error: %1</source>
       <translation>Nepodarilo sa otvoriť nové databázové pripojenie. Režim ručného potvrdzovania nebude povolený. Chyba: %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="853"/>
+      <location filename="../windows/editorwindow.cpp" line="863"/>
       <source>The joirnal_mode will be switched back to %1.</source>
       <translation>Režim joirnal_mode sa prepne späť na %1.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="980"/>
+      <location filename="../windows/editorwindow.cpp" line="994"/>
       <source>Query finished in %1 second(s). Rows affected: %2</source>
       <translation>Dotaz trval %1 sekúnd. Počet dotknutých riadkov: %2</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="984"/>
+      <location filename="../windows/editorwindow.cpp" line="998"/>
       <source>Query finished in %1 second(s).</source>
       <translation>Dotaz trval %1 sekúnd.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1119"/>
+      <location filename="../windows/editorwindow.cpp" line="1134"/>
       <source>Clear execution history</source>
       <translation>Vymazať históriu dotazov</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1119"/>
+      <location filename="../windows/editorwindow.cpp" line="1134"/>
       <source>Are you sure you want to erase the entire SQL execution history? This cannot be undone.</source>
       <translation>Ste si istý, že chete vymazať celú históriu SQL dotazov? Túto operáciu nieje možné vrátiť späť.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1157"/>
+      <location filename="../windows/editorwindow.cpp" line="1172"/>
       <source>Cannot export, because no export plugin is loaded.</source>
       <translation>Nemôžem exportovať, lebo nebol načítaný žiaden plugin na export.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1185"/>
+      <location filename="../windows/editorwindow.cpp" line="1200"/>
       <source>Query auto-commit is now enabled in: %1</source>
       <comment>sql editor</comment>
       <translation>Automatické potvrdzovanie dotazov je teraz povolené v: %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1187"/>
+      <location filename="../windows/editorwindow.cpp" line="1202"/>
       <source>Query auto-commit is now disabled in: %1</source>
       <comment>sql editor</comment>
       <translation>Automatické potvrdzovanie dotazov je teraz vypnuté v: %1</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1245"/>
-      <location filename="../windows/editorwindow.cpp" line="1249"/>
+      <location filename="../windows/editorwindow.cpp" line="1260"/>
+      <location filename="../windows/editorwindow.cpp" line="1264"/>
       <source>Apply changes to the transaction</source>
       <translation>Použiť zmeny na transakciu</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1246"/>
-      <location filename="../windows/editorwindow.cpp" line="1250"/>
+      <location filename="../windows/editorwindow.cpp" line="1261"/>
+      <location filename="../windows/editorwindow.cpp" line="1265"/>
       <source>Discard changes in data view</source>
       <translation>Zahodiť zmeny v zobrazení dát</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1247"/>
+      <location filename="../windows/editorwindow.cpp" line="1262"/>
       <source>Apply selected changes to the transaction</source>
       <translation>Použiť vybrané zmeny na transakciu</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1248"/>
+      <location filename="../windows/editorwindow.cpp" line="1263"/>
       <source>Discard changes in selected cells</source>
       <translation>Zahodiť zmeny vo vybraných bunkách</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1289"/>
+      <location filename="../windows/editorwindow.cpp" line="1304"/>
       <source>Cannot change database while having pending manual transaction. Please commit or rollback the transaction before changing the database.</source>
       <translation>Nie je možné zmeniť databázu, keď existuje čakajúca ručná transakcia. Pred zmenou databázy transakciu potvrďte alebo vráťte späť.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1329"/>
+      <location filename="../windows/editorwindow.cpp" line="1344"/>
       <source>Manual transaction committed successfully.</source>
       <translation>Ručná transakcia bola úspešne potvrdená.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1358"/>
+      <location filename="../windows/editorwindow.cpp" line="1373"/>
       <source>Manual transaction rolled back.</source>
       <translation>Ručná transakcia bola vrátená späť.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1401"/>
+      <location filename="../windows/editorwindow.cpp" line="1416"/>
       <source>No database selected in the SQL editor. Cannot create a view for unknown database.</source>
       <translation>Nebola vybraná žiadna databáza v SQL editore. Nemôžem vytvoriť view pre neznámu databázu.</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="1451"/>
+      <location filename="../windows/editorwindow.cpp" line="1467"/>
       <source>Editor window &quot;%1&quot; has uncommitted data.</source>
       <translation>Okno editora &quot;%1&quot; má nepotvrdené dáta.</translation>
     </message>
@@ -4127,7 +4127,7 @@ Zadajte nový, jedinečný názov, alebo stlačte &apos;%1&apos; na prerušenie 
   <context>
     <name>FkComboBox</name>
     <message>
-      <location filename="../datagrid/fkcombobox.cpp" line="375"/>
+      <location filename="../datagrid/fkcombobox.cpp" line="385"/>
       <source>Cannot edit this cell. Details: %1</source>
       <translation>Túto bunku nemožno upraviť. Podrobnosti: %1</translation>
     </message>
@@ -6342,7 +6342,7 @@ Zadajte nový, jedinečný názov, alebo stlačte &apos;%1&apos; na prerušenie 
       <translation>Zmenšiť veľkosť písma</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="787"/>
+      <location filename="../windows/editorwindow.cpp" line="794"/>
       <source>All files</source>
       <translation>Všetky súbory</translation>
     </message>
@@ -6357,7 +6357,7 @@ Zadajte nový, jedinečný názov, alebo stlačte &apos;%1&apos; na prerušenie 
       <translation>Vybrať nový databázový súbor</translation>
     </message>
     <message>
-      <location filename="../windows/editorwindow.cpp" line="786"/>
+      <location filename="../windows/editorwindow.cpp" line="793"/>
       <source>SQL files</source>
       <translation>Súbory SQL</translation>
     </message>
@@ -7292,44 +7292,44 @@ nájsť ďalší</translation>
       <translation>Vyskytla sa chyba počas načítavania výsledkov dotazu: %1</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2024"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2051"/>
       <source>Insert multiple rows</source>
       <translation>Vložiť viacero riadkov</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2024"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2051"/>
       <source>Number of rows to insert:</source>
       <translation>Počet vkládaných riadkov:</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2081"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2108"/>
       <source>Delete rows</source>
       <translation>Odstrániť riadky</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2082"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2109"/>
       <source>You&apos;re about to delete newly inserted rows that are not committed yet. Row numbers: %1
 Such deletion will be permanent. Are you sure you want to delete them?</source>
       <translation>Chystáte sa &apos;odstrániť novo vložené riadky, ktoré ešte nie sú potvrdené. Čísla riadkov: %1
 Takéto odstránenie bude trvalé. Naozaj ich chcete odstrániť?</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2209"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2236"/>
       <source>Single-click sorts by the column.&lt;br&gt;Alt+click selects data in the column.</source>
       <translation>Jedným kliknutím sa zoradí podľa stĺpca.&lt;br&gt;Alt+kliknutie vyberie dáta v stĺpci.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2211"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2238"/>
       <source>Single-click selects data in the column.&lt;br&gt;Double-click sorts by the column.</source>
       <translation>Jedným kliknutím sa vyberú dáta v stĺpci.&lt;br&gt;Dvojklikom sa zoradí podľa stĺpca.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2216"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2243"/>
       <source>Middle-click resets sorting.</source>
       <translation>Kliknutie stredným tlačidlom vynuluje triedenie.</translation>
     </message>
     <message>
-      <location filename="../datagrid/sqlquerymodel.cpp" line="2217"/>
+      <location filename="../datagrid/sqlquerymodel.cpp" line="2244"/>
       <source>More options are available in the context menu.</source>
       <translation>Ďalšie možnosti sú dostupné v kontextovom menu.</translation>
     </message>
@@ -8477,7 +8477,7 @@ Chcete potvrdiť štruktúru, alebo sa chcete vrátiť na kartu štruktúry?</tr
     <message>
       <location filename="../taskbar.cpp" line="531"/>
       <source>Wrap window list into multiple rows</source>
-      <translation type="unfinished">Wrap window list into multiple rows</translation>
+      <translation>Zalomiť lištu okien do viacerých riadkov</translation>
     </message>
   </context>
   <context>

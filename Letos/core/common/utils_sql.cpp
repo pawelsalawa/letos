@@ -113,8 +113,8 @@ QString wrapObjName(const QString& obj, NameWrapper favWrapper)
 
     if (wrapChars.first.isNull() || wrapChars.second.isNull())
     {
-        qDebug() << "No quote character possible for object name: " << result;
-        return result;
+        result.replace('"', "\"\"");
+        return "\"" + result + "\"";
     }
     result.prepend(wrapChars.first);
     result.append(wrapChars.second);

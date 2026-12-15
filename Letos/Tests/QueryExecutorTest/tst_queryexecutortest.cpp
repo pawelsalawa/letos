@@ -17,6 +17,8 @@
 #include "services/impl/pluginmanagerimpl.h"
 #include "configmock.h"
 #include "extensionmanagermock.h"
+#include <QDir>
+#include <QFile>
 #include <QScopeGuard>
 #include <QSignalSpy>
 #include <QTemporaryDir>
@@ -52,6 +54,9 @@ class QueryExecutorTest : public QObject
         void init();
         void cleanup();
         void cleanupTestCase();
+        void attachEscapesDatabasePath();
+        void schemaResolverEscapesMetadataNames();
+        void wrapObjNameQuotesAllDelimiters();
         void implicitSelect_data();
         void implicitSelect();
         void implicitCteDml_data();
@@ -223,6 +228,58 @@ void QueryExecutorTest::addQueryRows(const QList<QPair<QString, QString>>& queri
                     QTest::newRow(qPrintable(tag)) << query.second.arg("db2." + object)
                                                    << connected << sameNamedTable;
                 }
+}
+
+void QueryExecutorTest::attachEscapesDatabasePath()
+{
+    const QString marker = directory->filePath("attach-marker");
+    const QString path = directory->filePath("target'||writefile('attach-marker','x')||'.db");
+    DbSqlite3 attached("quoted-path", path);
+    QVERIFY(attached.open());
+    auto detachAttached = qScopeGuard([&] {db->detach(&attached);});
+
+    const QString previousDirectory = QDir::currentPath();
+    QVERIFY(QDir::setCurrent(directory->path()));
+    auto restoreDirectory = qScopeGuard([&] {QDir::setCurrent(previousDirectory);});
+
+    const QString alias = db->attach(&attached);
+    QVERIFY(!alias.isEmpty());
+    QVERIFY(!QFile::exists(marker));
+}
+
+void QueryExecutorTest::schemaResolverEscapesMetadataNames()
+{
+    const QString marker = directory->filePath("schema-resolver-marker");
+    const QString table = QString("u'||writefile('%1','x')||'").arg(marker);
+    QVERIFY(execSql(db, QString("CREATE TABLE %1 (id INTEGER PRIMARY KEY, v TEXT UNIQUE)").arg(wrapObjName(table))));
+
+    SqlQueryPtr indexResult = db->exec("SELECT name FROM sqlite_schema WHERE type = 'index' AND tbl_name = ?", {table});
+    QVERIFY(!indexResult->isError());
+    const QString index = indexResult->getSingleCell().toString();
+    QVERIFY(!index.isEmpty());
+
+    SchemaResolver resolver(db);
+    const QString ddl = resolver.getObjectDdl("main", index, SchemaResolver::INDEX);
+    QVERIFY(!ddl.isEmpty());
+    QVERIFY(!QFile::exists(marker));
+
+    const QStringList indexes = resolver.getIndexes("main");
+    QVERIFY(indexes.contains(index));
+    QVERIFY(!QFile::exists(marker));
+
+    const StrHash<QStringList> grouped = resolver.getGroupedIndexes("main");
+    QVERIFY(grouped.value(table).contains(index));
+    QVERIFY(!QFile::exists(marker));
+}
+
+void QueryExecutorTest::wrapObjNameQuotesAllDelimiters()
+{
+    const QString name = "a\"'`[]";
+    const QString quoted = "\"a\"\"'`[]\"";
+    QVERIFY(execSql(db, QString("CREATE TABLE %1 (v INTEGER)").arg(quoted)));
+    SqlQueryPtr result = db->exec("SELECT * FROM " + wrapObjName(name));
+    QVERIFY(!result->isError());
+    QCOMPARE(wrapObjName(name), quoted);
 }
 
 void QueryExecutorTest::implicitSelect_data()

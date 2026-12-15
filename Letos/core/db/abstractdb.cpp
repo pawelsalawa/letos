@@ -978,7 +978,7 @@ bool AbstractDb::isValid() const
 
 QString AbstractDb::getAttachSql(Db* otherDb, const QString& generatedAttachName)
 {
-    return QString("ATTACH '%1' AS %2;").arg(otherDb->getPath(), generatedAttachName);
+    return QString("ATTACH '%1' AS %2;").arg(escapeString(otherDb->getPath()), generatedAttachName);
 }
 
 quint32 AbstractDb::generateAsyncId()

@@ -49,7 +49,7 @@ QStringList SchemaResolver::getIndexes(const QString &database)
     QStringList tables = getTables(database);
     QStringList queryParts;
     for (const QString& table : tables)
-        queryParts << idxForTableTpl.arg(wrapObjName(database), wrapString(table));
+        queryParts << idxForTableTpl.arg(wrapObjName(database), wrapString(escapeString(table)));
 
     QString query = queryParts.join(" UNION ");
     SqlQueryPtr results = db->exec(query, dbFlags);
@@ -500,7 +500,7 @@ StrHash<QString> SchemaResolver::getIndexesWithTables(const QString& database)
     QString dbName = getPrefixDb(database);
     QStringList queryParts;
     for (const QString& table : tables)
-        queryParts << idxForTableTpl.arg(wrapObjName(dbName), wrapString(table));
+        queryParts << idxForTableTpl.arg(wrapObjName(dbName), wrapString(escapeString(table)));
 
     QString query = queryParts.join(" UNION ");
     SqlQueryPtr results = db->exec(query, dbFlags);
@@ -765,7 +765,7 @@ QString SchemaResolver::getSqliteAutoIndexDdl(const QString& database, const QSt
 
     // Check the unique flag of the index
     static_qstring(idxUniqueQueryTpl, "SELECT [unique] FROM %1.pragma_index_list(%2) WHERE name = ?");
-    SqlQueryPtr uniqRes = db->exec(idxUniqueQueryTpl.arg(dbName, wrapString(table)), {index}, dbFlags);
+    SqlQueryPtr uniqRes = db->exec(idxUniqueQueryTpl.arg(dbName, wrapString(escapeString(table))), {index}, dbFlags);
     bool unique = uniqRes->getSingleCell().toInt() > 0;
 
     // Now let's find out columns
@@ -773,7 +773,7 @@ QString SchemaResolver::getSqliteAutoIndexDdl(const QString& database, const QSt
     static_qstring(idxColTpl, "%1 COLLATE %2");
 
     QStringList columns;
-    SqlQueryPtr colRes = db->exec(idxColQueryTpl.arg(dbName, wrapString(index)), dbFlags);
+    SqlQueryPtr colRes = db->exec(idxColQueryTpl.arg(dbName, wrapString(escapeString(index))), dbFlags);
     while (colRes->hasNext())
     {
         SqlResultsRowPtr row = colRes->next();

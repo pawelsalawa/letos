@@ -1,5 +1,6 @@
 #include "dbsqlitemcinstance.h"
 #include "dbsqlitemc.h"
+#include "common/utils_sql.h"
 
 DbSqliteMcInstance::DbSqliteMcInstance(const QString& name, const QString& path, const QHash<QString, QVariant>& connOptions) :
     AbstractDb3<SQLite3MC>(name, path, connOptions)
@@ -64,5 +65,5 @@ QString DbSqliteMcInstance::getAttachSql(Db *otherDb, const QString &generatedAt
     if (otherDb->getConnectionOptions().contains(DbSqliteMc::PASSWORD_OPT))
         pass = otherDb->getConnectionOptions()[DbSqliteMc::PASSWORD_OPT].toString().replace("'", "''");
 
-    return QString("ATTACH '%1' AS %2 KEY '%3';").arg(otherDb->getPath(), generatedAttachName, pass);
+    return QString("ATTACH '%1' AS %2 KEY '%3';").arg(escapeString(otherDb->getPath()), generatedAttachName, pass);
 }

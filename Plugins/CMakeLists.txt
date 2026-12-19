@@ -42,8 +42,13 @@ option(WITH_TclSyntaxHighlighter "Build TclSyntaxHighlighter plugin" ON)
 option(WITH_TipOfTheDay "Build TipOfTheDay plugin" ON)
 option(WITH_XmlExport "Build XmlExport plugin" ON)
 
-option(WITH_UNIX_FAV "Enable Unix favored layout (i.e. FHS) and install it system-wide. Select this only if you are a system administrator or distro packager." OFF)
-option(WITH_SHARED_RES "Install resources as separate files (distro packaging only)" ${WITH_UNIX_FAV})
+if(UNIX AND NOT APPLE)
+    set(WITH_UNIX_FAV_DEFAULT ON)
+else()
+    set(WITH_UNIX_FAV_DEFAULT OFF)
+endif()
+option(WITH_UNIX_FAV "Enable Unix favored layout (i.e. FHS) and install it system-wide. Select this only if you are a system administrator or distro packager." ${WITH_UNIX_FAV_DEFAULT})
+option(WITH_SHARED_RES "Install resources as separate files (distro packaging only)" OFF)
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_LIST_DIR}/../Letos/cmake")
 

@@ -447,6 +447,8 @@ jobs:
                 path: output/portable/${{ env.APPIMAGENAME }}
 
             - name: Create Debian package
+              id: build_deb
+              continue-on-error: true
               shell: bash
               working-directory: ${{ env.PORTABLE_DIR }}/..
               run: |
@@ -571,10 +573,18 @@ jobs:
                 echo "DEBNAME=$DEBNAME" >> $GITHUB_ENV
 
             - name: Upload Debian package artifact
+              id: upload_deb
+              if: steps.build_deb.outcome == 'success'
+              continue-on-error: true
               uses: actions/upload-artifact@v7
               with:
                 name: ${{ env.DEBNAME }}
                 path: output/portable/${{ env.DEBNAME }}
+                if-no-files-found: error
+
+            - name: Report Debian packaging failure
+              if: steps.build_deb.outcome == 'failure' || steps.upload_deb.outcome == 'failure'
+              run: echo "::warning title=Debian package unavailable::Could not build or upload the Debian package for ${{ matrix.TARGET_ARCH }}."
 
             - name: Install Midnight Commander
               if: >

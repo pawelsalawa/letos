@@ -10,6 +10,7 @@ This project was previously known as SQLiteStudio. The name was changed to avoid
 
   [![Packaging status](https://repology.org/badge/vertical-allrepos/letos.svg)](https://repology.org/project/letos/versions)
 - Most recent packages are available at Releases page: https://github.com/pawelsalawa/letos/releases
+- On Debian/Ubuntu, download the `amd64` or `arm64` Debian package for your system from the Releases page. Run `sudo apt install ./FILENAME.deb` from the download directory, replacing `FILENAME.deb` with the downloaded filename. Remove it with `sudo apt remove letos`.
 - Older versions (3.x.x) can be fetched from [this dropbox folder](https://www.dropbox.com/sh/ao4nz2qjfsz2yuy/AABwiiss3do7n0wNecuk-uyna?dl=0)
 - Legacy versions (2.x.x) & Windows development dependencies [can be found here](https://www.dropbox.com/sh/iyilxtepgswpdlm/AADmYlJ4QRYWn_eo9u4fPn0Aa?dl=0).
 - Free code signing for Windows provided by <a href="https://signpath.io/">SignPath.io</a>, certificate by <a href="https://signpath.org/">SignPath Foundation</a>.

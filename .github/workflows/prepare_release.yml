@@ -27,12 +27,14 @@ env:
                     "os": "Linux",
                     "arch": "x64",
                     "image_url": "",
+                    "deb_url": "",
                     "portable_url": ""
                 },
                 "arm64": {
                     "os": "Linux",
                     "arch": "ARM64",
                     "image_url": "",
+                    "deb_url": "",
                     "portable_url": ""
                 }
             }
@@ -214,7 +216,9 @@ jobs:
                         rm -f $uniq_nm
 
 
-                        if [[ "$file" == *"installer"* || "$file" == *"setup"* ]]; then
+                        if [[ "$file" == *.deb ]]; then
+                            url_type=deb_url
+                        elif [[ "$file" == *"installer"* || "$file" == *"setup"* ]]; then
                             url_type=installer_url
                         elif [[ "$file" == *"AppImage" || "$file" == *"dmg" ]]; then
                             url_type=image_url
@@ -222,7 +226,7 @@ jobs:
                             url_type=portable_url
                         fi
 
-                        if [[ "$file" == *x64* || "$file" == *x86_64* ]]; then
+                        if [[ "$file" == *x64* || "$file" == *x86_64* || "$file" == *_amd64.deb ]]; then
                             arch="x64"
                         elif [[ "$file" == *arm64* || "$file" == *aarch64* ]]; then
                             arch="arm64"
@@ -269,7 +273,7 @@ jobs:
                     
                     for file in *
                     do
-                        if [[ "$file" == *x64* || "$file" == *x86_64* ]]; then
+                        if [[ "$file" == *x64* || "$file" == *x86_64* || "$file" == *_amd64.deb ]]; then
                             arch="x64"
                         elif [[ "$file" == *arm64* || "$file" == *aarch64* ]]; then
                             arch="arm64"
@@ -286,7 +290,10 @@ jobs:
                         installer_url=$(echo $RELEASE_META | jq -r --arg dir $dir --arg arch "$arch" '.[$dir][$arch].installer_url')
                         image_url=$(echo $RELEASE_META | jq -r --arg dir $dir --arg arch "$arch" '.[$dir][$arch].image_url')
 
-                        if [[ "$file" == *"installer"* || "$file" == *"setup"* ]]; then
+                        if [[ "$file" == *.deb ]]; then
+                            url=$(echo "$RELEASE_META" | jq -r --arg dir "$dir" --arg arch "$arch" '.[$dir][$arch].deb_url')
+                            type="Debian package"
+                        elif [[ "$file" == *"installer"* || "$file" == *"setup"* ]]; then
                             url=$installer_url
                             type="Installer"
                         elif [[ "$file" == *"AppImage" ]]; then

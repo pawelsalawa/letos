@@ -5,11 +5,7 @@
 #include <qsystemdetection.h>
 #endif
 
-#ifdef Q_OS_MACX
-QString TsvSerializer::rowSeparator = "\r";
-#else
 QString TsvSerializer::rowSeparator = "\n";
-#endif
 QString TsvSerializer::columnSeparator = "\t";
 
 QString TsvSerializer::serialize(const QList<QStringList>& data)
@@ -32,7 +28,7 @@ QString TsvSerializer::serialize(const QStringList& data)
         value = rowValue;
 
         hasQuote = value.contains("\"");
-        if (value.contains(columnSeparator) || value.contains(rowSeparator))
+        if (value.contains(columnSeparator) || value.contains(rowSeparator) || value.contains('\r') || value.contains('\n'))
         {
             if (hasQuote)
                 value.replace("\"", "\"\"");
@@ -51,7 +47,9 @@ QList<QStringList> TsvSerializer::deserialize(const QString& data)
     QList<QStringList> rows;
     QStringList cells;
     QStringList tokens;
-    QStringList parts = data.split(columnSeparator);
+    QString normalizedData = data;
+    normalizedData.replace("\r\n", rowSeparator);
+    QStringList parts = normalizedData.split(columnSeparator);
     for (const QString& part : parts)
     {
         if (!part.contains(rowSeparator))

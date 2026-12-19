@@ -23,6 +23,7 @@
 #include "formatupdate.h"
 #include "formatdropindex.h"
 #include "formatpragma.h"
+#include "formatreindex.h"
 #include "formatdroptable.h"
 #include "formatdroptrigger.h"
 #include "formatdropview.h"
@@ -58,6 +59,7 @@
 #include "parser/ast/sqlitedropview.h"
 #include "parser/ast/sqliteorderby.h"
 #include "parser/ast/sqlitepragma.h"
+#include "parser/ast/sqlitereindex.h"
 #include "parser/ast/sqliteupsert.h"
 #include "parser/ast/sqlitewindowdefinition.h"
 #include "parser/ast/sqlitefilterover.h"
@@ -158,6 +160,7 @@ FormatStatement *FormatStatement::forQuery(SqliteStatement *query)
     FORMATTER_FACTORY_ENTRY(query, SqliteDropView, FormatDropView);
     FORMATTER_FACTORY_ENTRY(query, SqliteOrderBy, FormatOrderBy);
     FORMATTER_FACTORY_ENTRY(query, SqlitePragma, FormatPragma);
+    FORMATTER_FACTORY_ENTRY(query, SqliteReindex, FormatReindex);
     FORMATTER_FACTORY_ENTRY(query, SqliteWindowDefinition, FormatWindowDefinition);
     FORMATTER_FACTORY_ENTRY(query, SqliteWindowDefinition::Window, FormatWindowDefinitionWindow);
     FORMATTER_FACTORY_ENTRY(query, SqliteWindowDefinition::Window::Frame, FormatWindowDefinitionWindowFrame);

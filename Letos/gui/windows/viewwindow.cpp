@@ -660,7 +660,10 @@ void ViewWindow::tabChanged(int tabIdx)
 
                 ui->tabWidget->setCurrentIndex(CFG_UI.General.DataTabAsFirstInViews.get() ? 1 : 0);
                 if (box.clickedButton() == commitButton)
+                {
+                    loadDataAfterNextCommit = true;
                     commitView(true);
+                }
 
                 return;
             }
@@ -731,6 +734,7 @@ void ViewWindow::changesFailedToCommit(int errorCode, const QString& errorText)
 {
     qDebug() << "ViewWindow::changesFailedToCommit:" << errorCode << errorText;
 
+    loadDataAfterNextCommit = false;
     widgetCover->hide();
 
     NotifyManager::getInstance()->error(tr("Could not commit view changes. Error message: %1", "view window").arg(errorText));

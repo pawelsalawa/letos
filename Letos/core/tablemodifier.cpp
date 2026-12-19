@@ -6,6 +6,7 @@
 #include "parser/ast/sqlitecreatetrigger.h"
 #include "parser/ast/sqlitecreateview.h"
 #include "parser/ast/sqliteselect.h"
+#include "parser/ast/sqlitewith.h"
 #include "parser/ast/sqliteupdate.h"
 #include "parser/ast/sqliteinsert.h"
 #include "parser/ast/sqlitedelete.h"
@@ -854,9 +855,25 @@ SqliteSelect* TableModifier::handleSelect(SqliteSelect* select, const QString& t
 
     // Table name
     QList<SqliteSelect::Core::SingleSource*> selSources = select->getAllTypedStatements<SqliteSelect::Core::SingleSource>();
+    QList<SqliteSelect::Core*> coresToProcess;
+    std::function<void(SqliteSelect*)> collectCores = [&](SqliteSelect* sel) {
+        if (!sel)
+            return;
+
+        if (sel->with)
+        {
+            for (SqliteWith::CommonTableExpression* cte : sel->with->cteList)
+                collectCores(cte->select);
+        }
+
+        for (SqliteSelect::Core* core : sel->coreSelects)
+            coresToProcess << core;
+    };
+    collectCores(select);
+
     TokenList tableTokens;
     QHash<SqliteSelect::Core*, StrHash<SelectResolver::Table>> resolvedTablesCache;
-    for (SqliteSelect::Core*& core : select->coreSelects)
+    for (SqliteSelect::Core* core : coresToProcess)
     {
         tableTokens = core->getContextTableTokens(false);
         for (TokenPtr& token : tableTokens)

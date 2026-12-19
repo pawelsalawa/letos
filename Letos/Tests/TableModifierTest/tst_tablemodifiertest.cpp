@@ -37,6 +37,7 @@ class TableModifierTest : public QObject
         void renameColumnViews_data();
         void renameColumnViews();
         void renameColumnConstraints();
+        void renameTableInCteView();
 };
 
 TableModifierTest::TableModifierTest()
@@ -408,6 +409,28 @@ void TableModifierTest::renameColumnConstraints()
     QVERIFY(db->exec("INSERT INTO constrained (\"new value\", other) VALUES (0, 2);")->isError());
     QVERIFY(db->exec("INSERT INTO constrained (\"new value\", other) VALUES (2, 1);")->isError());
     QVERIFY(db->exec("INSERT INTO constrained (\"new value\", other) VALUES (100, 101);")->isError());
+}
+
+void TableModifierTest::renameTableInCteView()
+{
+    SqlQueryPtr result = db->exec("INSERT INTO test (id, val, val2) VALUES (1, 'a', 'b');");
+    QVERIFY2(!result->isError(), qPrintable(result->getErrorText()));
+    result = db->exec("CREATE VIEW v_cte AS WITH cte AS (SELECT id, val FROM test) SELECT id, val FROM cte;");
+    QVERIFY2(!result->isError(), qPrintable(result->getErrorText()));
+
+    TableModifier mod(db, "test");
+    createTable->table = "test_renamed";
+    mod.alterTable(createTable);
+
+    for (const QString& sql : mod.getGeneratedSqls())
+    {
+        result = db->exec(sql);
+        QVERIFY2(!result->isError(), qPrintable(sql + "\n" + result->getErrorText()));
+    }
+
+    result = db->exec("SELECT val FROM v_cte;");
+    QVERIFY2(!result->isError(), qPrintable(result->getErrorText()));
+    QCOMPARE(result->getSingleCell().toString(), QString("a"));
 }
 
 void TableModifierTest::initTestCase()

@@ -42,6 +42,7 @@ class DbAndroidPathDialog : public QDialog
         WidgetCover* dbListCover = nullptr;
         WidgetCover* appListCover = nullptr;
         bool updatingDbList = false;
+        bool dbListUpdatePending = false;
         bool updatingAppList = false;
         bool suspendDbListUpdates = false;
         bool suspendAppListUpdates = false;

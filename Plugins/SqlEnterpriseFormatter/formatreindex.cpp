@@ -13,5 +13,8 @@ void FormatReindex::formatInternal()
     if (!reindex->database.isNull())
         withId(reindex->database).withIdDot();
 
-    withId(reindex->table).withSemicolon();
+    if (!reindex->table.isNull())
+        withId(reindex->table);
+
+    withSemicolon();
 }

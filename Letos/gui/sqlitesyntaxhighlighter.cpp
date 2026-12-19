@@ -220,7 +220,7 @@ void SqliteSyntaxHighlighter::applyValidObjectFormat(QTextCharFormat& format, bo
     if (isError || wasError || !isValid)
         return;
 
-    format.setForeground(QApplication::style()->standardPalette().link());
+    format.merge(Cfg::getSyntaxValidObjectFormat());
     if (objectLinksEnabled)
         format.setUnderlineStyle(QTextCharFormat::SingleUnderline);
 }

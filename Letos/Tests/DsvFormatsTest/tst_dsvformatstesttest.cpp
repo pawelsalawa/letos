@@ -33,6 +33,8 @@ private:
         void cleanupTestCase();
         void testTsv1();
         void testTsv2();
+        void testTsvSerializeCrLf();
+        void testTsvDeserializeCrLf();
         void testCsv1();
         void testCsv2Unix();
         void testCsv2Win();
@@ -114,6 +116,25 @@ void DsvFormatsTestTest::testTsv2()
     QList<QStringList> result = TsvSerializer::deserialize(sampleTsv);
 
     QVERIFY2(result == sampleDeserializedData, QString("Sample: %1\nGot: %2").arg(toString(sampleDeserializedData), toString(result)).toLocal8Bit().data());
+}
+
+void DsvFormatsTestTest::testTsvSerializeCrLf()
+{
+    QList<QStringList> rows = {
+        {"a\rb", "c\"d\re"}
+    };
+    QString serialized = TsvSerializer::serialize(rows);
+    QCOMPARE(serialized, QString("\"a\rb\"\t\"c\"\"d\re\""));
+}
+
+void DsvFormatsTestTest::testTsvDeserializeCrLf()
+{
+    QString excelData = "a\tb\r\nc\td\r\n";
+    QList<QStringList> expected = {
+        {"a", "b"},
+        {"c", "d"}
+    };
+    QCOMPARE(TsvSerializer::deserialize(excelData), expected);
 }
 
 void DsvFormatsTestTest::testCsv1()

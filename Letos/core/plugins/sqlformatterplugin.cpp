@@ -13,11 +13,17 @@ QString SqlFormatterPlugin::format(const QString& code, Db* contextDb)
         return code;
     }
 
-    QStringList formattedQueries;
+    QString result;
     for (SqliteQueryPtr query : parser.getQueries())
-        formattedQueries << format(query);
+    {
+        QString formatted = format(query);
+        if (!result.isEmpty() && !result.endsWith('\n'))
+            result += '\n';
 
-    return formattedQueries.join("\n");
+        result += formatted;
+    }
+
+    return result;
 }
 
 QString SqlFormatterPlugin::getLanguage() const

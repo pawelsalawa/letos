@@ -83,6 +83,7 @@ class GUI_API_EXPORT TableWindow : public MdiChild
             POPULATE,
             CREATE_SIMILAR,
             RESET_AUTOINCREMENT,
+            SET_AUTOINCREMENT,
             // Indexes tab
             REFRESH_INDEXES,
             ADD_INDEX,
@@ -214,6 +215,7 @@ class GUI_API_EXPORT TableWindow : public MdiChild
         void changesFailedToCommit(int errorCode, const QString& errorText);
         virtual void rollbackStructure();
         void resetAutoincrement();
+        void setAutoincrement();
         void editColumn();
         void delColumn();
         void moveColumnUp();

@@ -170,6 +170,7 @@ void DbTree::createActions()
     createAction(POPULATE_TABLE, ICONS.TABLE_POPULATE, tr("Populate table"), this, SLOT(populateTable()), this);
     createAction(CREATE_SIMILAR_TABLE, ICONS.TABLE_CREATE_SIMILAR, tr("Create similar table"), this, SLOT(createSimilarTable()), this);
     createAction(RESET_AUTOINCREMENT, ICONS.RESET_AUTOINCREMENT, tr("Reset autoincrement sequence"), this, SLOT(resetAutoincrement()), this);
+    createAction(SET_AUTOINCREMENT, ICONS.SET_AUTOINCREMENT, tr("Set autoincrement value"), this, SLOT(setAutoincrement()), this);
     createAction(ADD_INDEX, ICONS.INDEX_ADD, tr("Create an &index"), this, SLOT(addIndex()), this);
     createAction(EDIT_INDEX, ICONS.INDEX_EDIT, tr("Edit the i&ndex"), this, SLOT(editIndex()), this);
     createAction(RENAME_INDEX, ICONS.INDEX_RENAME, tr("Rename the index"), this, SLOT(renameItemInline()), this);
@@ -292,7 +293,7 @@ void DbTree::updateActionStates(const QStandardItem *item)
                 case DbTreeItem::Type::TABLE:
                     enabled << EDIT_TABLE << DEL_TABLE << EXPORT_TABLE << IMPORT_TABLE << RENAME_TABLE
                             << POPULATE_TABLE << ADD_COLUMN << CREATE_SIMILAR_TABLE
-                            << RESET_AUTOINCREMENT << ADD_INDEX << ADD_TRIGGER << ERASE_TABLE_DATA
+                            << RESET_AUTOINCREMENT << SET_AUTOINCREMENT << ADD_INDEX << ADD_TRIGGER << ERASE_TABLE_DATA
                             << GENERATE_SELECT << GENERATE_INSERT << GENERATE_UPDATE << GENERATE_DELETE;
                     break;
                 case DbTreeItem::Type::VIRTUAL_TABLE:
@@ -576,6 +577,7 @@ void DbTree::setupActionsForMenu(DbTreeItem* currItem, const QList<DbTreeItem*>&
                 actions += ActionEntry(POPULATE_TABLE);
                 actions += ActionEntry(CREATE_SIMILAR_TABLE);
                 actions += ActionEntry(RESET_AUTOINCREMENT);
+                actions += ActionEntry(SET_AUTOINCREMENT);
                 actions += ActionEntry(ERASE_TABLE_DATA);
                 actions += ActionEntry(_separator);
                 actions += dbEntryExt;
@@ -1951,6 +1953,24 @@ void DbTree::resetAutoincrement()
         notifyError(tr("An error occurred while trying to reset autoincrement value for table '%1': %2").arg(table, res->getErrorText()));
     else
         notifyInfo(tr("Autoincrement value for table '%1' has been reset successfully.").arg(table));
+}
+
+void DbTree::setAutoincrement()
+{
+    Db* db = getSelectedDb();
+    if (!db || !db->isValid())
+        return;
+
+    DbTreeItem* item = ui->treeView->currentItem();
+    QString table = item->getTable();
+    if (table.isNull())
+    {
+        qWarning() << "Tried to set autoincrement, while table wasn't selected in DbTree.";
+        return;
+    }
+
+    DbObjectDialogs dialog(db, this);
+    dialog.setAutoincrement(QString(), table);
 }
 
 void DbTree::eraseTableData()

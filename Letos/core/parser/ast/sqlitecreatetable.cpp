@@ -115,6 +115,18 @@ QStringList SqliteCreateTable::getPrimaryKeyColumns() const
     return colNames;
 }
 
+bool SqliteCreateTable::hasAutoincrement() const
+{
+    SqliteStatement* primaryKey = getPrimaryKey();
+    if (Column::Constraint* columnConstr = dynamic_cast<Column::Constraint*>(primaryKey))
+        return columnConstr->autoincrKw;
+
+    if (Constraint* tableConstr = dynamic_cast<Constraint*>(primaryKey))
+        return tableConstr->autoincrKw;
+
+    return false;
+}
+
 SqliteCreateTable::Column* SqliteCreateTable::getColumn(const QString& colName)
 {
     for (Column*& col : columns)

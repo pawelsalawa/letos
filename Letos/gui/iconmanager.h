@@ -222,6 +222,7 @@ class GUI_API_EXPORT IconManager : public QObject
             DEF_ICO3(SAVE_SQL_FILE,                     SAVE_FILE)
             DEF_ICON(SEARCH,                            "search")
             DEF_ICON(SELECTION_INVERT,                  "act_selection_invert")
+            DEF_ICO3(SET_AUTOINCREMENT,                 RENAME_BUTTON)
             DEF_ICON(SET_NULL,                          "set_null")
             DEF_ICON(SORT_COLUMNS,                      "sort_columns")
             DEF_ICON(SORT_COUNT_01_ASC,                 "sort_cnt_01_asc")

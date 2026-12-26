@@ -207,6 +207,7 @@ class API_EXPORT SqliteCreateTable : public SqliteQuery, public SqliteDdlWithDbC
         QList<Constraint*> getConstraints(Constraint::Type type) const;
         SqliteStatement* getPrimaryKey() const;
         QStringList getPrimaryKeyColumns() const;
+        bool hasAutoincrement() const;
         Column* getColumn(const QString& colName);
         int getColumnIndex(const QString& colName);
         QList<Constraint*> getTableConstraintsOnColumn(Column* column) const;

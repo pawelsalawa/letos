@@ -56,6 +56,7 @@ class ParserTest : public QObject
         void testRebuildTokensInsertUpsert();
         void testGetColumnTokensFromInsertUpsert();
         void testGeneratedColumn();
+        void testHasAutoincrement();
         void testWindowClause();
         void testWindowKwAsColumn();
         void testFilterClause();
@@ -562,6 +563,26 @@ void ParserTest::testGeneratedColumn()
     QVERIFY(create->columns[1]->constraints[0]->generatedKw == true);
     QVERIFY(create->columns[1]->constraints[0]->generatedType == SqliteCreateTable::Column::Constraint::GeneratedType::STORED);
     QVERIFY(create->columns[1]->constraints[0]->expr);
+}
+
+void ParserTest::testHasAutoincrement()
+{
+    static const QHash<QString, bool> cases = {
+        {"create table t (id INTEGER PRIMARY KEY AUTOINCREMENT, b);", true},
+        {"create table t (id INTEGER, b, PRIMARY KEY (id AUTOINCREMENT));", true},
+        {"create table t (id INTEGER PRIMARY KEY, b);", false},
+        {"create table t (id INTEGER, b, PRIMARY KEY (id, b));", false},
+        {"create table t (id INTEGER, b);", false}
+    };
+
+    for (auto it = cases.cbegin(); it != cases.cend(); ++it)
+    {
+        QVERIFY2(parser3->parse(it.key()), qPrintable(it.key()));
+        QVERIFY2(parser3->getErrors().isEmpty(), qPrintable(it.key()));
+
+        SqliteCreateTablePtr create = parser3->getQueries().first().dynamicCast<SqliteCreateTable>();
+        QVERIFY2(create->hasAutoincrement() == it.value(), qPrintable(it.key()));
+    }
 }
 
 void ParserTest::testWindowClause()

@@ -13,6 +13,7 @@
 #include "windows/viewwindow.h"
 #include "db/sqlquery.h"
 #include "services/config.h"
+#include <QInputDialog>
 #include <QMessageBox>
 #include <QDebug>
 #include <tablemodifier.h>
@@ -392,6 +393,71 @@ bool DbObjectDialogs::getNoSchemaRefreshing() const
 void DbObjectDialogs::setNoSchemaRefreshing(bool value)
 {
     noSchemaRefreshing = value;
+}
+
+void DbObjectDialogs::setAutoincrement(const QString& database, const QString& table)
+{
+    static_qstring(selectTpl, "SELECT t.name, s.seq FROM %1.sqlite_master t LEFT JOIN %1.sqlite_sequence s ON s.name = t.name "
+                              "WHERE t.type = 'table' AND t.name = ? COLLATE NOCASE;");
+    static_qstring(updateTpl, "UPDATE %1.sqlite_sequence SET seq = ? WHERE name = ?;");
+    static_qstring(insertTpl, "INSERT INTO %1.sqlite_sequence (name, seq) VALUES (?, ?);");
+
+    SchemaResolver resolver(db);
+    SqliteCreateTablePtr createTable = resolver.getParsedObject(database, table, SchemaResolver::TABLE).dynamicCast<SqliteCreateTable>();
+    if (!createTable)
+    {
+        notifyError(tr("Could not read the definition of table '%1'.").arg(table));
+        return;
+    }
+
+    if (!createTable->hasAutoincrement())
+    {
+        notifyWarn(tr("Table '%1' does not use AUTOINCREMENT, so there is no autoincrement value to set.").arg(table));
+        return;
+    }
+
+    QString dbName = getPrefixDb(database);
+    QString errorMsg = tr("An error occurred while trying to set autoincrement value for table '%1': %2");
+
+    SqlQueryPtr res = db->exec(selectTpl.arg(dbName), {table});
+    SqlResultsRowPtr row = res->next();
+    if (!row)
+    {
+        notifyError(errorMsg.arg(table, res->getErrorText()));
+        return;
+    }
+
+    // Names in sqlite_sequence are compared case-sensitively, so the name is used exactly as SQLite stores it.
+    // There is no sequence entry (hence 0 is displayed) until the first row is inserted.
+    QString seqName = row->value(0).toString();
+    QString text = QString::number(row->value(1).toLongLong());
+
+    // QInputDialog::getInt() is not used, because it's limited to 32 bits.
+    qint64 value = 0;
+    bool valid = false;
+    while (!valid)
+    {
+        bool accepted = false;
+        text = QInputDialog::getText(parentWidget, tr("Set autoincrement value"),
+                                     tr("Last used autoincrement value for table '%1'.\nThe next inserted row will get a greater value:").arg(table),
+                                     QLineEdit::Normal, text, &accepted).trimmed();
+        if (!accepted)
+            return;
+
+        value = text.toLongLong(&valid);
+        valid = valid && value >= 0;
+        if (!valid)
+            QMessageBox::warning(parentWidget, tr("Set autoincrement value"), tr("The value has to be an integer number, not lower than 0."));
+    }
+
+    res = db->exec(updateTpl.arg(dbName), {value, seqName});
+    if (!res->isError() && res->rowsAffected() == 0)
+        res = db->exec(insertTpl.arg(dbName), {seqName, value});
+
+    if (res->isError())
+        notifyError(errorMsg.arg(table, res->getErrorText()));
+    else
+        notifyInfo(tr("Autoincrement value for table '%1' has been set to %2.").arg(table).arg(value));
 }
 
 bool DbObjectDialogs::getNoConfirmation() const

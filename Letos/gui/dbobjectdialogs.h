@@ -52,6 +52,8 @@ class GUI_API_EXPORT DbObjectDialogs : public QObject
         bool dropObjects(const QStringList& names);
         bool dropObjects(const QHash<QString, QStringList>& objects);
 
+        void setAutoincrement(const QString& database, const QString& table);
+
         bool getNoConfirmation() const;
         void setNoConfirmation(bool value);
 

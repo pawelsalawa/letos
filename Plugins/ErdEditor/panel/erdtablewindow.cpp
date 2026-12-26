@@ -24,6 +24,7 @@ ErdTableWindow::ErdTableWindow(Db* db, ErdEntity* entity, QWidget* parent)
     ui->structureToolBar->removeAction(actionMap[REFRESH_STRUCTURE]);
     ui->structureToolBar->removeAction(actionMap[CREATE_SIMILAR]);
     ui->structureToolBar->removeAction(actionMap[RESET_AUTOINCREMENT]);
+    ui->structureToolBar->removeAction(actionMap[SET_AUTOINCREMENT]);
     ui->structureToolBar->removeAction(separatorAfterAction[MOVE_COLUMN_DOWN]);
 
     QString commitText = tr("Apply changes to diagram", "ERD editor");

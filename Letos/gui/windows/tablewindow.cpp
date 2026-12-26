@@ -245,6 +245,7 @@ void TableWindow::createStructureActions()
     separatorAfterAction[POPULATE] = ui->structureToolBar->addSeparator();
     createAction(CREATE_SIMILAR, ICONS.TABLE_CREATE_SIMILAR, tr("Create similar table", "table window"), this, SLOT(createSimilarTable()), ui->structureToolBar);
     createAction(RESET_AUTOINCREMENT, ICONS.RESET_AUTOINCREMENT, tr("Reset autoincrement value", "table window"), this, SLOT(resetAutoincrement()), ui->structureToolBar);
+    createAction(SET_AUTOINCREMENT, ICONS.SET_AUTOINCREMENT, tr("Set autoincrement value", "table window"), this, SLOT(setAutoincrement()), ui->structureToolBar);
 
     // Table constraints
     createAction(ADD_TABLE_CONSTRAINT, ICONS.TABLE_CONSTRAINT_ADD, tr("Add table constraint", "table window"), this, SLOT(addConstraint()), ui->tableConstraintsToolbar, ui->tableConstraintsView);
@@ -997,6 +998,15 @@ void TableWindow::resetAutoincrement()
         notifyInfo(tr("Autoincrement value for table '%1' has been reset successfully.").arg(table));
 }
 
+void TableWindow::setAutoincrement()
+{
+    if (!existingTable)
+        return;
+
+    DbObjectDialogs dialog(db, this);
+    dialog.setAutoincrement(database, table);
+}
+
 void TableWindow::addColumn()
 {
     SqliteCreateTable::Column column;
@@ -1273,6 +1283,7 @@ void TableWindow::updateNewTableState()
     actionMap[POPULATE]->setEnabled(existingTable);
     actionMap[CREATE_SIMILAR]->setEnabled(existingTable);
     actionMap[RESET_AUTOINCREMENT]->setEnabled(existingTable);
+    actionMap[SET_AUTOINCREMENT]->setEnabled(existingTable);
     actionMap[REFRESH_STRUCTURE]->setEnabled(existingTable);
 }
 
